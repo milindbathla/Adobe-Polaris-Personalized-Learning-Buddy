@@ -1,0 +1,287 @@
+{
+  "about": "Lookup reach (layer 4 of the table-selection plan, D91): each question names the KB row that answers it, in the seeded test database (data/seed via make reset). The test runs retrieval only (no model; ask_type and the subject words the slot filler would give are fixed), and checks the row came back, by fact_id prefix ('ids') or by words in a card ('text'). Add a case for every lookup failure a review finds. 'now' is the clock for dated rows. 'gap' marks a case known to fail and why; it is reported, not counted, and must be removed once it passes.",
+  "items": [
+    {
+      "q": "Find me NPTEL videos on mass transfer",
+      "ask_type": "RESOURCES",
+      "subjects": [
+        "mass transfer"
+      ],
+      "ids": [
+        "kb:resource:res_nptel_separation"
+      ],
+      "from": "review 2 Q14"
+    },
+    {
+      "q": "Any resources for heat transfer?",
+      "ask_type": "RESOURCES",
+      "subjects": [
+        "heat transfer"
+      ],
+      "ids": [
+        "kb:resource:vid_conduction"
+      ]
+    },
+    {
+      "q": "Study material for thermodynamics",
+      "ask_type": "RESOURCES",
+      "subjects": [
+        "thermodynamics"
+      ],
+      "ids": [
+        "kb:resource:vid_thermo_laws"
+      ]
+    },
+    {
+      "q": "Videos on McCabe-Thiele",
+      "ask_type": "RESOURCES",
+      "subjects": [
+        "McCabe-Thiele"
+      ],
+      "ids": [
+        "kb:resource:vid_mccabe_thiele_intro"
+      ]
+    },
+    {
+      "q": "Are there any hackathons I should join this sem?",
+      "ask_type": "DEADLINE",
+      "subjects": [
+        "hackathons"
+      ],
+      "ids": [
+        "kb:opp:opp_hackathon_feb"
+      ],
+      "now": "2026-12-02",
+      "from": "review 2 Q12"
+    },
+    {
+      "q": "Any hackathons coming up?",
+      "ask_type": "DEADLINE",
+      "subjects": [
+        "hackathons"
+      ],
+      "ids": [
+        "kb:opp:opp_hackathon_feb"
+      ],
+      "now": "2027-02-10"
+    },
+    {
+      "q": "When is the GATE 2028 registration?",
+      "ask_type": "DEADLINE",
+      "subjects": [
+        "GATE 2028 registration"
+      ],
+      "ids": [
+        "kb:opp:opp_gate_2028",
+        "kb:exam:gate_2028"
+      ],
+      "now": "2027-02-10"
+    },
+    {
+      "q": "How many courses can I take at most this semester?",
+      "ask_type": "RULE",
+      "ids": [
+        "ug:6.1.5-MAX-LOAD"
+      ],
+      "from": "review 2 Q10",
+      "rule_topic": "max_credits"
+    },
+    {
+      "q": "What is the maximum number of credits I can register for?",
+      "ask_type": "RULE",
+      "ids": [
+        "ug:6.1.5-MAX-LOAD"
+      ],
+      "rule_topic": "max_credits"
+    },
+    {
+      "q": "What is the minimum course load in a semester?",
+      "ask_type": "RULE",
+      "ids": [
+        "ug:6.1.5-MIN-LOAD"
+      ],
+      "rule_topic": "min_credits"
+    },
+    {
+      "q": "How many subjects can I register for?",
+      "ask_type": "RULE",
+      "ids": [
+        "ug:6.1.5-MAX-LOAD",
+        "ug:6.1.5-MIN-LOAD"
+      ],
+      "rule_topic": "max_credits"
+    },
+    {
+      "q": "Can I take a summer course to clear my backlog?",
+      "ask_type": "RULE",
+      "ids": [
+        "ug:6.1.6-SUMMER-ELIGIBILITY",
+        "ug:6.1.6-SUMMER-MAX",
+        "ug:FAQ7-REPEAT-FAILED"
+      ],
+      "from": "review 2 Q11",
+      "rule_topic": "summer"
+    },
+    {
+      "q": "What happens if I fail a course?",
+      "ask_type": "RULE",
+      "ids": [
+        "ug:FAQ7-REPEAT-FAILED"
+      ],
+      "rule_topic": "failed_or_repeat"
+    },
+    {
+      "q": "How many courses can I drop?",
+      "ask_type": "RULE",
+      "ids": [
+        "ug:6.1.3-DROP-LIMIT"
+      ],
+      "rule_topic": "drop_course"
+    },
+    {
+      "q": "How many credits does a minor need?",
+      "ask_type": "RULE",
+      "ids": [
+        "ug:10.4.4-MINOR-CREDITS"
+      ]
+    },
+    {
+      "q": "How many total credits do I need to graduate?",
+      "ask_type": "RULE",
+      "rule_topic": "degree_total",
+      "ids": [
+        "ug:8.2-TOTAL-CREDITS",
+        "st:programme"
+      ],
+      "from": "layer 3 (D92): programme_total on the RULE plan"
+    },
+    {
+      "q": "Is CHE312 offered in the even semester?",
+      "ask_type": "WHEN",
+      "subjects": [
+        "CHE312"
+      ],
+      "ids": [
+        "kb:offering:CHE312"
+      ],
+      "from": "review 2 Q15"
+    },
+    {
+      "q": "What do I need before taking CHE312?",
+      "ask_type": "ELIGIBILITY",
+      "subjects": [
+        "CHE312"
+      ],
+      "ids": [
+        "kb:prereq:CHE312"
+      ]
+    },
+    {
+      "q": "What does CHE212 teach?",
+      "ask_type": "TEACHES",
+      "subjects": [
+        "CHE212"
+      ],
+      "ids": [
+        "kb:skill_of:CHE212"
+      ],
+      "from": "review 2 Q9"
+    },
+    {
+      "q": "Which courses teach reaction kinetics?",
+      "ask_type": "WHO_TEACHES",
+      "subjects": [
+        "reaction kinetics"
+      ],
+      "text": [
+        "CHE312"
+      ],
+      "from": "review 2 Q13"
+    },
+    {
+      "q": "Which courses teach heat transfer?",
+      "ask_type": "WHO_TEACHES",
+      "subjects": [
+        "heat transfer"
+      ],
+      "text": [
+        "CHE212"
+      ]
+    },
+    {
+      "q": "Where are the laws of thermodynamics taught?",
+      "ask_type": "WHERE_TAUGHT",
+      "subjects": [
+        "laws of thermodynamics"
+      ],
+      "text": [
+        "CHE211",
+        "CHE221"
+      ]
+    },
+    {
+      "q": "What is conduction?",
+      "ask_type": "DESCRIBE",
+      "subjects": [
+        "conduction"
+      ],
+      "text": [
+        "CHE212"
+      ],
+      "from": "review 2 Q8; layer 3 (D92): a cross-type tie goes to the student's department"
+    },
+    {
+      "q": "What does the GATE Chemical Engineering goal need?",
+      "ask_type": "REQUIRES",
+      "subjects": [
+        "GATE Chemical Engineering"
+      ],
+      "ids": [
+        "kb:goal:g_gate_che",
+        "kb:path:g_gate_che"
+      ]
+    },
+    {
+      "q": "What is the algorithm heavy software roles track?",
+      "ask_type": "ROLE_INFO",
+      "subjects": [
+        "algorithm heavy software roles"
+      ],
+      "ids": [
+        "kb:track:SWE-02"
+      ]
+    },
+    {
+      "q": "Which courses help for algorithm heavy software roles?",
+      "ask_type": "REQUIRES",
+      "subjects": [
+        "algorithm heavy software roles"
+      ],
+      "ids": [
+        "kb:track_course:SWE-02"
+      ],
+      "from": "review 1 Q9; layer 3 (D92): courses_for_track"
+    },
+    {
+      "q": "Compare CHE212 and CHE311",
+      "ask_type": "COMPARE",
+      "subjects": [
+        "CHE212",
+        "CHE311"
+      ],
+      "ids": [
+        "kb:skill_of:CHE212",
+        "kb:skill_of:CHE311"
+      ],
+      "from": "layer 3 (D92): COMPARE reads the skill map"
+    },
+    {
+      "q": "What does a GATE student need to know about graduating with enough credits?",
+      "ask_type": "RULE",
+      "rule_topic": "degree_total",
+      "ids": [
+        "st:programme"
+      ]
+    }
+  ]
+}

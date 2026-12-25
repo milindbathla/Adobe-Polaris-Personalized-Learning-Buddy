@@ -1,0 +1,319 @@
+{
+  "generated_at": "2026-11-28T11:55:57+00:00",
+  "model": "gemini/gemma-4-26b-a4b-it",
+  "sources": [
+    {
+      "file": "cs229-notes6.pdf",
+      "cards": 22
+    }
+  ],
+  "total_cards": 22,
+  "warnings": [],
+  "flashcards": [
+    {
+      "id": "fd5dcab8ca25",
+      "question": "In machine learning, what is the primary difference between the batch learning setting and the online learning setting?",
+      "answer": "In batch learning, a hypothesis $h$ is learned from a training set and then evaluated on separate test data; in online learning, the algorithm must make continuous predictions even while it is still learning.",
+      "type": "basic",
+      "topic": "Online Learning vs Batch Learning",
+      "difficulty": "medium",
+      "tags": [
+        "learning paradigms",
+        "definitions"
+      ],
+      "source": "cs229-notes6.pdf",
+      "location": "page 1"
+    },
+    {
+      "id": "c76216da8563",
+      "question": "Describe the process of an online learning algorithm given a sequence of examples $(x^{(1)}, y^{(1)}), (x^{(2)}, y^{(2)}), \\dots, (x^{(m)}, y^{(m)})$.",
+      "answer": "The algorithm is shown $x^{(1)}$ and predicts a label; then $y^{(1)}$ is revealed and the algorithm learns. This process repeats for each subsequent example in the sequence until $(x^{(m)}, y^{(m)})$ is reached.",
+      "type": "basic",
+      "topic": "Online Learning",
+      "difficulty": "medium",
+      "tags": [
+        "algorithm",
+        "process"
+      ],
+      "source": "cs229-notes6.pdf",
+      "location": "page 1"
+    },
+    {
+      "id": "ed73cfd362f6",
+      "question": "In the context of online learning, what is the primary metric of interest regarding the algorithm's performance?",
+      "answer": "The total number of errors made by the algorithm during the prediction process.",
+      "type": "basic",
+      "topic": "Online Learning",
+      "difficulty": "easy",
+      "tags": [
+        "evaluation"
+      ],
+      "source": "cs229-notes6.pdf",
+      "location": "page 1"
+    },
+    {
+      "id": "28c8584bf22b",
+      "question": "For the perceptron algorithm derivations in these notes, what is the notational convention for the class labels $y$?",
+      "answer": "$y \\in \\{-1, 1\\}$",
+      "type": "definition",
+      "topic": "Perceptron Notation",
+      "difficulty": "easy",
+      "tags": [
+        "notation"
+      ],
+      "source": "cs229-notes6.pdf",
+      "location": "page 1"
+    },
+    {
+      "id": "4f9b06b77684",
+      "question": "In the perceptron model, what are the parameters $\\theta$ and what space do they belong to?",
+      "answer": "$\\theta \\in \\mathbb{R}^{n+1}$",
+      "type": "basic",
+      "topic": "Perceptron Model",
+      "difficulty": "medium",
+      "tags": [
+        "parameters"
+      ],
+      "source": "cs229-notes6.pdf",
+      "location": "page 1"
+    },
+    {
+      "id": "97ce36d80d88",
+      "question": "What is the prediction function $h_{\\theta}(x)$ for the perceptron algorithm?",
+      "answer": "$h_{\\theta}(x) = g(\\theta^T x)$",
+      "type": "basic",
+      "topic": "Perceptron Model",
+      "difficulty": "medium",
+      "tags": [
+        "formula"
+      ],
+      "source": "cs229-notes6.pdf",
+      "location": "page 1"
+    },
+    {
+      "id": "03f0b0f52da2",
+      "question": "In the perceptron model, what is the definition of the function $g(z)$?",
+      "answer": "$g(z) = \\begin{cases} 1 & \\text{if } z \\ge 0 \\\\ -1 & \\text{if } z < 0 \\end{cases}$",
+      "type": "basic",
+      "topic": "Perceptron Model",
+      "difficulty": "medium",
+      "tags": [
+        "function",
+        "formula"
+      ],
+      "source": "cs229-notes6.pdf",
+      "location": "page 1"
+    },
+    {
+      "id": "107edd84a223",
+      "question": "In the perceptron algorithm, given a training example $(x, y)$ where $y \\in \\{-1, 1\\}$, what is the update rule for the parameter vector $\\theta$ if the prediction $h_{\\theta}(x) \\neq y$?",
+      "answer": "$$\\theta := \\theta + yx$$",
+      "type": "basic",
+      "topic": "Perceptron Learning Rule",
+      "difficulty": "medium",
+      "tags": [
+        "algorithm",
+        "update-rule"
+      ],
+      "source": "cs229-notes6.pdf",
+      "location": "page 2"
+    },
+    {
+      "id": "94c850565ba9",
+      "question": "In the perceptron learning rule $\\theta := \\theta + yx$, what happens to the parameters $\\theta$ if the prediction $h_{\\theta}(x) = y$?",
+      "answer": "No change is made to the parameters.",
+      "type": "basic",
+      "topic": "Perceptron Learning Rule",
+      "difficulty": "easy",
+      "tags": [
+        "algorithm"
+      ],
+      "source": "cs229-notes6.pdf",
+      "location": "page 2"
+    },
+    {
+      "id": "6c0493f744fb",
+      "question": "The Perceptron Convergence Theorem (Block, 1962; Novikoff, 1962) states that the total number of mistakes is at most $(D/\\gamma)^2$. What does $D$ represent in this context?",
+      "answer": "An upper bound on the norm of the input vectors, such that $\\|x^{(i)}\\| \\leq D$ for all $i$.",
+      "type": "basic",
+      "topic": "Perceptron Convergence Theorem",
+      "difficulty": "medium",
+      "tags": [
+        "theorem",
+        "error-bound"
+      ],
+      "source": "cs229-notes6.pdf",
+      "location": "page 2"
+    },
+    {
+      "id": "6ee66301c56f",
+      "question": "The Perceptron Convergence Theorem states that if there exists a unit-length vector $u$ ($\\|u\\|_2 = 1$) such that $y^{(i)} (u^T x^{(i)}) \\geq \\gamma$ for all examples, the total number of mistakes is at most $(D/\\gamma)^2$. What does $\\gamma$ represent?",
+      "answer": "The margin by which $u$ separates the data.",
+      "type": "basic",
+      "topic": "Perceptron Convergence Theorem",
+      "difficulty": "medium",
+      "tags": [
+        "theorem",
+        "margin"
+      ],
+      "source": "cs229-notes6.pdf",
+      "location": "page 2"
+    },
+    {
+      "id": "a9aaeeabc999",
+      "question": "Under the assumptions of the Perceptron Convergence Theorem, the maximum number of mistakes made by the algorithm depends on which parameters?",
+      "answer": "$D$ (the bound on the norm of the inputs) and $\\gamma$ (the margin). It does not explicitly depend on the number of examples $m$ or the dimension $n$.",
+      "type": "basic",
+      "topic": "Perceptron Convergence Theorem",
+      "difficulty": "hard",
+      "tags": [
+        "theorem",
+        "complexity"
+      ],
+      "source": "cs229-notes6.pdf",
+      "location": "page 2"
+    },
+    {
+      "id": "d6d6c6f87e23",
+      "question": "In the proof of the Perceptron Convergence Theorem, if the $k$-th mistake is made on example $(x^{(i)}, y^{(i)})$, what is the relationship between the current weights $\\theta^{(k)}$, the example, and the label $y^{(i)}$?",
+      "answer": "$$(x^{(i)})^T \\theta^{(k)} y^{(i)} \\leq 0$$",
+      "type": "basic",
+      "topic": "Perceptron Convergence Theorem Proof",
+      "difficulty": "hard",
+      "tags": [
+        "proof",
+        "math"
+      ],
+      "source": "cs229-notes6.pdf",
+      "location": "page 2"
+    },
+    {
+      "id": "134a01136b73",
+      "question": "In the Perceptron Convergence Theorem proof, if $\\theta^{(k+1)} = \\theta^{(k)} + y^{(i)}x^{(i)}$ is the update following the $k$-th mistake, and $y^{(i)}(u^T x^{(i)}) \\geq \\gamma$, prove the inequality for $(\\theta^{(k+1)})^T u$.",
+      "answer": "$$(\\theta^{(k+1)})^T u = (\\theta^{(k)})^T u + y^{(i)}(x^{(i)})^T u \\geq (\\theta^{(k)})^T u + \\gamma$$",
+      "type": "basic",
+      "topic": "Perceptron Convergence Theorem Proof",
+      "difficulty": "hard",
+      "tags": [
+        "proof",
+        "derivation"
+      ],
+      "source": "cs229-notes6.pdf",
+      "location": "page 2"
+    },
+    {
+      "id": "4ad3a0ea38ec",
+      "question": "In the inductive proof of the Perceptron Convergence Theorem, if $\\theta^{(1)} = \\vec{0}$ and each mistake increases $(\\theta^{(k)})^T u$ by at least $\\gamma$, what is the lower bound for $(\\theta^{(k+1)})^T u$?",
+      "answer": "$$(\\theta^{(k+1)})^T u \\geq k\\gamma$$",
+      "type": "basic",
+      "topic": "Perceptron Convergence Theorem Proof",
+      "difficulty": "medium",
+      "tags": [
+        "proof",
+        "induction"
+      ],
+      "source": "cs229-notes6.pdf",
+      "location": "page 2"
+    },
+    {
+      "id": "03df6ca33401",
+      "question": "In the context of the perceptron learning rule $\\theta := \\theta + yx$, how does the learning rate $\\alpha$ affect the behavior of the perceptron?",
+      "answer": "The learning rate $\\alpha$ only scales all parameters $\\theta$ by a fixed constant and does not affect the behavior of the perceptron.",
+      "type": "basic",
+      "topic": "Perceptron Learning Rule",
+      "difficulty": "medium",
+      "tags": [
+        "learning-rate",
+        "parameters"
+      ],
+      "source": "cs229-notes6.pdf",
+      "location": "page 2"
+    },
+    {
+      "id": "e5d66785c759",
+      "question": "In the context of the perceptron convergence proof, what is the upper bound for the squared norm of the weight vector after $k+1$ updates, $\\|\\theta^{(k+1)}\\|^2$, expressed in terms of the current norm $\\|\\theta^{(k)}\\|^2$, the input norm $\\|x^{(i)}\\|^2$, and the margin $y^{(i)}(x^{(i)})^T \\theta^{(k)}$?",
+      "answer": "$\\|\\theta^{(k+1)}\\|^2 = \\|\\theta^{(k)}\\|^2 + \\|x^{(i)}\\|^2 + 2y^{(i)}(x^{(i)})^T \\theta^{(k)}$",
+      "type": "basic",
+      "topic": "Perceptron Convergence Proof",
+      "difficulty": "hard",
+      "tags": [
+        "perceptron",
+        "convergence",
+        "bounds"
+      ],
+      "source": "cs229-notes6.pdf",
+      "location": "page 3"
+    },
+    {
+      "id": "7086ea111950",
+      "question": "Given the inequality $\\|\\theta^{(k+1)}\\|^2 \\leq \\|\\theta^{(k)}\\|^2 + \\|x^{(i)}\\|^2$ and the assumption that $\\|x^{(i)}\\|^2 \\leq D^2$, what is the bound for $\\|\\theta^{(k+1)}\\|^2$?",
+      "answer": "$\\|\\theta^{(k+1)}\\|^2 \\leq \\|\\theta^{(k)}\\|^2 + D^2$",
+      "type": "basic",
+      "topic": "Perceptron Convergence Proof",
+      "difficulty": "medium",
+      "tags": [
+        "perceptron",
+        "inequality"
+      ],
+      "source": "cs229-notes6.pdf",
+      "location": "page 3"
+    },
+    {
+      "id": "125eb37cfd33",
+      "question": "Using an inductive argument, if $\\|\\theta^{(k+1)}\\|^2 \\leq \\|\\theta^{(k)}\\|^2 + D^2$, what is the bound for $\\|\\theta^{(k+1)}\\|^2$ after $k$ updates?",
+      "answer": "$\\|\\theta^{(k+1)}\\|^2 \\leq kD^2$",
+      "type": "basic",
+      "topic": "Perceptron Convergence Proof",
+      "difficulty": "medium",
+      "tags": [
+        "perceptron",
+        "induction"
+      ],
+      "source": "cs229-notes6.pdf",
+      "location": "page 3"
+    },
+    {
+      "id": "0b6c047f06aa",
+      "question": "In the proof of the perceptron convergence theorem, why is it true that $z^T u \\leq \\|z\\| \\cdot \\|u\\|$ for a unit-length vector $u$?",
+      "answer": "Because $z^T u = \\|z\\| \\cdot \\|u\\| \\cos \\phi$, and $\\cos \\phi \\leq 1$.",
+      "type": "basic",
+      "topic": "Perceptron Convergence Proof",
+      "difficulty": "medium",
+      "tags": [
+        "geometry",
+        "vectors"
+      ],
+      "source": "cs229-notes6.pdf",
+      "location": "page 3"
+    },
+    {
+      "id": "b02979762ee1",
+      "question": "In the perceptron convergence proof, if $D^2$ is the upper bound on $\\|x^{(i)}\\|^2$ and $\\gamma$ is the margin, what is the maximum number of mistakes $k$ the perceptron can make?",
+      "answer": "$k \\leq (D/\\gamma)^2$",
+      "type": "basic",
+      "topic": "Perceptron Convergence Proof",
+      "difficulty": "hard",
+      "tags": [
+        "perceptron",
+        "mistakes",
+        "convergence"
+      ],
+      "source": "cs229-notes6.pdf",
+      "location": "page 3"
+    },
+    {
+      "id": "b68b48836477",
+      "question": "In the perceptron convergence proof, the maximum number of mistakes $k$ is bounded by $(\\frac{D}{\\gamma})^2$, where $D^2$ is the bound on the squared norm of the input vectors $x^{(i)}$. What does $\\gamma$ represent?",
+      "answer": "The margin.",
+      "type": "definition",
+      "topic": "Perceptron Convergence Proof",
+      "difficulty": "easy",
+      "tags": [
+        "margin",
+        "perceptron"
+      ],
+      "source": "cs229-notes6.pdf",
+      "location": "page 3"
+    }
+  ]
+}

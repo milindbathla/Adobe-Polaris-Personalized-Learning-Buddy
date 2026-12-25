@@ -1,0 +1,95 @@
+/* ---- Getting to know you · Polaris chat with subcards filed in a folder ---- */
+.oba-gk{flex:1;min-height:0;display:flex;flex-direction:column}
+.oba-gk-chat{flex:1;display:flex;flex-direction:column;min-height:0;min-width:0}
+.oba-gk-log{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:16px;padding:2px 10px 14px 2px;scroll-behavior:smooth}
+.oba-gk-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.oba-gk-who{font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#56586D}
+.oba-gk-reset{margin-left:auto;min-height:32px;padding:0 4px;border:0;background:transparent;color:#56586D;font-family:inherit;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.oba-gk-reset:hover{color:#3B33C9}
+.oba-gk-hero{margin:0;max-width:580px;font-size:36px;font-weight:700;line-height:1.1;letter-spacing:-1.3px;color:#17182C}
+.oba-gk-sub{margin:10px 0 0;max-width:540px;font-size:16.5px;font-weight:500;line-height:1.45;color:#56586D}
+.oba-gk-b{display:flex;align-items:flex-start;gap:10px;max-width:78%;animation:oba-gkIn .4s cubic-bezier(.2,.8,.2,1) both}
+/* long code lines scroll inside their panel instead of widening the bubble */
+.oba-gk-b>div{min-width:0}
+.oba-gk .oba-lc-orb{flex:none;object-fit:contain}
+.oba-gk-head .oba-lc-orb{width:28px;height:28px}
+.oba-gk-b .oba-lc-orb{width:22px;height:22px;margin-top:3px}
+@media (prefers-reduced-motion:no-preference){.oba-gk .oba-lc-orb{animation:obf-lcBreathe 5s ease-in-out infinite}}
+.oba-gk-bt{margin:0;padding:12px 18px;border-radius:6px 20px 20px 20px;background:#F3F1EC;font-size:17.5px;font-weight:600;line-height:1.4;letter-spacing:-.25px;color:#17182C}
+.oba-gk-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.oba-gk-tag{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:16px;background:#F3F1EC;font-size:13.5px;font-weight:700;color:#17182C}
+.oba-gk-tag.oba-gap{background:#FFF3E6;color:#8A3B00}
+.oba-gk-me{align-self:flex-end;max-width:78%;margin:0;padding:11px 17px;border-radius:20px 20px 6px 20px;background:#17182C;color:#FFFFFF;font-size:15.5px;font-weight:500;line-height:1.45;animation:oba-gkIn .35s cubic-bezier(.2,.8,.2,1) both}
+.oba-gk-dots{display:inline-flex;gap:5px;padding:10px 14px;border-radius:16px;background:#F3F1EC}
+.oba-gk-dots i{width:7px;height:7px;border-radius:50%;background:#8A8C9E;animation:oba-gkDot 1s ease-in-out infinite}
+.oba-gk-dots i:nth-child(2){animation-delay:.15s}.oba-gk-dots i:nth-child(3){animation-delay:.3s}
+.oba-gk-comp{display:flex;flex-direction:column;gap:12px;padding-top:12px}
+.oba-gk-chips{display:flex;flex-wrap:wrap;gap:8px}
+.oba-gk-pick{display:flex;justify-content:flex-end}
+.oba-gk-chip{min-height:42px;padding:0 17px;border:0;border-radius:21px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #D9D8EE;color:#17182C;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+.oba-gk-chip:hover{box-shadow:inset 0 0 0 1.5px #4A43E0;color:#3B33C9}
+.oba-gk-in{display:flex;align-items:center;gap:10px;height:60px;box-sizing:border-box;padding:6px 6px 6px 24px;border-radius:30px;background:#F3F3F6;margin:0}
+.oba-gk-in:focus-within{box-shadow:0 0 0 2px #4A43E0,0 0 0 6px rgba(74,67,224,.12)}
+.oba-gk-in input{flex:1;min-width:0;height:44px;border:0;background:transparent;font-family:inherit;font-size:17px;color:#17182C}
+.oba-gk-in input:focus,.oba-gk-in input:focus-visible{outline:none;box-shadow:none !important}
+.oba-gk-send{flex:none;width:48px;height:48px;border:0;border-radius:50%;background:#4A43E0;color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.oba-gk-fin{flex:1;min-width:280px}
+.oba-gk-hint{margin:0;display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:600;color:#56586D}
+.oba-gk-foot{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:16px;padding-top:16px;border-top:1.5px solid #ECEBF2}
+.oba-gk-sum{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;flex:1}
+.oba-gk-sl{font-size:12px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#56586D;margin-right:4px}
+.oba-gk-si{display:inline-flex;align-items:center;gap:7px;max-width:300px;min-height:38px;box-sizing:border-box;padding:0 14px;border:0;border-radius:19px;background:#F3F1EC;color:#17182C;font-family:inherit;font-size:14px;font-weight:700;white-space:nowrap}
+.oba-gk-si small{font-size:12px;font-weight:600;color:#56586D}
+.oba-gk-si b{overflow:hidden;text-overflow:ellipsis}
+button.oba-gk-si{cursor:pointer}
+button.oba-gk-si:hover{background:#ECEAF8;color:#3B33C9}
+.oba-gk-si.oba-todo{background:transparent;box-shadow:inset 0 0 0 1.5px #D9D8EE;color:#56586D;font-weight:600}
+.oba-gk-act{margin-left:auto;display:flex;align-items:center;gap:32px}
+.oba-gk-card{position:relative;max-height:340px;box-sizing:border-box;padding:18px 20px 14px;border-radius:22px;background:#FFFFFF;box-shadow:0 30px 60px -28px rgba(23,24,44,.55),0 0 0 1px rgba(23,24,44,.07);display:flex;flex-direction:column;gap:10px;transform-origin:50% 100%}
+.oba-gk-ch{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.oba-gk-ct{margin:0;font-size:21px;font-weight:700;letter-spacing:-.6px}
+.oba-gk-cn{font-size:12.5px;font-weight:700;color:#3B33C9}
+.oba-gk-cnote{margin:0;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#56586D}
+.oba-gk-cnote i{width:6px;height:6px;border-radius:50%;background:#4A43E0}
+.oba-gk-pills{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:2px}
+.oba-gk-gl{display:block;margin-bottom:6px;font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#56586D}
+.oba-gk-pw{display:flex;flex-wrap:wrap;gap:6px}
+.oba-gk-pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 13px;border:0;border-radius:19px;background:#F3F1EC;color:#17182C;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;transition:background-color .18s ease,color .18s ease,transform .14s ease}
+.oba-gk-pill:hover{background:#ECEAF8}
+.oba-gk-pill[aria-pressed="true"]{background:#4A43E0;color:#FFFFFF}
+.oba-gk-pill .oba-d{width:6px;height:6px;border-radius:50%;background:#4A43E0}
+.oba-gk-pill[aria-pressed="true"] .oba-d{background:#FFFFFF}
+.oba-gk-add{display:flex;align-items:center;gap:6px;height:44px;box-sizing:border-box;padding:4px 4px 4px 14px;border-radius:22px;background:#F3F3F6;margin:0}
+.oba-gk-add input{flex:1;min-width:0;border:0;background:transparent;font-family:inherit;font-size:14px;color:#17182C}
+.oba-gk-add input:focus,.oba-gk-add input:focus-visible{outline:none;box-shadow:none !important}
+.oba-gk-add:focus-within{box-shadow:0 0 0 2px #4A43E0}
+.oba-gk-addb{height:36px;padding:0 14px;border:0;border-radius:18px;background:#FFFFFF;color:#3B33C9;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:inset 0 0 0 1px #D9D8EE}
+.oba-gk-addb:disabled{color:#9A9CB0;cursor:default}
+.oba-gk-cf{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.oba-gk-skip{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;border:0;background:transparent;color:#17182C;font-family:inherit;font-size:14.5px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.oba-gk-skip:hover{color:#3B33C9}
+.oba-gk-done{height:46px;padding:0 24px;border:0;border-radius:23px;background:#4A43E0;color:#FFFFFF;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+@keyframes oba-gkIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes oba-gkDot{0%,80%,100%{transform:translateY(0);opacity:.5}40%{transform:translateY(-4px);opacity:1}}
+@keyframes oba-gkEmerge{0%{opacity:0;transform:translateY(18px) scale(.97)}100%{opacity:1;transform:none}}
+@keyframes oba-gkFold{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(18px) scale(.97)}}
+@media (prefers-reduced-motion:no-preference){.oba-gk-emerge{animation:oba-gkEmerge .46s cubic-bezier(.2,.85,.25,1) both}.oba-gk-fold-out{animation:oba-gkFold .34s cubic-bezier(.5,0,.75,0) both}}
+
+
+/* Full-screen chat: type and controls scale with the viewport; the conversation stays a readable width. */
+.oba-full .oba-gk,.oba-full .oba-gk-foot{width:100%;max-width:1280px;margin-left:auto;margin-right:auto}
+.oba-full .oba-gk-hero{max-width:none;font-size:clamp(36px,3.4vw,56px)}
+.oba-full .oba-gk-bt{font-size:clamp(17.5px,1.45vw,24px)}
+.oba-full .oba-gk-me{font-size:clamp(15.5px,1.3vw,21px)}
+.oba-full .oba-gk-pill,.oba-full .oba-gk-chip{min-height:clamp(42px,3.4vw,54px);font-size:clamp(14.5px,1.15vw,18px);padding:0 clamp(15px,1.3vw,22px)}
+.oba-full .oba-gk-in{height:clamp(60px,4.6vw,72px)}
+.oba-full .oba-gk-in input{font-size:clamp(17px,1.3vw,21px)}
+.oba-full .oba-gk-chips{max-height:min(34vh,320px) !important}
+
+@media (max-width: 700px) {
+  .oba-gk-hero { font-size: 26px; letter-spacing: -.6px; }
+  .oba-gk-b, .oba-gk-me { max-width: 100%; }
+  .oba-gk-foot { flex-wrap: wrap; }
+  .oba-gk-fin { min-width: 0; flex-basis: 100%; }
+  .oba-gk-act { width: 100%; justify-content: flex-end; }
+}

@@ -1,0 +1,135 @@
+.obac-aj .obac-f { display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:80px;box-sizing:border-box;padding:10px 15px;border:0;border-radius:28px;background:#F1F1F6;min-width:0;cursor:text }
+.obac-aj .obac-f span { font-size:14px;font-weight:600 }
+.obac-aj .obac-f input { width:100%;border:0;background:transparent;padding:0;font-family:inherit;font-size:18px;font-weight:700;color:#17182C;min-width:0 }
+.obac-aj .obac-f input::placeholder { color:#3B3D52;font-weight:500 }
+.obac-aj .obac-f:focus-within { outline:2px solid #4A43E0;outline-offset:3px }
+.obac-aj .obac-aj-upb { position:relative;flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:22px;background:#FFFFFF;color:#3B33C9;font-size:14px;font-weight:700;cursor:pointer;box-shadow:inset 0 0 0 1.5px #CFCDEB;white-space:nowrap }
+.obac-aj .obac-aj-upb:hover { box-shadow:inset 0 0 0 1.5px #4A43E0 }
+.obac-aj .obac-aj-upb:focus-within { outline:2px solid #4A43E0;outline-offset:3px }
+.obac-aj .obac-aj-upb input { position:absolute;inset:0;opacity:0;cursor:pointer }
+.obac-aj .obac-aj-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;align-content:start }
+.obac-aj .obac-aj-grid.obac-four { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.obac-aj .obac-aj-f { min-height:60px !important;padding:8px 16px !important;border-radius:20px !important }
+.obac-aj .obac-aj-f input { font-size:16px !important }
+.obac-aj .obac-aj-f>span { display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px !important }
+.obac-aj .obac-aj-need { background:#FFF7EE !important }
+.obac-aj .obac-aj-err { box-shadow:0 0 0 2px #C2570C inset }
+.obac-aj .obac-aj-chip { font-style:normal;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:9px;white-space:nowrap }
+.obac-aj .obac-aj-chip.obac-doc { background:#EFEEF9;color:#3B33C9 }
+.obac-aj .obac-aj-chip.obac-chk { background:#FFE9D2;color:#8A3B00 }
+.obac-aj .obac-aj-chip.obac-need { background:#FFFFFF;color:#8A3B00;box-shadow:inset 0 0 0 1px #E3A56B }
+.obac-aj .obac-aj-sems { display:flex;flex-wrap:wrap;gap:6px }
+.obac-aj .obac-aj-sem { display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 8px;box-sizing:border-box;border:0;border-radius:20px;background:#F1F1F4;color:#17182C;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer }
+.obac-aj .obac-aj-sem:hover { background:#E6E6EC }
+.obac-aj .obac-aj-sem[aria-pressed="true"] { background:#4A43E0;color:#FFFFFF }
+.obac-aj .obac-aj-sem.obac-ok { box-shadow:inset 0 0 0 1.5px #17182C }
+.obac-aj .obac-aj-msg { font-size:13px;font-weight:600;color:#8A3B00 }
+.obac-aj .obac-aj-ghost { display:inline-flex;align-items:center;min-height:44px;padding:0 6px;border:0;background:transparent;color:#17182C;font-family:inherit;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer }
+.obac-aj .obac-aj-ghost:hover { color:#3B33C9 }
+@keyframes obacScan { from{background-position:120% 0}to{background-position:-120% 0} }
+.obac-aj .obac-aj-scan { height:4px;border-radius:2px;background:linear-gradient(90deg,#ECEBE6 0%,#8E89E8 45%,#ECEBE6 90%);background-size:220% 100%;animation:obacScan 1.1s linear infinite }
+.obac-aj-paper.obac-aj-paper { background:linear-gradient(180deg,#FFFFFF 0%,#FBFAF6 26%,#F3F0E9 100%) !important }
+.obac-aj-paper.obac-aj-paper::before { border-radius:inherit;opacity:.16 }
+.obac-aj .obac-aj-fsel { cursor:pointer }
+.obac-aj .obac-aj-sel { width:100%;min-width:0;height:26px;margin:0;padding:0 22px 0 0;border:0;background-color:transparent;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 10px) 55%,calc(100% - 5px) 55%;background-size:5px 5px;background-repeat:no-repeat;-webkit-appearance:none;appearance:none;font-family:inherit;font-size:16px;font-weight:700;color:inherit;cursor:pointer }
+.obac-aj .obac-aj-sel:focus { outline:none;box-shadow:none !important }
+.obac-aj { display: contents; }
+.obac-aj input:not([type="checkbox"]):not([type="radio"]):focus { outline: none; box-shadow: none; }
+.obac-aj .obac-f select:focus-visible { outline: none; }
+.obac-aj .obac-aj-need { background: #FFF7EE; }
+.obac-aj .obac-aj-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 19px; }
+.obac-aj .obac-aj-footin { margin-left: auto; display: flex; align-items: center; gap: 32px; }
+.obac-aj .obac-aj-hint { font-size: 15px; font-weight: 600; color: #56586D; }
+
+.obac-aj-paper.obac-aj-paper { position: relative; isolation: isolate; padding: 28px 52px 26px; gap: 16px; }
+.obac-aj-paper.obac-aj-paper::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .09  0 0 0 0 .09  0 0 0 0 .17  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 220px 220px; mix-blend-mode: multiply; }
+
+
+
+/* Styled dropdown (replaces the native <select>, whose open list the browser draws unstyled). */
+.obac-aj .obac-aj-sel { display:block;text-align:left;line-height:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:0 }
+.obac-aj .obac-aj-sel:focus-visible { outline:none }
+.obac-aj .obac-aj-fsel:focus-within { outline:2px solid #4A43E0;outline-offset:3px }
+.obac-aj .obac-aj-selph { color:#3B3D52;font-weight:500 }
+.obac-dd { position:fixed;z-index:1000;box-sizing:border-box;max-height:300px;overflow-y:auto;margin:0;padding:6px;list-style:none;border-radius:18px;background:#FFFFFF;box-shadow:0 28px 56px -24px rgba(23,24,44,.42),0 0 0 1px rgba(23,24,44,.08);font-family:Inter,system-ui,-apple-system,sans-serif;scrollbar-width:thin;animation:obacDdIn .16s cubic-bezier(.2,.8,.2,1) both }
+.obac-dd:focus { outline:none }
+.obac-dd-o { display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;box-sizing:border-box;padding:0 14px;border-radius:12px;font-size:15px;font-weight:600;color:#17182C;cursor:pointer }
+.obac-dd-o.obac-dd-on { background:#F1F0FB;color:#3B33C9 }
+.obac-dd-o[aria-selected="true"] { color:#3B33C9;font-weight:700 }
+.obac-dd-o.obac-dd-other { margin-top:4px;border-top:1px solid #ECEBF2;border-radius:0 0 12px 12px;color:#56586D }
+@keyframes obacDdIn { from { opacity:0;transform:translateY(-4px) } to { opacity:1;transform:none } }
+@media (prefers-reduced-motion: reduce) { .obac-dd { animation:none } }
+
+/* The one card that holds all academic details. */
+.obac-aj .obac-aj-box { flex:1; display:flex; flex-direction:column; gap:16px; box-sizing:border-box; padding:22px 26px 26px; border-radius:24px; background:#FFFFFF; box-shadow:0 0 0 1px rgba(23,24,44,.07),0 28px 48px -34px rgba(23,24,44,.4) }
+.obac-aj .obac-aj-box:focus { outline:none }
+.obac-aj .obac-aj-boxh { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 18px; min-height:44px }
+.obac-aj .obac-aj-boxh h2 { margin:0; font-size:23px; font-weight:700; letter-spacing:-.6px }
+.obac-aj .obac-aj-source { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px 16px }
+.obac-aj .obac-aj-file { font-size:13px; font-weight:600; color:#3B3D52 }
+.obac-aj .obac-aj-box>.obac-aj-msg { margin:0 }
+
+/* Two ways in, with "or" between them so it is clear only one is needed. */
+.obac-aj .obac-aj-ways { flex:1; display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:stretch; gap:18px; min-height:300px }
+.obac-aj .obac-aj-way { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; box-sizing:border-box; padding:24px; border:0; border-radius:20px; background:#F4F3FD; box-shadow:inset 0 0 0 1.5px #D9D6F5; color:#17182C; font-family:inherit; text-align:center; cursor:pointer }
+.obac-aj .obac-aj-way:hover { box-shadow:inset 0 0 0 1.5px #4A43E0 }
+.obac-aj .obac-aj-way:focus-within, .obac-aj .obac-aj-way:focus-visible { outline:2px solid #4A43E0; outline-offset:3px }
+.obac-aj .obac-aj-way input { position:absolute; inset:0; width:100%; opacity:0; cursor:pointer }
+.obac-aj .obac-aj-way b { font-size:19px; letter-spacing:-.3px }
+.obac-aj .obac-aj-way>span { font-size:14px; font-weight:500; color:#56586D; max-width:30ch }
+.obac-aj .obac-aj-way>.obac-aj-di { width:56px; height:56px; border-radius:16px; background:#FFFFFF; color:#3B33C9; display:flex; align-items:center; justify-content:center; box-shadow:0 1px 2px rgba(23,24,44,.08) }
+.obac-aj .obac-aj-way>.obac-aj-dc { display:inline-flex; align-items:center; height:44px; margin-top:8px; padding:0 22px; border-radius:22px; background:#4A43E0; color:#FFFFFF; font-size:14.5px; font-weight:700 }
+.obac-aj .obac-aj-way>.obac-aj-dc2 { background:#FFFFFF; color:#3B33C9; box-shadow:inset 0 0 0 1.5px #CFCDEB }
+.obac-aj .obac-aj-or { align-self:center; font-size:15px; font-weight:700; color:#56586D }
+
+.obac-aj .obac-aj-reading { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-height:300px; color:#3B33C9 }
+.obac-aj .obac-aj-reading b { font-size:17px; color:#17182C; overflow-wrap:anywhere }
+.obac-aj .obac-aj-reading span { font-size:14px; font-weight:500; color:#56586D }
+.obac-aj .obac-aj-reading .obac-aj-scan { width:240px; margin-top:6px }
+
+.obac-aj .obac-aj-form { display:flex; flex-direction:column; gap:14px }
+/* the programme names are long, so that box gets more room */
+.obac-aj .obac-aj-grid.obac-aj-main { grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr) }
+.obac-aj .obac-aj-past { display:flex; flex-direction:column; gap:12px; padding-top:14px; border-top:1px solid #ECEBF2 }
+.obac-aj .obac-aj-semh { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; min-height:40px; margin:0; padding:0; border:0; min-width:0 }
+.obac-aj .obac-aj-semh legend { float:left; padding:0 }
+.obac-aj .obac-aj-sl { font-size:12px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; color:#56586D }
+.obac-aj .obac-aj-rad { position:relative; display:block; cursor:pointer }
+.obac-aj .obac-aj-rad input { position:absolute; opacity:0; width:1px; height:1px }
+.obac-aj .obac-aj-rad>span { display:flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:20px; background:#F1F1F4; font-size:14px; font-weight:700 }
+.obac-aj .obac-aj-rad:hover>span { box-shadow:inset 0 0 0 1.5px #4A43E0 }
+.obac-aj .obac-aj-rad input:checked+span { background:#4A43E0; color:#FFFFFF; box-shadow:none }
+.obac-aj .obac-aj-rad input:focus-visible+span { outline:2px solid #4A43E0; outline-offset:3px }
+.obac-aj .obac-aj-rows { margin:0; font-size:13px; font-weight:500; line-height:1.6; color:#56586D }
+.obac-aj .obac-aj-rows b { color:#17182C }
+.obac-aj .obac-aj-rows .obac-aj-ghost, .obac-aj .obac-aj-courses .obac-aj-ghost { min-height:32px; font-size:13px }
+.obac-aj .obac-aj-courses { display:flex; flex-direction:column; gap:8px }
+.obac-aj .obac-aj-courses ul { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:8px; margin:0; padding:0; list-style:none }
+.obac-aj .obac-aj-courses li { display:flex; align-items:center; gap:8px; padding:6px 8px 6px 14px; border-radius:16px; background:#F7F7FA; font-size:13.5px }
+.obac-aj .obac-aj-courses li>b { margin-right:auto }
+.obac-aj .obac-aj-courses li.obac-aj-changed { background:#F4F3FD; box-shadow:inset 0 0 0 1.5px #D9D6F5 }
+.obac-aj .obac-aj-cell { display:flex; align-items:center; box-sizing:border-box; width:78px; height:36px; padding:0 10px; border-radius:12px; background:#FFFFFF; box-shadow:inset 0 0 0 1px rgba(23,24,44,.16); cursor:pointer }
+.obac-aj .obac-aj-cell:focus-within { outline:2px solid #4A43E0; outline-offset:2px }
+.obac-aj .obac-aj-cell input { width:100%; min-width:0; padding:0; border:0; background:transparent; font-family:inherit; font-size:14px; font-weight:700; color:#17182C }
+.obac-aj .obac-aj-cell input[aria-invalid="true"] { color:#C2570C }
+.obac-aj .obac-aj-cell .obac-aj-sel { font-size:14px }
+.obac-aj .obac-aj-add { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
+.obac-aj .obac-aj-add .obac-aj-cell { width:100px }
+.obac-aj .obac-aj-del { flex:none; display:flex; align-items:center; justify-content:center; width:28px; height:28px; padding:0; border:0; border-radius:14px; background:transparent; color:#56586D; cursor:pointer }
+.obac-aj .obac-aj-del:hover { background:#E6E6EC; color:#8A3B00 }
+
+@media (prefers-reduced-motion:no-preference) {
+  .obac-aj .obac-aj-box { animation:obacRise .55s cubic-bezier(.2,.8,.2,1) both }
+}
+@keyframes obacRise { from { opacity:0; transform:translateY(60px) } to { opacity:1; transform:none } }
+
+/* Phones: the two ways stack, and the fields go two to a row. */
+@media (max-width: 700px) {
+  .obac-aj-paper.obac-aj-paper { padding: 22px 16px 20px; }
+  .obac-aj .obac-aj-box { padding: 18px 14px; }
+  .obac-aj .obac-aj-ways { grid-template-columns: minmax(0,1fr); min-height: 0; }
+  .obac-aj .obac-aj-or { justify-self: center; }
+  .obac-aj .obac-aj-grid.obac-four { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .obac-aj .obac-aj-grid.obac-aj-main { grid-template-columns: minmax(0,1fr); }
+  .obac-aj .obac-aj-footin { flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
+}

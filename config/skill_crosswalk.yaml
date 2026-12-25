@@ -1,0 +1,14 @@
+# Course skills -> goal skills. The catalogue's course topics teach course skills (cs_*, from the course
+# descriptions); goal profiles ask for the hand-written goal skills (sk_*). Nothing linked the two, so no CS
+# course closed an SDE gap: ESO207 (Data Structures) taught cs_data_structures_and_algorithms and counted for
+# nothing towards sk_dsa. Each line: a course skill (or a prefix ending in *) -> {goal skill: factor}; a topic
+# teaching the course skill at weight w also teaches the goal skill at w x factor (recommendation_system graph).
+cs_data_structures_and_algorithms: {sk_dsa: 1.0, sk_algorithms: 0.8}
+cs_software_design_and_development: {sk_programming: 0.6, sk_system_design: 0.6}
+cs_programming_languages_and_compilers: {sk_programming: 0.6}
+cs_operating_systems_and_concurrency: {sk_system_design: 0.5}
+cs_computer_networks: {sk_system_design: 0.4}
+cs_database_systems_and_sql: {sk_system_design: 0.4, sk_web_dev: 0.3}
+cs_distributed_systems: {sk_system_design: 0.8}
+cs_systems_design: {sk_system_design: 1.0}
+cs_fundamentals_of_computing_*: {sk_programming: 0.8}

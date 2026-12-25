@@ -1,0 +1,42 @@
+{
+  "programme": {
+    "id": "BTECH_CHE",
+    "name": "B.Tech in Chemical Engineering",
+    "total_credits_required": 140,
+    "duration_terms": 8,
+    "slots": [
+      {"id": "slot_dc", "type": "DC", "credits": 56},
+      {"id": "slot_de", "type": "DE", "credits": 20},
+      {"id": "slot_oe", "type": "OE", "credits": 15}
+    ]
+  },
+  "courses": [
+    {"code": "MTH102", "title": "Engineering Mathematics II", "dept": "MTH", "credits": 4, "type": "DC", "offered_in": ["EVEN"], "prereq_expr": null, "anti_req": [], "timetable_slot": "A"},
+    {"code": "CHE111", "title": "Introduction to Chemical Engineering", "dept": "ChE", "credits": 4, "type": "DC", "offered_in": ["ODD"], "prereq_expr": null, "anti_req": [], "timetable_slot": "B"},
+    {"code": "CHE211", "title": "Chemical Engineering Thermodynamics", "dept": "ChE", "credits": 4, "type": "DC", "offered_in": ["EVEN"], "prereq_expr": {"AND": ["CHE111"]}, "anti_req": [], "timetable_slot": "A"},
+    {"code": "CHE212", "title": "Heat Transfer", "dept": "ChE", "credits": 4, "type": "DC", "offered_in": ["EVEN"], "prereq_expr": {"AND": ["MTH102"]}, "anti_req": [], "timetable_slot": "B"},
+    {"code": "CHE213", "title": "Fluid Mechanics", "dept": "ChE", "credits": 4, "type": "DC", "offered_in": ["ODD"], "prereq_expr": {"AND": ["CHE111", "MTH102"]}, "anti_req": [], "timetable_slot": "A"},
+    {"code": "CHE221", "title": "Numerical Methods in ChE", "dept": "ChE", "credits": 4, "type": "DC", "offered_in": ["ODD"], "prereq_expr": {"AND": ["MTH102"]}, "anti_req": [], "timetable_slot": "B"},
+    {"code": "CHE311", "title": "Separation Processes", "dept": "ChE", "credits": 4, "type": "DC", "offered_in": ["EVEN"], "prereq_expr": {"AND": ["CHE213", "CHE211"]}, "anti_req": [], "timetable_slot": "C"},
+    {"code": "CHE312", "title": "Chemical Reaction Engineering", "dept": "ChE", "credits": 4, "type": "DC", "offered_in": ["ODD"], "prereq_expr": {"AND": ["CHE211"]}, "anti_req": [], "timetable_slot": "C"},
+    {"code": "CHE313", "title": "Mass Transfer", "dept": "ChE", "credits": 4, "type": "DC", "offered_in": ["ODD"], "prereq_expr": {"AND": ["CHE213"]}, "anti_req": [], "timetable_slot": "D"},
+    {"code": "CHE314", "title": "Process Control", "dept": "ChE", "credits": 4, "type": "DC", "offered_in": ["EVEN"], "prereq_expr": {"AND": ["MTH102", "CHE212"]}, "anti_req": [], "timetable_slot": "D"},
+    {"code": "CHE315", "title": "Transport Phenomena", "dept": "ChE", "credits": 4, "type": "DC", "offered_in": ["ODD"], "prereq_expr": {"AND": ["CHE213", "CHE212"]}, "anti_req": [], "timetable_slot": "E"},
+    {"code": "CHE411", "title": "Process Design", "dept": "ChE", "credits": 4, "type": "DC", "offered_in": ["ODD"], "prereq_expr": {"AND": ["CHE311", "CHE312"]}, "anti_req": [], "timetable_slot": "A"},
+    {"code": "CHE412", "title": "Process Safety", "dept": "ChE", "credits": 4, "type": "DC", "offered_in": ["EVEN"], "prereq_expr": {"AND": ["CHE411"]}, "anti_req": [], "timetable_slot": "A"},
+    {"code": "CHE413", "title": "Process Economics", "dept": "ChE", "credits": 4, "type": "DC", "offered_in": ["EVEN"], "prereq_expr": {"OR": ["CHE311", "CHE312"]}, "anti_req": [], "timetable_slot": "B"},
+    {"code": "CHE321", "title": "Polymer Engineering", "dept": "ChE", "credits": 4, "type": "DE", "offered_in": ["ODD", "EVEN"], "prereq_expr": {"AND": ["CHE211"]}, "anti_req": [], "timetable_slot": "E"},
+    {"code": "CHE322", "title": "Petroleum Refining", "dept": "ChE", "credits": 4, "type": "DE", "offered_in": ["ODD"], "prereq_expr": {"AND": ["CHE211"]}, "anti_req": [], "timetable_slot": "F"},
+    {"code": "CHE323", "title": "Biochemical Engineering", "dept": "ChE", "credits": 4, "type": "DE", "offered_in": ["EVEN"], "prereq_expr": null, "anti_req": [], "timetable_slot": "E"},
+    {"code": "CHE324", "title": "Computational Fluid Dynamics", "dept": "ChE", "credits": 4, "type": "DE", "offered_in": ["ODD"], "prereq_expr": {"AND": ["CHE213"]}, "anti_req": [], "timetable_slot": "F"},
+    {"code": "CHE325", "title": "Process Optimization", "dept": "ChE", "credits": 4, "type": "DE", "offered_in": ["EVEN"], "prereq_expr": {"AND": ["CHE221"]}, "anti_req": [], "timetable_slot": "F"},
+    {"code": "CHE326", "title": "Data Science for Chemical Engineers", "dept": "ChE", "credits": 4, "type": "DE", "offered_in": ["ODD", "EVEN"], "prereq_expr": {"OR": ["MTH102", "CHE221"]}, "anti_req": [], "timetable_slot": "G"},
+    {"code": "CS201", "title": "Data Structures", "dept": "CSE", "credits": 3, "type": "OE", "offered_in": ["ODD", "EVEN"], "prereq_expr": null, "anti_req": [], "timetable_slot": "H"},
+    {"code": "CS202", "title": "Design and Analysis of Algorithms", "dept": "CSE", "credits": 3, "type": "OE", "offered_in": ["EVEN"], "prereq_expr": {"AND": ["CS201"]}, "anti_req": [], "timetable_slot": "G"},
+    {"code": "CS203", "title": "Web Development", "dept": "CSE", "credits": 3, "type": "OE", "offered_in": ["ODD"], "prereq_expr": null, "anti_req": [], "timetable_slot": "H"},
+    {"code": "HSS101", "title": "Principles of Economics", "dept": "HSS", "credits": 3, "type": "OE", "offered_in": ["ODD", "EVEN"], "prereq_expr": null, "anti_req": [], "timetable_slot": "G"},
+    {"code": "HSS102", "title": "Introduction to Psychology", "dept": "HSS", "credits": 3, "type": "OE", "offered_in": ["ODD", "EVEN"], "prereq_expr": null, "anti_req": [], "timetable_slot": "H"},
+    {"code": "MTH301", "title": "Probability and Statistics", "dept": "MTH", "credits": 3, "type": "OE", "offered_in": ["ODD"], "prereq_expr": {"AND": ["MTH102"]}, "anti_req": [], "timetable_slot": "G"},
+    {"code": "MTH302", "title": "Linear Algebra", "dept": "MTH", "credits": 3, "type": "OE", "offered_in": ["EVEN"], "prereq_expr": {"AND": ["MTH102"]}, "anti_req": [], "timetable_slot": "H"}
+  ]
+}

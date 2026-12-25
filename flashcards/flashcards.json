@@ -1,0 +1,636 @@
+{
+  "generated_at": "2026-11-28T12:26:11+00:00",
+  "model": "gemini/gemma-4-26b-a4b-it",
+  "sources": [
+    {
+      "file": "ME_231_pages_10_to_19.pdf",
+      "cards": 44
+    }
+  ],
+  "total_cards": 44,
+  "warnings": [
+    "ME_231_pages_10_to_19.pdf: vision transcription failed on page(s) 1 (the page transcription was cut off); used local extraction",
+    "ME_231_pages_10_to_19.pdf: vision transcription failed on page(s) 3 (the page transcription was cut off); used local extraction",
+    "ME_231_pages_10_to_19.pdf: vision transcription failed on page(s) 4 (the page transcription was cut off); used local extraction",
+    "ME_231_pages_10_to_19.pdf: vision transcription failed on page(s) 5 (the page transcription was cut off); used local extraction",
+    "ME_231_pages_10_to_19.pdf: vision transcription failed on page(s) 7 (the page transcription was cut off); used local extraction",
+    "Removed 2 unusable card(s): needs the notes to make sense"
+  ],
+  "flashcards": [
+    {
+      "id": "e9e120dc448d",
+      "question": "What is the Reynolds Transport Theorem expression for the rate of change of linear momentum of a system $\\frac{d}{dt}(m\\vec{v})_{sys}$ in terms of a control volume ($CV$) and control surface ($CS$)?",
+      "answer": "$$\\frac{d}{dt} \\left( \\int_{CV} \\rho \\vec{u} dV \\right) + \\int_{CS} \\rho \\vec{u} (\\vec{u} \\cdot \\vec{n}) dA = \\sum \\vec{F}$$",
+      "type": "basic",
+      "topic": "Linear Momentum",
+      "difficulty": "hard",
+      "tags": [
+        "reynolds-transport-theorem",
+        "momentum"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 1"
+    },
+    {
+      "id": "15e24cc59a2f",
+      "question": "In the linear momentum equation, what does $\\vec{F}_B$ represent and how is it defined mathematically?",
+      "answer": "$\\vec{F}_B$ represents the **body force** (such as gravitational force), defined as:\n$$\\vec{F}_B = \\int_{CV} \\rho \\vec{g} dV$$",
+      "type": "basic",
+      "topic": "Linear Momentum",
+      "difficulty": "medium",
+      "tags": [
+        "body-force",
+        "gravity"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 1"
+    },
+    {
+      "id": "2a5e0ada0948",
+      "question": "In the linear momentum equation, what does $\\vec{F}_s$ represent and how is it defined mathematically?",
+      "answer": "$\\vec{F}_s$ represents the **surface force** (due to pressure), defined as:\n$$\\vec{F}_s = \\int_{CS} -p d\\vec{A}$$",
+      "type": "basic",
+      "topic": "Linear Momentum",
+      "difficulty": "medium",
+      "tags": [
+        "surface-force",
+        "pressure"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 1"
+    },
+    {
+      "id": "c4e8c6503fd1",
+      "question": "What is the net pressure force $\\int_{CS} -p_a \\vec{n} dA$ acting on a closed surface if the pressure $p_a$ is uniform?",
+      "answer": "$$0$$",
+      "type": "basic",
+      "topic": "Pressure Forces",
+      "difficulty": "medium",
+      "tags": [
+        "pressure",
+        "closed-surface"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 1"
+    },
+    {
+      "id": "c519d7b1076b",
+      "question": "For a steady flow, what is the simplified expression for the total force $\\vec{F}$ using only the control surface ($CS$) integrals?",
+      "answer": "$$\\vec{F} = \\sum_{CS} \\rho \\vec{u} (\\vec{u} \\cdot \\vec{A})$$",
+      "type": "basic",
+      "topic": "Linear Momentum",
+      "difficulty": "medium",
+      "tags": [
+        "steady-flow",
+        "momentum"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 2"
+    },
+    {
+      "id": "8798f03bee45",
+      "question": "What is the mathematical condition for **mass conservation** in a control volume?",
+      "answer": "$$0 = \\frac{d}{dt} \\left( \\int_{CV} \\rho dV \\right) + \\int_{CS} \\rho \\vec{v} \\cdot d\\vec{A}$$",
+      "type": "basic",
+      "topic": "Mass Conservation",
+      "difficulty": "medium",
+      "tags": [
+        "continuity",
+        "mass"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 2"
+    },
+    {
+      "id": "6039d5f389c1",
+      "question": "In a channel of width $b$, if the fluid height changes from $h_1$ to $h_2$ and the velocity changes from $v_1$ to $v_2$, what is the relationship between these variables based on the conservation of mass?",
+      "answer": "$b h_1 v_1 = b h_2 v_2$",
+      "type": "basic",
+      "topic": "Conservation of Mass",
+      "difficulty": "easy",
+      "tags": [
+        "fluid-mechanics",
+        "mass-flow"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 3"
+    },
+    {
+      "id": "7221147516a7",
+      "question": "Given a channel of width $b$ with an inlet height $h_1$ and velocity $v_1$, and an outlet height $h_2$ and velocity $v_2$, express $v_2$ in terms of $h_1, h_2,$ and $v_1$ using the conservation of mass.",
+      "answer": "$v_2 = \\frac{h_1}{h_2} v_1$",
+      "type": "basic",
+      "topic": "Conservation of Mass",
+      "difficulty": "easy",
+      "tags": [
+        "fluid-mechanics",
+        "velocity"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 3"
+    },
+    {
+      "id": "27c14ebd5c67",
+      "question": "What is the integral form of the momentum equation for a control volume (CV)?",
+      "answer": "$$\\sum \\vec{F} = \\frac{\\partial}{\\partial t} \\left( \\int_{CV} \\vec{u} \\rho dV \\right) + \\sum_{out} (\\vec{u}_i \\rho \\vec{u} \\cdot \\vec{A}_i) - \\sum_{in} (\\vec{u}_i \\rho \\vec{u} \\cdot \\vec{A}_i)$$",
+      "type": "basic",
+      "topic": "Momentum Equation",
+      "difficulty": "hard",
+      "tags": [
+        "momentum",
+        "integral-form"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 3"
+    },
+    {
+      "id": "b2c669c333c1",
+      "question": "A fluid flows through a channel of width $b$. At the inlet, the height is $h_1$ and velocity is $v_1$. At the outlet, the height is $h_2$ and velocity is $v_2$. A plate exerts a force $F$ in the negative x-direction. Derive the expression for $F$ accounting for both hydrostatic and momentum flux terms.",
+      "answer": "$F = \\rho g b \\left( \\frac{h_1^2 - h_2^2}{2} \\right) + \\rho b (h_1 v_1^2 - h_2 v_2^2)$",
+      "type": "basic",
+      "topic": "Momentum Equation",
+      "difficulty": "hard",
+      "tags": [
+        "derivation",
+        "force"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 3"
+    },
+    {
+      "id": "c36debdbe2be",
+      "question": "In control volume analysis, why is the atmospheric pressure $p_{atm}$ often eliminated from the momentum equation?",
+      "answer": "Because $p_{atm}$ acts on both the inlet and outlet surfaces, causing the terms to cancel out.",
+      "type": "basic",
+      "topic": "Momentum Equation",
+      "difficulty": "medium",
+      "tags": [
+        "pressure",
+        "simplification"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 4"
+    },
+    {
+      "id": "f64b45cc25a4",
+      "question": "In a control volume analysis involving a gate, if $F_g$ is the force on the gate and $F$ is the total external force, how are they related to the hydrostatic pressure integral $\\int_{D_2}^{D_1} \\rho g y b dy$?",
+      "answer": "$F_g + \\int_{D_2}^{D_1} \\rho g y b dy = F$",
+      "type": "basic",
+      "topic": "Momentum Equation",
+      "difficulty": "medium",
+      "tags": [
+        "gate-force",
+        "hydrostatic"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 4"
+    },
+    {
+      "id": "45dadaed2092",
+      "question": "Evaluate the hydrostatic integral $\\int_{D_2}^{D_1} \\rho g y b dy$ for a gate of width $b$ between vertical positions $D_2$ and $D_1$.",
+      "answer": "$\\frac{\\rho g b (D_1^2 - D_2^2)}{2}$",
+      "type": "basic",
+      "topic": "Hydrostatic Force",
+      "difficulty": "medium",
+      "tags": [
+        "integration",
+        "hydrostatic"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 4"
+    },
+    {
+      "id": "08d212aa6e17",
+      "question": "A gate in a fluid flow is subject to momentum and hydrostatic forces. Using depths $D_1$ and $D_2$, width $b$, and velocities $u_1$ and $u_2$, what is the expression for the total force $F$?",
+      "answer": "$F = \\rho b (u_1^2 D_2 - u_2^2 D_1) + \\frac{\\rho g b (D_1^2 - D_2^2)}{2}$",
+      "type": "basic",
+      "topic": "Momentum Equation",
+      "difficulty": "hard",
+      "tags": [
+        "gate-force",
+        "formula"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 4"
+    },
+    {
+      "id": "166df84e3a81",
+      "question": "A fluid flows through a channel of width $b = 2\\text{ m}$. At the inlet, the height $h_1 = 4\\text{ m}$ and velocity $v_1 = 3\\text{ m/s}$. At the outlet, the height $h_2 = 2\\text{ m}$. Calculate the outlet velocity $v_2$.",
+      "answer": "$v_2 = \\frac{h_1}{h_2} v_1 = \\frac{4}{2} \\times 3 = 6\\text{ m/s}$",
+      "type": "basic",
+      "topic": "Conservation of Mass",
+      "difficulty": "easy",
+      "tags": [
+        "numerical",
+        "velocity"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 3"
+    },
+    {
+      "id": "415a6be7d677",
+      "question": "In the context of fluid mechanics, why is a streamline chosen as a control surface for analysis?",
+      "answer": "Flow cannot be across a streamline.",
+      "type": "basic",
+      "topic": "Fluid Mechanics - Streamlines",
+      "difficulty": "medium",
+      "tags": [
+        "streamline",
+        "flow"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 5"
+    },
+    {
+      "id": "86ea2ba9806a",
+      "question": "Given the formula for drag $D = \\rho v_0^2 b h - \\rho b \\int_{0}^{\\delta} u(L, y)^2 dy$, what do the following variables represent?\n- $\\rho$\n- $v_0$\n- $b$\n- $h$\n- $\\delta$\n- $u(L, y)$",
+      "answer": "- $\\rho$: density\n- $v_0$: inlet velocity\n- $b$: width\n- $h$: height/length scale\n- $\\delta$: boundary layer thickness/limit\n- $u(L, y)$: velocity at the outlet $L$ as a function of $y$",
+      "type": "basic",
+      "topic": "Drag Calculation",
+      "difficulty": "medium",
+      "tags": [
+        "drag",
+        "formula"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 5"
+    },
+    {
+      "id": "ea81b1cd4a2b",
+      "question": "For a flow with width $b$, inlet velocity $v_0$, height $h$, and an outlet velocity profile $u(L, y)$ defined from $y=0$ to $y=\\delta$, what is the formula for total drag $D$?",
+      "answer": "$$D = \\rho v_0^2 b h - \\rho b \\int_{0}^{\\delta} u(L, y)^2 dy$$",
+      "type": "basic",
+      "topic": "Drag Calculation",
+      "difficulty": "hard",
+      "tags": [
+        "drag",
+        "integration"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 5"
+    },
+    {
+      "id": "75380abba870",
+      "question": "In the derivation of drag, what does the expression $\\int_{0}^{\\delta} u(L, y) dy$ equal if the conservation of mass/momentum is applied to the flow (assuming $v_0 h = \\int_{0}^{\\delta} u(L, y) dy$)?",
+      "answer": "$v_0 h$",
+      "type": "basic",
+      "topic": "Conservation Laws",
+      "difficulty": "medium",
+      "tags": [
+        "mass",
+        "momentum"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 5"
+    },
+    {
+      "id": "0ba6f5b2fa40",
+      "question": "What is the general integral form of the Conservation of Mass for a control volume (CV)?",
+      "answer": "$$0 = \\frac{d}{dt} \\left( \\int_{CV} \\rho \\, dV \\right) + \\int_{CS} \\rho (\\vec{u} \\cdot \\hat{n}) \\, dA$$",
+      "type": "basic",
+      "topic": "Conservation of Mass",
+      "difficulty": "hard",
+      "tags": [
+        "mass",
+        "conservation"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 6"
+    },
+    {
+      "id": "ea15baae7d21",
+      "question": "In the Conservation of Mass equation $0 = \\frac{d}{dt} \\left( \\int_{CV} \\rho \\, dV \\right) + \\int_{CS} \\rho (\\vec{u} \\cdot \\hat{n}) \\, dA$, what does the term $\\int_{CS} \\rho (\\vec{u} \\cdot \\hat{n}) \\, dA$ represent?",
+      "answer": "The net mass flow rate across the control surface (CS).",
+      "type": "basic",
+      "topic": "Conservation of Mass",
+      "difficulty": "medium",
+      "tags": [
+        "mass",
+        "flux"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 6"
+    },
+    {
+      "id": "03dec81fc182",
+      "question": "For an incompressible fluid, what is the value of the term $\\frac{d}{dt} \\left( \\int_{CV} \\rho \\, dV \\right)$ in the conservation of mass equation?",
+      "answer": "$0$",
+      "type": "basic",
+      "topic": "Conservation of Mass",
+      "difficulty": "easy",
+      "tags": [
+        "incompressible",
+        "mass"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 6"
+    },
+    {
+      "id": "53e3dd99c7f5",
+      "question": "For a differential streamtube with cross-sectional area $A$, velocity $u_s$, density $\\rho$, and a downstream section with area $A+dA$ and velocity $u_s+du_s$, the incompressible mass balance is given by $0 = -\\rho u_s A + \\rho (u_s + du_s)(A + dA)$ (assuming pressure $p$ relates to momentum, but here mass is conserved). What is the simplified mass balance for this streamtube?",
+      "answer": "$0 = -\\rho u_s A + \\rho (u_s + du_s)(A + dA)$",
+      "type": "basic",
+      "topic": "Mass Balance",
+      "difficulty": "hard",
+      "tags": [
+        "streamtube",
+        "mass"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 6"
+    },
+    {
+      "id": "8b5de9ead905",
+      "question": "What is the expression for Bernoulli's equation along a streamline?",
+      "answer": "$$\\frac{p}{\\rho} + \\frac{v^2}{2} + gz = \\text{constant}$$",
+      "type": "basic",
+      "topic": "Bernoulli's Equation",
+      "difficulty": "medium",
+      "tags": [
+        "fluid_mechanics",
+        "energy"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 8"
+    },
+    {
+      "id": "4aed989dcc52",
+      "question": "In Bernoulli's equation, what does the term $\\frac{v^2}{2}$ represent?",
+      "answer": "Kinetic energy per unit mass (velocity head).",
+      "type": "basic",
+      "topic": "Bernoulli's Equation",
+      "difficulty": "medium",
+      "tags": [
+        "fluid_mechanics"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 8"
+    },
+    {
+      "id": "d7187aa91ff3",
+      "question": "In the context of mass conservation for a channel with varying height, if the height changes from $D_1$ to $D_2$ and velocity changes from $u_1$ to $u_2$, what is the relationship between velocity and diameter/height?",
+      "answer": "$$u_1 D_1^2 = u_2 D_2^2$$",
+      "type": "basic",
+      "topic": "Mass Conservation",
+      "difficulty": "medium",
+      "tags": [
+        "fluid_mechanics",
+        "continuity"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 8"
+    },
+    {
+      "id": "ea116df8d772",
+      "question": "In the energy equation derived from the Reynolds Transport Theorem (RTT) applied to the 1st Law of Thermodynamics, what is the expression for $\\left(\\frac{dE}{dt}\\right)_{\\text{sys}}$?",
+      "answer": "$$\\left(\\frac{dE}{dt}\\right)_{\\text{sys}} = \\left(\\frac{dQ}{dt}\\right) - \\frac{dw}{dt}$$",
+      "type": "basic",
+      "topic": "Energy Equation",
+      "difficulty": "hard",
+      "tags": [
+        "thermodynamics",
+        "rtt"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 8"
+    },
+    {
+      "id": "e52278d70f21",
+      "question": "In the 1st Law of Thermodynamics expression $\\left(\\frac{dE}{dt}\\right)_{\\text{sys}} = \\left(\\frac{dQ}{dt}\\right) - \\frac{dw}{dt}$, what are the sign conventions for heat ($q$) and work ($w$)?",
+      "answer": "$\\dot{q}$ is positive if heat is added to the system; $\\dot{w}$ is positive if work is done by the system on its surroundings.",
+      "type": "basic",
+      "topic": "Energy Equation",
+      "difficulty": "medium",
+      "tags": [
+        "thermodynamics",
+        "sign_convention"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 8"
+    },
+    {
+      "id": "523958b4ba06",
+      "question": "How is the total energy $E_{\\text{sys}}$ expressed in terms of specific energy $e$ and mass $m_{\\text{sys}}$?",
+      "answer": "$$E_{\\text{sys}} = \\int_{m_{\\text{sys}}} e \\, dm = \\int_V e \\rho \\, dV$$",
+      "type": "basic",
+      "topic": "Energy Equation",
+      "difficulty": "hard",
+      "tags": [
+        "thermodynamics",
+        "integration"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 8"
+    },
+    {
+      "id": "ea0f9bfe9ad6",
+      "question": "In the derivation of mass conservation, what is the simplified equation resulting from $A du_s + u_s dA = 0$?",
+      "answer": "The equation represents the conservation of mass for a control volume.",
+      "type": "basic",
+      "topic": "Mass Conservation",
+      "difficulty": "medium",
+      "tags": [
+        "fluid_mechanics"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 7"
+    },
+    {
+      "id": "d5699dba5727",
+      "question": "For a frustum with pressure $P$ at area $A$ and pressure $P+dP$ at area $A+dA$, what is the formula for the average pressure acting normal to the lateral surface?",
+      "answer": "$$\\text{avg Pressure} = \\frac{(P + dP) + P}{2}$$",
+      "type": "basic",
+      "topic": "Momentum Conservation",
+      "difficulty": "medium",
+      "tags": [
+        "fluid_mechanics",
+        "pressure"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 7"
+    },
+    {
+      "id": "11656a08e068",
+      "question": "What is the expression for the net force $F_s$ acting on a fluid element in a channel, expressed in terms of $A$, $dP$, and $dA$?",
+      "answer": "$$F_s = -A dp - \\frac{dp dA}{2}$$",
+      "type": "basic",
+      "topic": "Momentum Conservation",
+      "difficulty": "hard",
+      "tags": [
+        "fluid_mechanics",
+        "derivation"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 7"
+    },
+    {
+      "id": "1f93cd9c35ca",
+      "question": "What is the expression for the buoyancy/gravity force component $F_B$ acting on a fluid element of length $ds$ with angle $\\theta$, area $A$, and density $\\rho$?",
+      "answer": "$$F_B = -\\rho g \\sin\\theta \\left( \\frac{A + A + dA}{2} \\right) ds$$",
+      "type": "basic",
+      "topic": "Momentum Conservation",
+      "difficulty": "hard",
+      "tags": [
+        "fluid_mechanics",
+        "forces"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 7"
+    },
+    {
+      "id": "a115edc8eee0",
+      "question": "In the energy equation for a control volume, what does the term $\\dot{W}$ represent?",
+      "answer": "The rate of work done by the control volume (CV).",
+      "type": "basic",
+      "topic": "Energy Equation",
+      "difficulty": "easy",
+      "tags": [
+        "work",
+        "control volume"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 9"
+    },
+    {
+      "id": "7af5aaf3a6e2",
+      "question": "What are the four components that sum to the total rate of work $\\dot{W}$ for a control volume?",
+      "answer": "$\\dot{W} = \\dot{W}_{shaft} + \\dot{W}_{normal} + \\dot{W}_{shear} + \\dot{W}_{other}$",
+      "type": "basic",
+      "topic": "Energy Equation",
+      "difficulty": "medium",
+      "tags": [
+        "work",
+        "components"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 9"
+    },
+    {
+      "id": "10a86c9912d2",
+      "question": "What is the expression for total energy per unit mass, $e$?",
+      "answer": "$e = e_{internal} + e_{kinetic} + e_{potential} + e_{other}$",
+      "type": "basic",
+      "topic": "Energy Equation",
+      "difficulty": "medium",
+      "tags": [
+        "energy",
+        "definitions"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 9"
+    },
+    {
+      "id": "7a0e294e32e6",
+      "question": "In the context of the energy equation, what does $\\sigma_{nn}$ represent?",
+      "answer": "Normal stress.",
+      "type": "definition",
+      "topic": "Energy Equation",
+      "difficulty": "easy",
+      "tags": [
+        "stress",
+        "normal"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 9"
+    },
+    {
+      "id": "b265dcb257b4",
+      "question": "What is the formula for the rate of normal work $\\dot{W}_{normal}$ performed by a control volume?",
+      "answer": "$$\\dot{W}_{normal} = -\\int_{CS} \\sigma_{nn} \\, d\\vec{A} \\cdot \\vec{u}$$",
+      "type": "basic",
+      "topic": "Energy Equation",
+      "difficulty": "hard",
+      "tags": [
+        "work",
+        "normal stress"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 9"
+    },
+    {
+      "id": "e8c8b33fb5b8",
+      "question": "What is the formula for the rate of work done by shear stresses $\\dot{W}_{shear}$?",
+      "answer": "$$\\dot{W}_{shear} = -\\int_{CS} \\vec{\\tau} \\cdot d\\vec{A} \\, \\vec{u}$$",
+      "type": "basic",
+      "topic": "Energy Equation",
+      "difficulty": "hard",
+      "tags": [
+        "work",
+        "shear stress"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 9"
+    },
+    {
+      "id": "302d2d43e80e",
+      "question": "What is the complete energy equation for a control volume (CV) using $\\dot{Q}$ and $\\dot{W}$?",
+      "answer": "$$\\dot{Q} - \\dot{W} = \\frac{\\partial}{\\partial t} \\left( \\int_{CV} e \\rho \\, dV \\right) + \\int_{CS} e \\rho (\\vec{u} \\cdot \\hat{n}) \\, dA$$",
+      "type": "basic",
+      "topic": "Energy Equation",
+      "difficulty": "hard",
+      "tags": [
+        "energy",
+        "conservation"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 10"
+    },
+    {
+      "id": "9a1b0afb960f",
+      "question": "For frictionless or nonviscous flows, what is the relationship between normal stress $\\sigma_{nn}$ and pressure $P$?",
+      "answer": "$\\sigma_{nn} = -P$",
+      "type": "basic",
+      "topic": "Energy Equation",
+      "difficulty": "medium",
+      "tags": [
+        "stress",
+        "pressure",
+        "viscosity"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 10"
+    },
+    {
+      "id": "184ccd03cb38",
+      "question": "In the energy equation for a control volume, how is the term $\\hat{h}$ (enthalpy) defined in terms of internal energy $\\hat{u}$ and pressure $P$?",
+      "answer": "$\\hat{h} = \\hat{u} + \\frac{P}{\\rho}$",
+      "type": "basic",
+      "topic": "Energy Equation",
+      "difficulty": "medium",
+      "tags": [
+        "enthalpy",
+        "thermodynamics"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 10"
+    },
+    {
+      "id": "b51ba8f707e3",
+      "question": "In the context of enthalpy $\\hat{h} = \\hat{u} + \\frac{P}{\\rho}$, what does the term $\\frac{P}{\\rho}$ represent?",
+      "answer": "Flow work.",
+      "type": "basic",
+      "topic": "Energy Equation",
+      "difficulty": "medium",
+      "tags": [
+        "flow work",
+        "enthalpy"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 10"
+    },
+    {
+      "id": "60095ed3b358",
+      "question": "What is the specific energy equation for a control volume when accounting for shaft work, shear work, and pressure (assuming $\\sigma_{nn} = -P$)?",
+      "answer": "$$\\dot{Q} - \\dot{W}_{shaft} - \\dot{W}_{shear} = \\frac{\\partial}{\\partial t} \\left( \\int_{CV} e \\rho \\, dV \\right) + \\int_{CS} \\left( \\hat{u} + \\frac{u^2}{2} + gz + \\frac{P}{\\rho} \\right) \\rho \\vec{u} \\cdot d\\vec{A}$$",
+      "type": "basic",
+      "topic": "Energy Equation",
+      "difficulty": "hard",
+      "tags": [
+        "energy",
+        "enthalpy"
+      ],
+      "source": "ME_231_pages_10_to_19.pdf",
+      "location": "page 10"
+    }
+  ]
+}

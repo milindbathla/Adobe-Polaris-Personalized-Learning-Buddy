@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning Buddy — Calendar Object Visual Tester</title>
+  <link rel="stylesheet" href="/front/styles.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top-header">
+    <div class="brand">
+      <h1>
+        <span>📅 Learning Buddy — Calendar Object Inspector</span>
+        <span id="connectionStatus" class="status-pill local">Checking API...</span>
+      </h1>
+      <p>Visual testing console for Pure-JSON Bi-Temporal Storage, Lock Rules (HARD/SOFT/FLEXIBLE), Derived Views & Agent Tools</p>
+    </div>
+
+    <div class="header-controls">
+      <div>
+        <label for="studentIdInput">Student ID</label>
+        <input id="studentIdInput" type="text" value="S1024" style="width: 110px;" />
+      </div>
+      <div>
+        <label for="apiUrlInput">API Base URL</label>
+        <input id="apiUrlInput" type="text" value="http://127.0.0.1:8000" style="width: 200px;" />
+      </div>
+      <button class="btn btn-primary" onclick="refreshAll()" style="margin-top: 18px;">🔄 Sync & Refresh</button>
+      <button class="btn btn-secondary" onclick="triggerAuditMissed()" style="margin-top: 18px;">⏰ Audit Missed Blocks</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <!-- LEFT SIDEBAR: Controls & Event Creation -->
+    <aside>
+      <div class="card">
+        <div class="card-header">
+          <h2>➕ Add Event (Student Self-Service)</h2>
+        </div>
+
+        <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px;">
+          <button class="btn btn-secondary btn-sm" onclick="fillPreset('dentist')">⚡ Preset: Dentist (HARD)</button>
+          <button class="btn btn-secondary btn-sm" onclick="fillPreset('hackathon')">⚡ Preset: Hackathon (SOFT)</button>
+          <button class="btn btn-secondary btn-sm" onclick="fillPreset('study')">⚡ Preset: Study Block (FLEX)</button>
+          <button class="btn btn-secondary btn-sm" onclick="fillPreset('overdue')">⚡ Preset: Overdue Quiz</button>
+        </div>
+
+        <form id="createEventForm" onsubmit="handleStudentCreateEvent(event)">
+          <div class="form-group">
+            <label>Event Title</label>
+            <input type="text" id="evTitle" required placeholder="e.g., Dentist Appointment or DSA Practice" value="Dentist Appointment" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Event Type</label>
+              <select id="evType">
+                <option value="MISC">MISC (Personal)</option>
+                <option value="CAMPUS">CAMPUS (Hackathon/Club)</option>
+                <option value="COURSE">COURSE (Quiz/Lab/Class)</option>
+                <option value="STUDY_BLOCK">STUDY_BLOCK (Planner)</option>
+                <option value="ASSESSMENT">ASSESSMENT (Quiz/Mock)</option>
+                <option value="CAREER">CAREER (Intern/Placement)</option>
+                <option value="GOAL_CHECKPOINT">GOAL_CHECKPOINT</option>
+                <option value="COMPETITIVE_EXAM">COMPETITIVE_EXAM</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Lock Level</label>
+              <select id="evLock">
+                <option value="HARD">HARD (Student/Owner Only)</option>
+                <option value="SOFT">SOFT (Needs Confirmation)</option>
+                <option value="FLEXIBLE">FLEXIBLE (Planner Movable)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Start Time</label>
+              <input type="datetime-local" id="evStart" required value="2027-02-18T14:00" />
+            </div>
+            <div class="form-group">
+              <label>End Time</label>
+              <input type="datetime-local" id="evEnd" required value="2027-02-18T15:30" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Course Code (Optional)</label>
+              <input type="text" id="evCourse" placeholder="e.g., CHE213" value="CHE213" />
+            </div>
+            <div class="form-group">
+              <label>Topic IDs (comma-sep)</label>
+              <input type="text" id="evTopics" placeholder="t_distillation, t_vle" value="t_distillation" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Prep Lead Days</label>
+              <input type="number" id="evPrepDays" value="0" min="0" />
+            </div>
+            <div class="form-group">
+              <label>Prep Est. Hours</label>
+              <input type="number" id="evPrepHours" value="0" min="0" step="0.5" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Add Event as Student</button>
+        </form>
+      </div>
+
+      <!-- Query & Derived Views Window -->
+      <div class="card">
+        <div class="card-header">
+          <h2>🔍 Analysis Window & Derived Views</h2>
+        </div>
+        <div class="form-group">
+          <label>Window Start</label>
+          <input type="datetime-local" id="winStart" value="2027-02-18T08:00" />
+        </div>
+        <div class="form-group">
+          <label>Window End</label>
+          <input type="datetime-local" id="winEnd" value="2027-02-19T22:00" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Min Slot (mins)</label>
+            <input type="number" id="minSlotMins" value="30" min="15" />
+          </div>
+          <div class="form-group">
+            <label>Daily Hours (e.g. 8-22)</label>
+            <input type="text" id="dailyWindow" value="8,22" />
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-block" onclick="computeDerivedViews()">⚡ Recompute Free Slots & Views</button>
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN PANEL -->
+    <section>
+      <!-- KPI Summary Row -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Active Events</div>
+          <div class="stat-value" id="statActiveCount">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Free Study Time (Window)</div>
+          <div class="stat-value" id="statFreeHours" style="color: #34d399;">0h 0m</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Weekly Goal Load Factor</div>
+          <div class="stat-value" id="statLoadFactor" style="color: #60a5fa;">1.00x</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Active Conflicts</div>
+          <div class="stat-value" id="statConflictCount" style="color: #f87171;">0</div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('calendar-grid', this)">🗓️ Visual Calendar (Week & Month Grid)</button>
+        <button class="tab-btn" onclick="switchTab('events', this)">📋 Event List & Lock Tester</button>
+        <button class="tab-btn" onclick="switchTab('derived', this)">⏳ Free Slots, Conflicts & Deadlines</button>
+        <button class="tab-btn" onclick="switchTab('agent', this)">🤖 Agent Tool Playground (Sec 5.4)</button>
+        <button class="tab-btn" onclick="switchTab('history', this)">🕓 Bi-Temporal JSON History</button>
+      </div>
+
+      <!-- TAB 0: Actual Visual Calendar Grid (Week Time-Grid & Month Grid) -->
+      <div id="tab-calendar-grid" class="tab-pane">
+        <div class="card">
+          <div class="cal-toolbar">
+            <div class="cal-nav">
+              <button class="btn btn-secondary btn-sm" onclick="navigateCalendar(-1)">◀ Prev</button>
+              <button class="btn btn-secondary btn-sm" onclick="jumpToActiveSemester()">📍 Feb 2027 (Active Term)</button>
+              <button class="btn btn-secondary btn-sm" onclick="navigateCalendar(1)">Next ▶</button>
+              <span id="calendarPeriodTitle" class="cal-title">Feb 15 – Feb 21, 2027</span>
+            </div>
+
+            <div class="view-switcher">
+              <label style="display:inline-flex; align-items:center; gap:6px; margin:0 10px 0 0; cursor:pointer;">
+                <input type="checkbox" id="showFreeSlotsOverlay" checked onchange="renderVisualCalendar()" style="width:auto;" />
+                Show Free Slots Overlay
+              </label>
+              <button id="btnViewWeek" class="btn btn-primary btn-sm" onclick="setCalendarViewMode('week')">7-Day Week Grid</button>
+              <button id="btnViewMonth" class="btn btn-secondary btn-sm" onclick="setCalendarViewMode('month')">Month Grid</button>
+            </div>
+          </div>
+
+          <p style="font-size: 0.78rem; color: var(--muted); margin-bottom: 10px;">
+            💡 <strong>Tip:</strong> Click any empty hour cell on the grid to pre-fill the <em>Add Event</em> form for that slot. Click any event block on the calendar to Edit, Mark Done, or Cancel it. Legend:
+            <span class="badge badge-HARD">🔴 HARD Lock</span>
+            <span class="badge badge-SOFT">🟡 SOFT Lock</span>
+            <span class="badge badge-FLEXIBLE">🟢 FLEXIBLE Lock</span>
+          </p>
+
+          <!-- Week Time-Grid View (08:00 - 22:00 across 7 days) -->
+          <div id="weekCalendarView" class="week-grid-wrapper">
+            <div id="weekHeader" class="week-header"></div>
+            <div id="weekBody" class="week-body"></div>
+          </div>
+
+          <!-- Month Grid View -->
+          <div id="monthCalendarView" style="display: none;">
+            <div id="monthGrid" class="month-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 1: Events & Lock Tester -->
+      <div id="tab-events" class="tab-pane" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <h2>Active Calendar Events</h2>
+            <div class="filter-bar" style="margin-bottom: 0;">
+              <select id="filterType" onchange="renderEventsList()">
+                <option value="ALL">All Event Types</option>
+                <option value="COURSE">COURSE</option>
+                <option value="ACADEMIC">ACADEMIC</option>
+                <option value="COMPETITIVE_EXAM">COMPETITIVE_EXAM</option>
+                <option value="STUDY_BLOCK">STUDY_BLOCK</option>
+                <option value="ASSESSMENT">ASSESSMENT</option>
+                <option value="CAMPUS">CAMPUS</option>
+                <option value="MISC">MISC</option>
+              </select>
+              <label style="display: inline-flex; align-items: center; gap: 6px; margin: 0;">
+                <input type="checkbox" id="includeSeedsToggle" checked onchange="refreshAll()" style="width: auto;" />
+                Include Seed Events
+              </label>
+            </div>
+          </div>
+
+          <div id="eventsContainer" class="events-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Free Slots, Conflicts & Deadlines -->
+      <div id="tab-derived" class="tab-pane" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <h2>⚠️ Detected Schedule Conflicts</h2>
+          </div>
+          <div id="conflictsContainer"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>🎯 Upcoming Deadline Prep Horizon (Next 30 Days)</h2>
+          </div>
+          <div id="deadlinesContainer"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>🟢 Calculated Free Study Slots (In Selected Window)</h2>
+          </div>
+          <div id="freeSlotsContainer" class="slot-grid"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Agent Tool Playground -->
+      <div id="tab-agent" class="tab-pane" style="display: none;">
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="card-header">
+            <h2>🧠 Dedicated Calendar Agent Broker (`POST /api/calendar-agent/ask`)</h2>
+          </div>
+          <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 12px;">
+            All system components (<strong>PLANNER</strong>, <strong>ASSESSMENT_ENGINE</strong>, <strong>CONVERSATION_AGENT</strong>, or any custom dynamic caller role) and the <strong>STUDENT</strong> ask this Dedicated Calendar Agent for planning context or schedule mutations. Supports both <strong>Deterministic</strong> and <strong>LLM / Natural-Language</strong> modes!
+          </p>
+
+          <div class="form-row" style="margin-bottom: 12px;">
+            <div>
+              <label>Preset Component / User Request to Calendar Agent</label>
+              <select id="dedicatedAgentPresetSelect" onchange="loadDedicatedAgentPreset()">
+                <option value="planner_context">1. PLANNER -> GET_PLANNING_CONTEXT (2-Week Snapshot)</option>
+                <option value="planner_sync">2. PLANNER -> SYNC_STUDY_PLAN (Write Study Blocks & Preserve Pinned)</option>
+                <option value="student_direct_edit">3. STUDENT -> USER_DIRECT_EDIT (Direct User Create/Pin Block)</option>
+                <option value="custom_role_llm">4. Custom Caller ('GOAL_COACH_V2') -> LLM / NL Query ('use_llm: true')</option>
+                <option value="assessment_audit">5. ASSESSMENT_ENGINE -> AUDIT_MISSED (Audit Overdue Blocks)</option>
+              </select>
+            </div>
+            <div style="display: flex; align-items: flex-end;">
+              <button class="btn btn-primary btn-block" onclick="executeDedicatedCalendarAgent()">⚡ Ask Dedicated Calendar Agent</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>AgentRequest Envelope (`caller` is dynamic, `use_llm` optional)</label>
+            <textarea id="dedicatedAgentArgs" rows="10" style="font-family: monospace;"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Dedicated Calendar Agent Response (`AgentResponse`)</label>
+            <pre id="dedicatedAgentOutput" class="json-viewer">// Click "Ask Dedicated Calendar Agent" to inspect response...</pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>🤖 Section 5.4 Low-Level Tool Router (`POST /api/agent/execute`)</h2>
+          </div>
+          <p style="font-size: 0.84rem; color: var(--muted); margin-bottom: 12px;">
+            Test how the Conversation Agent interacts with the Calendar Object. Try attempting an unauthorized edit on a <strong>HARD</strong> course/exam event to see the <code>LOCK_VIOLATION</code> guardrail in action!
+          </p>
+
+          <div class="form-row" style="margin-bottom: 12px;">
+            <div>
+              <label>Select Agent Tool</label>
+              <select id="agentToolSelect" onchange="loadAgentToolPreset()">
+                <option value="calendar.query">calendar.query</option>
+                <option value="calendar.free_slots">calendar.free_slots</option>
+                <option value="calendar.conflicts">calendar.conflicts</option>
+                <option value="calendar.propose_changes">calendar.propose_changes (Dry Run)</option>
+                <option value="calendar.create_event_blocked">calendar.create_event (Unrequested CAMPUS -> Blocked!)</option>
+                <option value="calendar.create_event_allowed">calendar.create_event (Student-Requested CAMPUS -> Allowed)</option>
+                <option value="calendar.update_hard_blocked">calendar.update_event (Mutate HARD Quiz -> Blocked!)</option>
+              </select>
+            </div>
+            <div style="display: flex; align-items: flex-end;">
+              <button class="btn btn-primary btn-block" onclick="executeAgentTool()">🚀 Execute Agent Tool Call</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Tool JSON Arguments</label>
+            <textarea id="agentToolArgs" rows="10" style="font-family: monospace;"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Agent Tool Response Output</label>
+            <pre id="agentToolOutput" class="json-viewer">// Click "Execute Agent Tool Call" to inspect output...</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: Bi-Temporal History -->
+      <div id="tab-history" class="tab-pane" style="display: none;">
+        <div class="card">
+          <div class="card-header">
+            <h2>🕓 Bi-Temporal Audit Log (`active_events` vs `event_history`)</h2>
+            <button class="btn btn-secondary btn-sm" onclick="loadHistoryView()">🔄 Reload History</button>
+          </div>
+          <p style="font-size: 0.83rem; color: var(--muted); margin-bottom: 12px;">
+            Edits never overwrite! Every update or cancellation archives the prior version with an <code>invalid_at</code> timestamp and increments <code>version</code>.
+          </p>
+          <pre id="historyJsonViewer" class="json-viewer"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="/front/app.js" onerror="var s=document.createElement('script');s.src='app.js';document.body.appendChild(s);"></script>
+</body>
+</html>
+

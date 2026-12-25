@@ -1,0 +1,225 @@
+{
+  "schema_version": "1.0",
+  "student_id": "DEMO-CSE-01",
+  "is_synthetic": true,
+  "persona_tag": "website demo: second-year CSE, goal ML engineer (entirely made up)",
+  "created_at": "2026-11-28T10:40:00+05:30",
+  "profile": {
+    "programme_type": "BTECH",
+    "department": "CSE",
+    "programme_id": "BTECH_CSE",
+    "year": 2,
+    "cpi": 7.9,
+    "completed": [
+      {
+        "course_code": "ELC111",
+        "grade": "B",
+        "term": "2025-ODD"
+      },
+      {
+        "course_code": "MTH111",
+        "grade": "A",
+        "term": "2025-ODD"
+      },
+      {
+        "course_code": "MTH112",
+        "grade": "A",
+        "term": "2025-ODD"
+      },
+      {
+        "course_code": "PHY114",
+        "grade": "B",
+        "term": "2025-ODD"
+      },
+      {
+        "course_code": "PHY111",
+        "grade": "B",
+        "term": "2025-ODD"
+      },
+      {
+        "course_code": "TA111",
+        "grade": "B",
+        "term": "2025-ODD"
+      },
+      {
+        "course_code": "CHM112",
+        "grade": "B",
+        "term": "2025-ODD"
+      },
+      {
+        "course_code": "CHM113",
+        "grade": "B",
+        "term": "2025-ODD"
+      },
+      {
+        "course_code": "PE111",
+        "grade": "B",
+        "term": "2025-ODD"
+      },
+      {
+        "course_code": "ETH111",
+        "grade": "B",
+        "term": "2025-EVEN"
+      },
+      {
+        "course_code": "MTH113",
+        "grade": "A",
+        "term": "2025-EVEN"
+      },
+      {
+        "course_code": "MTH114",
+        "grade": "A",
+        "term": "2025-EVEN"
+      },
+      {
+        "course_code": "PHY113",
+        "grade": "B",
+        "term": "2025-EVEN"
+      },
+      {
+        "course_code": "CHM111",
+        "grade": "B",
+        "term": "2025-EVEN"
+      },
+      {
+        "course_code": "ESC111",
+        "grade": "A",
+        "term": "2025-EVEN"
+      },
+      {
+        "course_code": "ESC112",
+        "grade": "A",
+        "term": "2025-EVEN"
+      },
+      {
+        "course_code": "LIF111",
+        "grade": "B",
+        "term": "2025-EVEN"
+      },
+      {
+        "course_code": "PE112",
+        "grade": "B",
+        "term": "2025-EVEN"
+      }
+    ],
+    "backlogs": [],
+    "remaining_slots": {
+      "DC": 66,
+      "DE": 72,
+      "ESO": 9,
+      "HSS": 36,
+      "OE": 59,
+      "SCHEME": 9
+    },
+    "credit_headroom_next_term": 6,
+    "electives_done_est": null,
+    "minor_status": "NOT_PURSUING",
+    "practical_count": 0
+  },
+  "goals": [
+    {
+      "goal_id": "G1",
+      "profile_ref": "g_data_science",
+      "custom_text": null,
+      "is_primary": true,
+      "target_date": null,
+      "status": "ACTIVE",
+      "source": "SURVEY",
+      "valid_from": "2026-08-31",
+      "invalid_at": null,
+      "recorded_at": "2026-08-31T00:00:00+05:30"
+    }
+  ],
+  "goal_meta": {
+    "exploring": false,
+    "stability": 1,
+    "switch_trigger": "INTEREST"
+  },
+  "priority_stack": {
+    "version": 1,
+    "streams": [
+      {
+        "stream": "GRADUATION",
+        "weight": 1.0
+      },
+      {
+        "stream": "CPI",
+        "weight": 0.6
+      },
+      {
+        "stream": "GOAL_PRIMARY",
+        "weight": 0.8
+      },
+      {
+        "stream": "WELLBEING",
+        "weight": 0.4
+      }
+    ]
+  },
+  "preferences": {
+    "hours_per_week": 8,
+    "formats": {
+      "VIDEO": 0.5,
+      "TEXT": 0.0,
+      "INTERACTIVE": 0.5
+    },
+    "max_item_minutes": 30,
+    "language": "en",
+    "not_together": [],
+    "pinned": [],
+    "rejected": [],
+    "credit_cap": null,
+    "known_blocker": "EXAMS"
+  },
+  "assessment_settings": {
+    "cadence": "BIWEEKLY",
+    "max_minutes": 20,
+    "preferred_days": [
+      "SAT"
+    ],
+    "blackout_event_types": [
+      "COMPETITIVE_EXAM"
+    ]
+  },
+  "topic_checklist": [],
+  "evidence": [
+    {
+      "id": "E1",
+      "skill_id": "sk_programming",
+      "kind": "GRADE",
+      "score": 0.82,
+      "reliability": 0.9,
+      "source_ref": "grade:ESC111",
+      "observed_at": "2025-12-01"
+    },
+    {
+      "id": "E2",
+      "skill_id": "sk_eng_math",
+      "kind": "GRADE",
+      "score": 0.68,
+      "reliability": 0.9,
+      "source_ref": "grade:MTH113",
+      "observed_at": "2026-05-01"
+    },
+    {
+      "id": "E3",
+      "skill_id": "sk_dsa",
+      "kind": "QUIZ",
+      "score": 0.45,
+      "reliability": 0.85,
+      "source_ref": "diagnostic:dsa",
+      "observed_at": "2026-10-20"
+    },
+    {
+      "id": "E4",
+      "skill_id": "sk_data_science",
+      "kind": "SELF_REPORT",
+      "score": 0.4,
+      "reliability": 0.2,
+      "source_ref": "survey:ml",
+      "skill_area": "ml",
+      "claimed_evidence": 1,
+      "observed_at": "2026-11-01"
+    }
+  ]
+}

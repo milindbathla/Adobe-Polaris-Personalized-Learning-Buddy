@@ -1,0 +1,109 @@
+{
+  "skills": [
+    {"id": "sk_eng_math", "name": "Engineering Mathematics", "kind": "HARD", "levels": 4},
+    {"id": "sk_programming", "name": "Programming Fundamentals", "kind": "HARD", "levels": 4},
+    {"id": "sk_dsa", "name": "Data Structures & Algorithms", "kind": "HARD", "levels": 4},
+    {"id": "sk_algorithms", "name": "Algorithm Design", "kind": "HARD", "levels": 4},
+    {"id": "sk_web_dev", "name": "Web Development", "kind": "HARD", "levels": 4},
+    {"id": "sk_system_design", "name": "System Design", "kind": "HARD", "levels": 4},
+    {"id": "sk_fluid_mech", "name": "Fluid Mechanics", "kind": "HARD", "levels": 4},
+    {"id": "sk_thermo", "name": "Thermodynamics", "kind": "HARD", "levels": 4},
+    {"id": "sk_heat_transfer", "name": "Heat Transfer", "kind": "HARD", "levels": 4},
+    {"id": "sk_vle", "name": "Vapour-Liquid Equilibrium", "kind": "HARD", "levels": 4},
+    {"id": "sk_distillation", "name": "Distillation Column Design", "kind": "HARD", "levels": 4},
+    {"id": "sk_mass_transfer", "name": "Mass Transfer", "kind": "HARD", "levels": 4},
+    {"id": "sk_reaction_eng", "name": "Reaction Engineering", "kind": "HARD", "levels": 4},
+    {"id": "sk_process_control", "name": "Process Control", "kind": "HARD", "levels": 4},
+    {"id": "sk_process_design", "name": "Process Design", "kind": "HARD", "levels": 4},
+    {"id": "sk_safety", "name": "Process Safety", "kind": "HARD", "levels": 4},
+    {"id": "sk_economics", "name": "Engineering Economics", "kind": "HARD", "levels": 4},
+    {"id": "sk_numerical", "name": "Numerical Methods", "kind": "HARD", "levels": 4},
+    {"id": "sk_polymer", "name": "Polymer Science", "kind": "HARD", "levels": 4},
+    {"id": "sk_refining", "name": "Refining Processes", "kind": "HARD", "levels": 4},
+    {"id": "sk_bioprocess", "name": "Bioprocess Engineering", "kind": "HARD", "levels": 4},
+    {"id": "sk_cfd", "name": "Computational Fluid Dynamics", "kind": "HARD", "levels": 4},
+    {"id": "sk_optimization", "name": "Optimization", "kind": "HARD", "levels": 4},
+    {"id": "sk_data_science", "name": "Data Science", "kind": "HARD", "levels": 4},
+    {"id": "sk_probability", "name": "Probability & Statistics", "kind": "HARD", "levels": 4},
+    {"id": "sk_linear_algebra", "name": "Linear Algebra", "kind": "HARD", "levels": 4},
+    {"id": "sk_psychology", "name": "Psychology", "kind": "SOFT", "levels": 4}
+  ],
+  "topics": [
+    {"id": "t_calculus", "course_code": "MTH102", "title": "Multivariable Calculus & ODEs", "study_hours": 12.0, "prep_hours": 4.8, "teaches": [{"skill_id": "sk_eng_math", "target_level": 2, "weight": 0.9}]},
+    {"id": "t_che_intro", "course_code": "CHE111", "title": "Material & Energy Balances", "intro": true, "study_hours": 6.0, "prep_hours": 2.4, "teaches": [{"skill_id": "sk_process_design", "target_level": 1, "weight": 0.6}, {"skill_id": "sk_thermo", "target_level": 1, "weight": 0.4}]},
+    {"id": "t_thermo_laws", "course_code": "CHE211", "title": "Laws of Thermodynamics", "study_hours": 18.0, "prep_hours": 7.2, "teaches": [{"skill_id": "sk_thermo", "target_level": 3, "weight": 0.9}]},
+    {"id": "t_vle", "course_code": "CHE211", "title": "Vapour-Liquid Equilibrium", "prereq_topics": ["t_thermo_laws"], "study_hours": 18.0, "prep_hours": 7.2, "teaches": [{"skill_id": "sk_vle", "target_level": 3, "weight": 0.9}, {"skill_id": "sk_thermo", "target_level": 3, "weight": 0.4}]},
+    {"id": "t_conduction", "course_code": "CHE212", "title": "Conduction and Convection", "study_hours": 18.0, "prep_hours": 7.2, "teaches": [{"skill_id": "sk_heat_transfer", "target_level": 3, "weight": 0.9}]},
+    {"id": "t_bernoulli", "course_code": "CHE213", "title": "Bernoulli Equation & Fluid Statics", "study_hours": 18.0, "prep_hours": 7.2, "teaches": [{"skill_id": "sk_fluid_mech", "target_level": 3, "weight": 0.9}]},
+    {"id": "t_pipe_flow", "course_code": "CHE213", "title": "Pipe Flow and Friction", "prereq_topics": ["t_bernoulli"], "study_hours": 18.0, "prep_hours": 7.2, "teaches": [{"skill_id": "sk_fluid_mech", "target_level": 3, "weight": 0.8}]},
+    {"id": "t_numerical_odes", "course_code": "CHE221", "title": "Numerical Solution of ODEs", "study_hours": 18.0, "prep_hours": 7.2, "teaches": [{"skill_id": "sk_numerical", "target_level": 3, "weight": 0.9}, {"skill_id": "sk_eng_math", "target_level": 3, "weight": 0.4}]},
+    {"id": "t_mccabe_thiele", "course_code": "CHE311", "title": "McCabe-Thiele Distillation Design", "prereq_topics": ["t_vle"], "study_hours": 18.0, "prep_hours": 7.2, "teaches": [{"skill_id": "sk_distillation", "target_level": 3, "weight": 0.9}]},
+    {"id": "t_absorption", "course_code": "CHE311", "title": "Gas Absorption", "study_hours": 12.0, "prep_hours": 4.8, "teaches": [{"skill_id": "sk_mass_transfer", "target_level": 2, "weight": 0.6}]},
+    {"id": "t_kinetics", "course_code": "CHE312", "title": "Reaction Kinetics & Reactor Design", "study_hours": 18.0, "prep_hours": 7.2, "teaches": [{"skill_id": "sk_reaction_eng", "target_level": 3, "weight": 0.9}]},
+    {"id": "t_diffusion", "course_code": "CHE313", "title": "Diffusion and Interphase Transfer", "study_hours": 18.0, "prep_hours": 7.2, "teaches": [{"skill_id": "sk_mass_transfer", "target_level": 3, "weight": 0.9}]},
+    {"id": "t_pid", "course_code": "CHE314", "title": "PID Control and Stability", "study_hours": 18.0, "prep_hours": 7.2, "teaches": [{"skill_id": "sk_process_control", "target_level": 3, "weight": 0.9}]},
+    {"id": "t_transport", "course_code": "CHE315", "title": "Momentum, Heat and Mass Transport", "study_hours": 18.0, "prep_hours": 7.2, "teaches": [{"skill_id": "sk_fluid_mech", "target_level": 3, "weight": 0.5}, {"skill_id": "sk_heat_transfer", "target_level": 3, "weight": 0.5}]},
+    {"id": "t_flowsheet", "course_code": "CHE411", "title": "Flowsheet Synthesis", "study_hours": 18.0, "prep_hours": 7.2, "teaches": [{"skill_id": "sk_process_design", "target_level": 3, "weight": 0.9}]},
+    {"id": "t_hazop", "course_code": "CHE412", "title": "HAZOP Studies", "study_hours": 18.0, "prep_hours": 7.2, "teaches": [{"skill_id": "sk_safety", "target_level": 3, "weight": 0.9}]},
+    {"id": "t_npv", "course_code": "CHE413", "title": "Cost Estimation & NPV", "study_hours": 12.0, "prep_hours": 4.8, "teaches": [{"skill_id": "sk_economics", "target_level": 2, "weight": 0.8}]},
+    {"id": "t_polymers", "course_code": "CHE321", "title": "Polymerisation Kinetics", "study_hours": 18.0, "prep_hours": 7.2, "teaches": [{"skill_id": "sk_polymer", "target_level": 3, "weight": 0.9}]},
+    {"id": "t_refining", "course_code": "CHE322", "title": "Crude Distillation & Cracking", "study_hours": 18.0, "prep_hours": 7.2, "teaches": [{"skill_id": "sk_refining", "target_level": 3, "weight": 0.9}]},
+    {"id": "t_bioreactors", "course_code": "CHE323", "title": "Bioreactor Design", "study_hours": 18.0, "prep_hours": 7.2, "teaches": [{"skill_id": "sk_bioprocess", "target_level": 3, "weight": 0.9}]},
+    {"id": "t_cfd", "course_code": "CHE324", "title": "Finite Volume CFD", "study_hours": 18.0, "prep_hours": 7.2, "teaches": [{"skill_id": "sk_cfd", "target_level": 3, "weight": 0.9}, {"skill_id": "sk_fluid_mech", "target_level": 3, "weight": 0.4}]},
+    {"id": "t_lp", "course_code": "CHE325", "title": "Linear & Nonlinear Programming", "study_hours": 18.0, "prep_hours": 7.2, "teaches": [{"skill_id": "sk_optimization", "target_level": 3, "weight": 0.9}, {"skill_id": "sk_eng_math", "target_level": 3, "weight": 0.3}]},
+    {"id": "t_ml_che", "course_code": "CHE326", "title": "Machine Learning for Process Data", "study_hours": 18.0, "prep_hours": 7.2, "teaches": [{"skill_id": "sk_data_science", "target_level": 3, "weight": 0.9}, {"skill_id": "sk_programming", "target_level": 2, "weight": 0.3}]},
+    {"id": "t_arrays", "course_code": "CS201", "title": "Arrays, Lists and Complexity", "intro": true, "study_hours": 12.0, "prep_hours": 4.8, "teaches": [{"skill_id": "sk_dsa", "target_level": 1, "weight": 0.6}, {"skill_id": "sk_programming", "target_level": 2, "weight": 0.4}]},
+    {"id": "t_binary_trees", "course_code": "CS201", "title": "Binary Trees and Traversals", "prereq_topics": ["t_arrays"], "study_hours": 12.0, "prep_hours": 4.8, "teaches": [{"skill_id": "sk_dsa", "target_level": 2, "weight": 0.8}]},
+    {"id": "t_graph_algos", "course_code": "CS202", "title": "Graph Algorithms", "prereq_topics": ["t_binary_trees"], "study_hours": 18.0, "prep_hours": 7.2, "teaches": [{"skill_id": "sk_algorithms", "target_level": 3, "weight": 0.9}, {"skill_id": "sk_dsa", "target_level": 3, "weight": 0.5}]},
+    {"id": "t_dp", "course_code": "CS202", "title": "Dynamic Programming", "prereq_topics": ["t_arrays"], "study_hours": 18.0, "prep_hours": 7.2, "teaches": [{"skill_id": "sk_algorithms", "target_level": 3, "weight": 0.8}]},
+    {"id": "t_html_js", "course_code": "CS203", "title": "HTML, CSS and JavaScript", "study_hours": 12.0, "prep_hours": 4.8, "teaches": [{"skill_id": "sk_web_dev", "target_level": 2, "weight": 0.9}]},
+    {"id": "t_system_design_basics", "course_code": "CS203", "title": "Client-Server Architecture", "study_hours": 12.0, "prep_hours": 4.8, "teaches": [{"skill_id": "sk_system_design", "target_level": 2, "weight": 0.5}, {"skill_id": "sk_web_dev", "target_level": 2, "weight": 0.3}]},
+    {"id": "t_micro_econ", "course_code": "HSS101", "title": "Microeconomics", "study_hours": 12.0, "prep_hours": 4.8, "teaches": [{"skill_id": "sk_economics", "target_level": 2, "weight": 0.8}]},
+    {"id": "t_cognition", "course_code": "HSS102", "title": "Cognition and Learning", "study_hours": 12.0, "prep_hours": 4.8, "teaches": [{"skill_id": "sk_psychology", "target_level": 2, "weight": 0.8}]},
+    {"id": "t_probability", "course_code": "MTH301", "title": "Probability Distributions", "study_hours": 18.0, "prep_hours": 7.2, "teaches": [{"skill_id": "sk_probability", "target_level": 3, "weight": 0.9}, {"skill_id": "sk_eng_math", "target_level": 3, "weight": 0.3}]},
+    {"id": "t_matrices", "course_code": "MTH302", "title": "Matrices and Eigenvalues", "study_hours": 18.0, "prep_hours": 7.2, "teaches": [{"skill_id": "sk_linear_algebra", "target_level": 3, "weight": 0.9}, {"skill_id": "sk_eng_math", "target_level": 3, "weight": 0.4}]}
+  ],
+  "goal_profiles": [
+    {
+      "id": "g_software_sde",
+      "name": "Software Engineer (SDE)",
+      "tags": ["software", "coding", "placement"],
+      "requirements": [
+        {"skill_id": "sk_dsa", "target_level": 3, "essential": true},
+        {"skill_id": "sk_algorithms", "target_level": 3, "essential": true},
+        {"skill_id": "sk_programming", "target_level": 3, "essential": false},
+        {"skill_id": "sk_web_dev", "target_level": 2, "essential": false},
+        {"skill_id": "sk_system_design", "target_level": 2, "essential": false},
+        {"skill_id": "sk_eng_math", "target_level": 2, "essential": false}
+      ]
+    },
+    {
+      "id": "g_gate_che",
+      "name": "GATE Chemical Engineering",
+      "tags": ["gate", "core_che", "exam"],
+      "requirements": [
+        {"skill_id": "sk_eng_math", "target_level": 3, "essential": true},
+        {"skill_id": "sk_fluid_mech", "target_level": 3, "essential": true},
+        {"skill_id": "sk_thermo", "target_level": 3, "essential": true},
+        {"skill_id": "sk_distillation", "target_level": 3, "essential": true},
+        {"skill_id": "sk_reaction_eng", "target_level": 3, "essential": true},
+        {"skill_id": "sk_mass_transfer", "target_level": 3, "essential": false},
+        {"skill_id": "sk_heat_transfer", "target_level": 3, "essential": false},
+        {"skill_id": "sk_process_control", "target_level": 2, "essential": false}
+      ]
+    },
+    {
+      "id": "g_data_science",
+      "name": "Data Science / Machine Learning",
+      "tags": ["data_science", "ml", "ai", "analytics"],
+      "requirements": [
+        {"skill_id": "sk_data_science", "target_level": 3, "essential": true},
+        {"skill_id": "sk_probability", "target_level": 3, "essential": true},
+        {"skill_id": "sk_linear_algebra", "target_level": 2, "essential": true},
+        {"skill_id": "sk_programming", "target_level": 3, "essential": true},
+        {"skill_id": "sk_eng_math", "target_level": 2, "essential": false},
+        {"skill_id": "sk_optimization", "target_level": 2, "essential": false}
+      ]
+    }
+  ]
+}

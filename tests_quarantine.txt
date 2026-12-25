@@ -1,0 +1,3 @@
+# Known failures (docs/SIMULATION_OPEN_PROBLEMS.md RC9). Each runs as a strict xfail (root conftest.py): a failure not
+# listed here fails the run, and a listed test that starts passing fails it too, so remove its line when fixed.
+# Format: <pytest node id> # <why, and where it is tracked>

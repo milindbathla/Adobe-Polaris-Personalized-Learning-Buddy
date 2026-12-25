@@ -1,0 +1,36 @@
+# Assessment agent (all LLM calls go through LiteLLM, Adobe PS section 5)
+litellm>=1.50
+mcp>=1.0  # litellm >= 1.108 imports it whenever `tools` are passed (function calling)
+tenacity>=8,<10  # litellm imports it on its retry path (num_retries); without it every retried call fails (D50)
+# Agent Gateway (REST + agent tools over the assessment agent and the recommendation system)
+fastapi>=0.100
+uvicorn>=0.23
+pydantic>=2.5
+# Recommendation system
+ortools>=9.8
+numpy>=1.26             # NPTEL lecture -> topic linking (D30); already installed with ortools
+# Calendar object
+python-dateutil>=2.8.2
+# Tests
+pytest>=8.0
+httpx>=0.24
+# Student state (data/student_state): JSON Schema validation
+jsonschema>=4.18
+# Orchestrator: optional local JSON repair (a built-in repair is used when absent)
+json_repair>=0.25
+# KB builder (data/Courses of Study PDFs -> data/kb)
+pdfplumber>=0.11
+pypdf>=4.0              # pre-approved MOOC list (backend/app/ingest/nptel_approved.py, D31): plain text rows
+./flashcards            # Flashcard Engine (local package): cards from a note, through LiteLLM (D70)
+# Postgres store (CLAUDE.md section 3)
+psycopg[binary]>=3.2
+psycopg-pool>=3.2       # mem0's pgvector store opens its connections through a psycopg pool (D111)
+sqlglot>=26,<27         # text-to-SQL: parses the model's query so code can refuse anything but a plain read (text_sql.py)
+# Tunables in config/thresholds.yaml (CLAUDE.md section 5); already pulled in by litellm, now imported directly
+pyyaml>=6.0
+# Dev / tests only: a local Postgres without Docker (binaries ship in the wheel)
+# No Linux arm64 wheel exists (Docker on Apple Silicon); Compose runs its own Postgres there, so it is not needed
+pgserver>=0.1.4; sys_platform != "linux" or platform_machine != "aarch64"
+rapidocr>=3.10,<4        # reads scanned grade sheets and resumes on this machine; models in the wheel (D105)
+tokenizers>=0.23         # teach-back NLI tokenizer (D55)
+mem0ai==2.2.1            # the buddy's memory: hybrid search (meaning + words) over pgvector, model calls through LiteLLM (D111)

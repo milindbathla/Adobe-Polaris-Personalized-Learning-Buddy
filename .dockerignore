@@ -1,0 +1,59 @@
+# Compose supplies local secrets at runtime.
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+**/.claude/settings.local.json
+
+# History, caches, editor files
+.git
+.idea
+.vscode
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/node_modules
+**/.next
+**/*.tsbuildinfo
+**/.mypy_cache
+**/.ruff_cache
+**/*.egg-info
+**/.coverage
+**/.coverage.*
+**/htmlcov
+**/build
+**/dist
+**/*.tmp
+**/*.bak
+**/*.swp
+**/*~
+
+# Local runtime data: mounted by compose, never baked in (student data, accounts, logs, local Postgres)
+out
+backups
+logs
+**/*.log
+**/*.dump
+**/*.pgdump
+**/*.sql.gz
+flashcards/uploads
+data/runtime
+data/incoming
+data/export
+orchestrator/data
+assessment_agent/data
+web/.data
+db-viewer/.data
+docs/todo
+
+# Not used by any running service
+simulation_runs
+orchestrator/test_results
+calander object/test_results
+recommendation_system/test_results
+junit.xml
+coverage.xml
+voice_service/models
+**/.venv

@@ -1,0 +1,102 @@
+.obwf-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding: 24px clamp(16px, 5.5vw, 80px);
+  background: radial-gradient(55% 60% at 8% 6%, rgba(124,77,255,.30) 0, rgba(124,77,255,0) 70%), radial-gradient(45% 50% at 92% 12%, rgba(217,80,156,.20) 0, rgba(217,80,156,0) 70%), radial-gradient(55% 55% at 90% 96%, rgba(255,138,76,.24) 0, rgba(255,138,76,0) 70%), radial-gradient(40% 45% at 30% 100%, rgba(74,67,224,.16) 0, rgba(74,67,224,0) 70%), linear-gradient(160deg, #E7E6F6 0%, #E4E5EE 48%, #EDE7F0 100%);
+  color: #17182C;
+  font-family: var(--font-sans);
+  line-height: normal;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.obwf-page a { color: #17182C; }
+.obwf-page a:hover { color: #3B33C9; }
+.obwf-page a:focus-visible, .obwf-page button:focus-visible, .obwf-page input:focus-visible, .obwf-page select:focus-visible { outline: 2px solid #4A43E0; outline-offset: 3px; }
+main.obwf-page :is(a, button, input, select) { transition: background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .2s ease, transform .14s ease, opacity .18s ease; }
+
+.obwf-grain { position: relative; isolation: isolate; }
+.obwf-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .09  0 0 0 0 .09  0 0 0 0 .17  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  opacity: .3;
+  mix-blend-mode: multiply;
+}
+
+.obwf-stack { width: 100%; max-width: 1024px; min-height: 800px; zoom: .81; display: flex; flex-direction: column; }
+.obwf-nav { display: contents; }
+.obwf-layer { position: relative; z-index: 0; align-self: center; margin-bottom: -24px; }
+.obwf-tabRow { position: relative; z-index: 1; display: flex; width: max-content; height: 34px; }
+.obwf-page .obwf-tab { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 34px; box-sizing: border-box; padding: 0 6px 0 16px; border-radius: 14px 0 0 0; color: #3B3D52; font-size: 13.5px; font-weight: 600; line-height: 1; white-space: nowrap; text-decoration: none; transition: color .18s ease; }
+.obwf-page .obwf-tab:hover { color: #3B33C9; text-decoration: underline; text-underline-offset: 3px; }
+/* The tab runs on into its folder, so a rounded folder corner under it leaves no notch. */
+.obwf-tab::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 30px; background: inherit; pointer-events: none; }
+/* Corner radius follows the stack: the front card is 22, each layer behind is a step softer. */
+.obwf-page .obwf-layer:nth-last-child(2) .obwf-tab { border-radius: 16px 0 0 0; }
+.obwf-page .obwf-layer:nth-last-child(3) .obwf-tab { border-radius: 18px 0 0 0; }
+.obwf-page .obwf-layer:nth-last-child(4) .obwf-tab { border-radius: 20px 0 0 0; }
+.obwf-page .obwf-layer:nth-last-child(5) .obwf-tab { border-radius: 22px 0 0 0; }
+.obwf-page .obwf-tab:focus-visible { outline-offset: 2px; }
+.obwf-tabNum { font-size: 11.5px; font-weight: 700; letter-spacing: .3px; opacity: .75; }
+.obwf-slope { display: block; flex: none; margin-left: -1px; }
+.obwf-page .obwf-layerBody { position: relative; display: block; height: 20px; border-radius: 26px 26px 0 0; text-decoration: none; transition: filter .18s ease; }
+/* Folder bodies run on behind the layers in front, so the stack reads as one pile with no gaps. */
+.obwf-layerBody::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 96px; background: inherit; pointer-events: none; }
+.obwf-page .obwf-layer:nth-last-child(2) .obwf-layerBody { border-radius: 30px 30px 0 0; }
+.obwf-page .obwf-layer:nth-last-child(3) .obwf-layerBody { border-radius: 34px 34px 0 0; }
+.obwf-page .obwf-layer:nth-last-child(4) .obwf-layerBody { border-radius: 38px 38px 0 0; }
+.obwf-page .obwf-layer:nth-last-child(5) .obwf-layerBody { border-radius: 42px 42px 0 0; }
+.obwf-page .obwf-layer:hover .obwf-layerBody, .obwf-page .obwf-layer:hover .obwf-tab { filter: brightness(1.04); }
+
+.obwf-front { position: relative; flex: 1; display: flex; flex-direction: column; }
+.obwf-activeRow { position: relative; display: flex; width: max-content; height: 44px; }
+.obwf-active { display: inline-flex; align-items: center; height: 44px; box-sizing: border-box; padding: 0 6px 0 22px; border-radius: 14px 0 0 0; background: #FFFFFF; color: #17182C; }
+.obwf-active > p { margin: 0; font-size: 15px; font-weight: 700; line-height: 1; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+.obwf-activeNum { font-size: 12px; font-weight: 700; letter-spacing: .4px; color: #4A43E0; }
+.obwf-card { position: relative; flex: 1; box-sizing: border-box; padding: 35px 58px; border-radius: 22px; background: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; gap: 19px; box-shadow: 0 30px 60px -34px rgba(74,67,224,.45), 0 2px 0 rgba(255,255,255,.6) inset; }
+@media (prefers-reduced-motion: no-preference) {
+  .obwf-front { animation: obwfRise .55s ease-out both; }
+}
+@keyframes obwfRise {
+  from { transform: translateY(120px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.obwf-question { display: inline-block; align-self: flex-start; max-width: 100%; box-sizing: border-box; padding: 12px 28px; border-radius: 0 30px 30px 30px; background: #F1F1F6; }
+.obwf-question h1 { margin: 0; font-size: 38px; font-weight: 700; line-height: 1.15; letter-spacing: -1.2px; color: #17182C; }
+
+.obwf-page .obwf-skip { display: inline-flex; align-items: center; min-height: 44px; font-size: 17px; font-weight: 700; color: #17182C; text-decoration: underline; text-underline-offset: 4px; }
+.obwf-page .obwf-skip:hover { color: #3B33C9; }
+.obwf-page .obwf-primary { box-shadow: 0 1px 2px rgba(23,24,44,.10), 0 8px 18px -10px rgba(74,67,224,.75); }
+.obwf-page .obwf-primary:hover { background: #3B33C9; }
+.obwf-page .obwf-primary:active { transform: translateY(1px) scale(.985); }
+.obwf-page .obwf-primary:disabled { background: #C9C7F2; box-shadow: none; cursor: not-allowed; }
+.obwf-page .obwf-cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 220px; height: 60px; box-sizing: border-box; padding: 0 32px; border: 0; border-radius: 30px; background: #4A43E0; color: #FFFFFF; font-family: inherit; font-size: 19px; font-weight: 700; text-decoration: none; cursor: pointer; }
+.obwf-page .obwf-cta:hover { color: #FFFFFF; }
+.obwf-page .obwf-cta.obwf-primary:hover { background: #3B33C9; }
+.obwf-page .obwf-cta.obwf-primary:disabled { background: #C9C7F2; }
+/* Text fields sit in their own rounded pill: no focus box drawn around the bare input (the caret shows focus). */
+.obwf-page input[type="text"]:focus, .obwf-page input[type="text"]:focus-visible, .obwf-page input:not([type]):focus-visible,
+.obwf-page textarea:focus, .obwf-page textarea:focus-visible { outline: none; box-shadow: none; }
+
+/* Phones: only the current folder; the earlier tabs do not fit. */
+@media (max-width: 700px) {
+  .obwf-page { padding: 16px 12px; }
+  .obwf-stack { zoom: 1; min-height: 0; }
+  /* the nearest earlier step stays, as the way back */
+  .obwf-layer:not(:last-child) { display: none; }
+  .obwf-layer .obwf-tabRow { margin-left: 0 !important; }
+  .obwf-page .obwf-activeRow { margin-left: 0 !important; }
+  .obwf-card { padding: 24px 16px; }
+  .obwf-question h1 { font-size: 28px; }
+}
+.obwf-page button.obwf-skip { border: 0; background: transparent; font-family: inherit; cursor: pointer; padding: 0; }

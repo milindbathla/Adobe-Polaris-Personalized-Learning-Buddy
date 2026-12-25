@@ -1,0 +1,14 @@
+# Core data modeling & validation
+pydantic>=2.0.0
+
+# RFC-5545 recurrence (RRULE) expansion
+python-dateutil>=2.8.2
+
+# REST API & Agent Tool Server
+fastapi>=0.100.0
+uvicorn>=0.23.0
+
+# Testing suite
+pytest>=7.4.0
+httpx>=0.24.0
+

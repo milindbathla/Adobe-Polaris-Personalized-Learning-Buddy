@@ -1,0 +1,3565 @@
+{
+ "core-b1-mcq_4-28985e3b12": {
+  "item": {
+   "item_id": "core-b1-mcq_4-28985e3b12",
+   "version": 1,
+   "stem": "In the Reynolds transport theorem for a material volume V(t) that coincides at time t with a fixed control volume, d/dt of the integral of ρφ dV over V(t) is expressed through the control volume. Which statement gives the correct form of this result, where φ is a property per unit mass and v is the fluid velocity?",
+   "format": "mcq_4",
+   "skill_primary": "core",
+   "skill_secondary": null,
+   "layers": [
+    {
+     "layer": "L1",
+     "skill_id": "core",
+     "description": "Read that the rate of change of a property of a material volume is asked for"
+    },
+    {
+     "layer": "L2",
+     "skill_id": "core",
+     "description": "Recall the Reynolds transport theorem: accumulation in the volume plus net convective outflow through the surface"
+    }
+   ],
+   "bloom_level": 1,
+   "options": [
+    {
+     "option_id": "A",
+     "text": "Net outward flux of ρφ v across the bounding surface only, since steady state removes accumulation",
+     "correct": false,
+     "misconception_id": "steady_state_assumed",
+     "failed_layer": "L1",
+     "rationale": "Assumes steady flow, which the question does not state, and drops the accumulation term."
+    },
+    {
+     "option_id": "B",
+     "text": "Rate of change inside the fixed volume plus the net outward flux of ρφ v across its bounding surface",
+     "correct": true,
+     "misconception_id": null,
+     "failed_layer": null,
+     "rationale": "Correct statement of the theorem."
+    },
+    {
+     "option_id": "C",
+     "text": "Rate of change inside the fixed volume only, since the material volume has no flux across its surface",
+     "correct": false,
+     "misconception_id": "material_volume_confusion",
+     "failed_layer": "L2",
+     "rationale": "Applies the no-flux property of the material volume to the fixed control volume and drops the convective term."
+    },
+    {
+     "option_id": "D",
+     "text": "Rate of change inside the fixed volume minus the net outward flux of ρφ v across its bounding surface",
+     "correct": false,
+     "misconception_id": "sign_of_flux_term",
+     "failed_layer": "L3",
+     "rationale": "Right terms but flux sign reversed, treating outflow as an input."
+    }
+   ],
+   "answer_key": "B",
+   "stages": [],
+   "rubric": [
+    {
+     "criterion_id": "core-b1-mcq_4-28985e3b12-c1",
+     "version": 1,
+     "text": "Identifies the theorem as accumulation in the control volume plus net outward convective flux of the property",
+     "source_ref": "course:CHE611#Transport theorem",
+     "layer": "L2",
+     "skill_id": "core",
+     "bloom_level": 1,
+     "weight": 10.0,
+     "anchor_pass": "Accumulation plus net outflow of ρφ v",
+     "anchor_fail": "Accumulation only",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    }
+   ],
+   "unit_tests": [],
+   "reference_solution": "Reynolds transport theorem: d/dt ∫_V(t) ρφ dV = ∫_CV ∂(ρφ)/∂t dV + ∮_CS ρφ (v·n) dS. This is the accumulation term plus the net outward convective flux.",
+   "hints": [
+    "The material volume moves with the fluid, but the control volume is fixed in space.",
+    "Think about what crosses the boundary of the fixed volume in addition to what accumulates inside it."
+   ],
+   "explanation": "The Reynolds transport theorem relates the change of a property of a material volume to a fixed control volume [course:CHE611]. It states that the rate equals the accumulation within the control volume plus the net outward convective flux of ρφ v through its surface [course:CHE611]. Dropping either term, or reversing the flux sign, breaks this relation [course:CHE611].",
+   "course_code": "CHE611",
+   "module_id": "",
+   "source_ref": "course:CHE611",
+   "topic": "Transport theorem",
+   "topic_matched": "Transport theorem",
+   "textbook_ref": "Bird, Stewart and Lightfoot, Transport Phenomena",
+   "guess_c": 0.25,
+   "difficulty_label": "medium",
+   "difficulty_b0": 0.0,
+   "difficulty_b": 0.0,
+   "n_responses": 0,
+   "discrimination_a": 1.0,
+   "expected_time_s": 60.0,
+   "rapid_guess_s": 6.0,
+   "status": "rejected",
+   "cell": {
+    "student_id": "S0001",
+    "assessment_type": "warmup",
+    "skill": "core",
+    "bloom_level": 1,
+    "difficulty_band": "medium",
+    "format": "mcq_4",
+    "count": 1,
+    "target_level": 0,
+    "prior_p_l0": 0.41,
+    "reason": "eval dataset: CHE611 core b1 mcq_4",
+    "course_code": "CHE611",
+    "cell_id": "warmup:core:b1:medium:mcq_4:CHE611",
+    "topic": "Transport theorem",
+    "max_item_time_s": 180
+   },
+   "gen_meta": {
+    "chunk_ids": [
+     "course:CHE611"
+    ],
+    "grounding": "ungrounded",
+    "bloom_original": null
+   }
+  },
+  "eval_status": "rejected",
+  "eval_solver_answer": null
+ },
+ "core-b1-mcq_4-66e0324a04": {
+  "item": {
+   "item_id": "core-b1-mcq_4-66e0324a04",
+   "version": 1,
+   "stem": "A plant handles a flammable liquid whose vapour can form an explosive mixture with air. Which quantity defines the vapour concentration range, in volume percent in air, within which the mixture can ignite when it meets an ignition source?",
+   "format": "mcq_4",
+   "skill_primary": "core",
+   "skill_secondary": null,
+   "layers": [
+    {
+     "layer": "L1",
+     "skill_id": "core",
+     "description": "Read that the question asks for the concentration range that supports ignition."
+    },
+    {
+     "layer": "L2",
+     "skill_id": "core",
+     "description": "Recall the flammability (explosive) limits as the defining property."
+    }
+   ],
+   "bloom_level": 1,
+   "options": [
+    {
+     "option_id": "A",
+     "text": "The threshold limit range between the short-term and long-term exposures",
+     "correct": false,
+     "misconception_id": "toxic_exposure_vs_flammability",
+     "failed_layer": "L2",
+     "rationale": "Threshold limit values concern toxic exposure to workers, not ignition of vapour in air."
+    },
+    {
+     "option_id": "B",
+     "text": "The flammability range between the lower and upper explosive limits",
+     "correct": true,
+     "misconception_id": null,
+     "failed_layer": null,
+     "rationale": "Correct: the lower and upper flammable limits bound the ignitable vapour concentration in air."
+    },
+    {
+     "option_id": "C",
+     "text": "The relief set range between the opening and reseating pressures",
+     "correct": false,
+     "misconception_id": "relief_pressure_confusion",
+     "failed_layer": "L1",
+     "rationale": "Relief set pressures belong to pressure protection devices, which is a misreading of what is asked."
+    },
+    {
+     "option_id": "D",
+     "text": "The flash point range between the lowest and highest storage temperatures",
+     "correct": false,
+     "misconception_id": "flash_point_as_conc_range",
+     "failed_layer": "L2",
+     "rationale": "Flash point is a temperature, not a concentration range, so it does not answer the question."
+    }
+   ],
+   "answer_key": "B",
+   "stages": [],
+   "rubric": [
+    {
+     "criterion_id": "core-b1-mcq_4-66e0324a04-c1",
+     "version": 1,
+     "text": "Identifies the flammability (explosive) limits as the concentration range for ignition.",
+     "source_ref": "course:CHE201#Safety aspects in different Chemical Industries",
+     "layer": "L2",
+     "skill_id": "core",
+     "bloom_level": 1,
+     "weight": 10.0,
+     "anchor_pass": "Lower and upper explosive limits",
+     "anchor_fail": "Flash point",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    }
+   ],
+   "unit_tests": [],
+   "reference_solution": "The flammable (explosive) limits, lower and upper, give the vapour-in-air concentration range, in volume percent, in which ignition can occur. Below the lower limit the mixture is too lean and above the upper limit it is too rich.",
+   "hints": [
+    "Think about a property expressed as a concentration, not a temperature or a pressure.",
+    "Such a range has a lean boundary and a rich boundary."
+   ],
+   "explanation": "Fire and explosion hazards in process industries are characterised by flammability limits, the vapour concentration range in air that can ignite [course:CHE201]. Flash point is a temperature and exposure limits concern toxicity, so they do not define this range [course:CHE201].",
+   "course_code": "CHE201",
+   "module_id": "",
+   "source_ref": "course:CHE201",
+   "topic": "Safety aspects in different Chemical Industries",
+   "topic_matched": "Safety aspects in different Chemical Industries",
+   "textbook_ref": "Perry's Chemical Engineers' Handbook, The McGraw-Hill Companies, Inc., 2008",
+   "guess_c": 0.25,
+   "difficulty_label": "medium",
+   "difficulty_b0": 0.0,
+   "difficulty_b": 0.0,
+   "n_responses": 0,
+   "discrimination_a": 1.0,
+   "expected_time_s": 45.0,
+   "rapid_guess_s": 4.5,
+   "status": "rejected",
+   "cell": {
+    "student_id": "S0001",
+    "assessment_type": "warmup",
+    "skill": "core",
+    "bloom_level": 1,
+    "difficulty_band": "medium",
+    "format": "mcq_4",
+    "count": 1,
+    "target_level": 0,
+    "prior_p_l0": 0.41,
+    "reason": "eval dataset: CHE201 core b1 mcq_4",
+    "course_code": "CHE201",
+    "cell_id": "warmup:core:b1:medium:mcq_4:CHE201",
+    "topic": "Safety aspects in different Chemical Industries",
+    "max_item_time_s": 180
+   },
+   "gen_meta": {
+    "chunk_ids": [
+     "course:CHE201"
+    ],
+    "grounding": "ungrounded",
+    "bloom_original": null
+   }
+  },
+  "eval_status": "rejected",
+  "eval_solver_answer": null
+ },
+ "core-b2-numeric-3d6197c9c3": {
+  "item": {
+   "item_id": "core-b2-numeric-3d6197c9c3",
+   "version": 1,
+   "stem": "A flat wall has surface area 2 m^2. Its hot face is at 400 K and its cold face is at 300 K. Heat flows through it by conduction only, at a steady rate of 1000 W. The same 2 m^2 cold face then loses this heat to ambient air at 280 K by convection alone, at the same steady rate. What is the convective heat transfer coefficient h, in W/(m^2 K)? Take the cold-face temperature as 300 K.",
+   "format": "numeric",
+   "skill_primary": "core",
+   "skill_secondary": null,
+   "layers": [
+    {
+     "layer": "L1",
+     "skill_id": "core",
+     "description": "Identify that the convective step uses the cold-face-to-ambient temperature difference, not the wall temperature difference"
+    },
+    {
+     "layer": "L2",
+     "skill_id": "core",
+     "description": "Choose Newton's law of cooling as the convection rate law, rather than the conduction law"
+    },
+    {
+     "layer": "L4",
+     "skill_id": "core",
+     "description": "Compute h = q/(A*dT) correctly"
+    },
+    {
+     "layer": "L5",
+     "skill_id": "core",
+     "description": "Report h in W/(m^2 K)"
+    }
+   ],
+   "bloom_level": 2,
+   "options": [],
+   "answer_key": {
+    "value": 25,
+    "unit": "W/(m^2 K)",
+    "tolerance": 0.01
+   },
+   "stages": [],
+   "rubric": [
+    {
+     "criterion_id": "core-b2-numeric-3d6197c9c3-c1",
+     "version": 1,
+     "text": "Uses Newton's law of cooling q = h A (Ts - Tinf) for the convective step",
+     "source_ref": "course:CHE212#Modes of heat transfer (Conduction, convection, radiation)",
+     "layer": "L2",
+     "skill_id": "core",
+     "bloom_level": 2,
+     "weight": 4.0,
+     "anchor_pass": "q = hA(300-280)",
+     "anchor_fail": "Uses q = kA dT/dx for the air film",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b2-numeric-3d6197c9c3-c2",
+     "version": 1,
+     "text": "Uses dT = 20 K (surface to ambient), not 100 K (across the wall)",
+     "source_ref": "course:CHE212#Modes of heat transfer (Conduction, convection, radiation)",
+     "layer": "L1",
+     "skill_id": "core",
+     "bloom_level": 2,
+     "weight": 3.0,
+     "anchor_pass": "dT = 300 - 280 = 20 K",
+     "anchor_fail": "dT = 400 - 300 = 100 K, giving h = 5",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b2-numeric-3d6197c9c3-c3",
+     "version": 1,
+     "text": "Reports 25 with unit W/(m^2 K)",
+     "source_ref": "course:CHE212#Modes of heat transfer (Conduction, convection, radiation)",
+     "layer": "L5",
+     "skill_id": "core",
+     "bloom_level": 2,
+     "weight": 3.0,
+     "anchor_pass": "25 W/(m^2 K)",
+     "anchor_fail": "25 W or 12.5 W/(m^2 K)",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    }
+   ],
+   "unit_tests": [],
+   "reference_solution": "Steady state: heat conducted through the wall equals heat convected from the cold face, so q = 1000 W. Newton's law of cooling: q = h A (Ts - Tinf). Solve for h: h = q / (A (Ts - Tinf)) = 1000 / (2 x (300 - 280)) = 1000 / 40 = 25 W/(m^2 K). The wall temperature difference of 100 K belongs to conduction and is not used here.",
+   "hints": [
+    "Which temperature difference drives convection from a surface into the surrounding fluid?",
+    "Heat conducted through the wall equals heat convected away at steady state."
+   ],
+   "explanation": "At steady state the heat conducted through the wall equals the heat convected from its cold face [course:CHE212]. Convection follows Newton's law of cooling, q = hA(Ts - Tinf), driven by the surface-to-fluid temperature difference of 20 K [course:CHE212]. Hence h = 1000/(2 x 20) = 25 W/(m^2 K) [course:CHE212].",
+   "course_code": "CHE212",
+   "module_id": "CHE212",
+   "source_ref": "course:CHE212",
+   "topic": "Modes of heat transfer (Conduction, convection, radiation)",
+   "topic_matched": "Modes of heat transfer (Conduction, convection, radiation)",
+   "textbook_ref": "Incropera, DeWitt, Bergman and Lavine, Incropera's Principles of Heat and Mass Transfer, Wiley India ed.",
+   "guess_c": 0.0,
+   "difficulty_label": "medium",
+   "difficulty_b0": 1.5,
+   "difficulty_b": 1.5,
+   "n_responses": 0,
+   "discrimination_a": 1.0,
+   "expected_time_s": 90.0,
+   "rapid_guess_s": 9.0,
+   "status": "validated",
+   "cell": {
+    "student_id": "S0001",
+    "assessment_type": "warmup",
+    "skill": "core",
+    "bloom_level": 2,
+    "difficulty_band": "medium",
+    "format": "numeric",
+    "count": 1,
+    "target_level": 0,
+    "prior_p_l0": 0.41,
+    "reason": "eval dataset: CHE212 core b2 numeric",
+    "course_code": "CHE212",
+    "cell_id": "warmup:core:b2:medium:numeric:CHE212",
+    "topic": "Modes of heat transfer (Conduction, convection, radiation)",
+    "max_item_time_s": 180
+   },
+   "gen_meta": {
+    "chunk_ids": [
+     "course:CHE212"
+    ],
+    "grounding": "ungrounded",
+    "bloom_original": 2
+   }
+  },
+  "eval_status": "validated",
+  "eval_solver_answer": 25.0
+ },
+ "core-b3-numeric-1bfa45eb27": {
+  "item": {
+   "item_id": "core-b3-numeric-1bfa45eb27",
+   "version": 1,
+   "stem": "A liquid-phase first-order reaction A -> B (rate = k C_A, k = 0.050 min^-1) is carried out at constant temperature and constant density in an ideal continuous stirred tank reactor (CSTR) at steady state. The feed is 0.20 m^3/min with C_A0 = 2.0 kmol/m^3. The reactor volume is 8.0 m^3. Work through the checkpoints and find the exit concentration C_A in kmol/m^3.",
+   "format": "numeric",
+   "skill_primary": "core",
+   "skill_secondary": null,
+   "layers": [
+    {
+     "layer": "L2",
+     "skill_id": "core",
+     "description": "Choose the steady-state mole balance for a perfectly mixed CSTR (exit composition equals tank composition)."
+    },
+    {
+     "layer": "L3",
+     "skill_id": "core",
+     "description": "Set up V = F_A0 X / (-r_A) with -r_A = k C_A, giving C_A = C_A0/(1 + k tau)."
+    },
+    {
+     "layer": "L4",
+     "skill_id": "core",
+     "description": "Compute tau = V/v0 and then C_A."
+    },
+    {
+     "layer": "L5",
+     "skill_id": "core",
+     "description": "Report with correct unit kmol/m^3."
+    }
+   ],
+   "bloom_level": 3,
+   "options": [],
+   "answer_key": {
+    "value": 1.43,
+    "unit": "kmol/m^3",
+    "tolerance": 0.01
+   },
+   "stages": [
+    {
+     "stage_id": "S1",
+     "prompt": "Which balance applies: the exit concentration of an ideal CSTR equals the concentration inside, so the rate is evaluated at which concentration (C_A0 or C_A)?",
+     "layer": "L2",
+     "answer_key": "C_A (exit concentration)"
+    },
+    {
+     "stage_id": "S2",
+     "prompt": "Write the design equation in terms of tau = V/v0 and give the space time tau in min.",
+     "layer": "L3",
+     "answer_key": "C_A = C_A0/(1 + k tau); tau = 40 min"
+    },
+    {
+     "stage_id": "S3",
+     "prompt": "Compute the product k tau (dimensionless).",
+     "layer": "L4",
+     "answer_key": "2.0"
+    },
+    {
+     "stage_id": "S4",
+     "prompt": "Find C_A in kmol/m^3.",
+     "layer": "L5",
+     "answer_key": "1.43"
+    }
+   ],
+   "rubric": [
+    {
+     "criterion_id": "core-b3-numeric-1bfa45eb27-c1",
+     "version": 1,
+     "text": "Uses the CSTR balance with the rate evaluated at exit concentration.",
+     "source_ref": "course:CHE261#Introduction to reactors",
+     "layer": "L2",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "-r_A = k C_A at the exit",
+     "anchor_fail": "Uses a plug-flow integral exp(-k tau)",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-numeric-1bfa45eb27-c2",
+     "version": 1,
+     "text": "Sets up C_A = C_A0/(1 + k tau) with tau = V/v0.",
+     "source_ref": "course:CHE261#Introduction to reactors",
+     "layer": "L3",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "tau = 8/0.2 = 40 min",
+     "anchor_fail": "tau = v0/V",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-numeric-1bfa45eb27-c3",
+     "version": 1,
+     "text": "Computes the numerical value correctly.",
+     "source_ref": "course:CHE261#Introduction to reactors",
+     "layer": "L4",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 2.0,
+     "anchor_pass": "2.0/3.0 -> 0.667 ... C_A = 2/3 = 0.667? no: 2.0/(1+2)=0.667",
+     "anchor_fail": "Arithmetic slip in 1 + k tau",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:fail"
+    },
+    {
+     "criterion_id": "core-b3-numeric-1bfa45eb27-c4",
+     "version": 1,
+     "text": "Reports the value with the unit kmol/m^3.",
+     "source_ref": "course:CHE261#Introduction to reactors",
+     "layer": "L5",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 2.0,
+     "anchor_pass": "kmol/m^3",
+     "anchor_fail": "no unit or min^-1",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    }
+   ],
+   "unit_tests": [],
+   "reference_solution": "tau = V/v0 = 8.0/0.20 = 40 min. k tau = 0.050 x 40 = 2.0. C_A = C_A0/(1 + k tau) = 2.0/3.0 = 0.667 kmol/m^3.",
+   "hints": [
+    "In a perfectly mixed tank the reaction occurs at the exit concentration.",
+    "Find the space time first, then combine it with the rate constant.",
+    "Substitute the first-order rate into the CSTR mole balance and solve for C_A."
+   ],
+   "explanation": "An ideal CSTR is perfectly mixed, so the reaction rate is evaluated at the exit concentration [course:CHE261]. The steady-state balance for first-order kinetics gives C_A = C_A0/(1 + k tau) [course:CHE261]. With tau = 40 min and k tau = 2.0, C_A = 0.667 kmol/m^3 [course:CHE261].",
+   "course_code": "CHE261",
+   "module_id": "",
+   "source_ref": "course:CHE261",
+   "topic": "Introduction to reactors",
+   "topic_matched": "Introduction to reactors",
+   "textbook_ref": "Jacob A. Moulijn, Michiel Makkee, Chemical Process Technology, 2nd Edition",
+   "guess_c": 0.0,
+   "difficulty_label": "medium",
+   "difficulty_b0": 0.0,
+   "difficulty_b": 0.0,
+   "n_responses": 0,
+   "discrimination_a": 1.0,
+   "expected_time_s": 240.0,
+   "rapid_guess_s": 24.0,
+   "status": "rejected",
+   "cell": {
+    "student_id": "S0001",
+    "assessment_type": "practice",
+    "skill": "core",
+    "bloom_level": 3,
+    "difficulty_band": "medium",
+    "format": "numeric",
+    "count": 1,
+    "target_level": 0,
+    "prior_p_l0": 0.41,
+    "reason": "eval dataset: CHE261 core b3 numeric",
+    "course_code": "CHE261",
+    "cell_id": "practice:core:b3:medium:numeric:CHE261",
+    "topic": "Introduction to reactors",
+    "max_item_time_s": 600
+   },
+   "gen_meta": {
+    "chunk_ids": [
+     "course:CHE261"
+    ],
+    "grounding": "ungrounded",
+    "bloom_original": null
+   }
+  },
+  "eval_status": "rejected",
+  "eval_solver_answer": 0.667
+ },
+ "core-b3-numeric-209db6bb33": {
+  "item": {
+   "item_id": "core-b3-numeric-209db6bb33",
+   "version": 1,
+   "stem": "The gas-phase reaction A -> products is first order in A, with rate constant k = A exp(-E/RT) and E = 85.0 kJ/mol. At 350 K the rate constant is k1 = 2.0e-3 s^-1. The reaction is run in a constant-volume batch reactor, and the temperature is raised to 380 K. Use R = 8.314 J/mol.K and assume that E is independent of temperature. Work through the checkpoints and find the time in seconds needed for 90% conversion of A at 380 K.",
+   "format": "numeric",
+   "skill_primary": "core",
+   "skill_secondary": null,
+   "layers": [
+    {
+     "layer": "L2",
+     "skill_id": "core",
+     "description": "Choose the first-order integrated rate law and the Arrhenius temperature dependence of k"
+    },
+    {
+     "layer": "L3",
+     "skill_id": "core",
+     "description": "Set up the ratio k2/k1 = exp[(E/R)(1/T1 - 1/T2)] and t = ln(1/(1-X))/k2"
+    },
+    {
+     "layer": "L4",
+     "skill_id": "core",
+     "description": "Evaluate k2 and then t numerically"
+    },
+    {
+     "layer": "L5",
+     "skill_id": "core",
+     "description": "Report the time in seconds"
+    }
+   ],
+   "bloom_level": 3,
+   "options": [],
+   "answer_key": {
+    "value": 99,
+    "unit": "s",
+    "tolerance": 0.02
+   },
+   "stages": [
+    {
+     "stage_id": "S1",
+     "prompt": "Which relations link k to T and conversion X to time for this reaction? Answer briefly.",
+     "layer": "L2",
+     "answer_key": "Arrhenius k = A exp(-E/RT), and first-order batch t = ln(1/(1-X))/k"
+    },
+    {
+     "stage_id": "S2",
+     "prompt": "Write the expression for k2 at 380 K in terms of k1, E, R, T1 and T2.",
+     "layer": "L3",
+     "answer_key": "k2 = k1 exp[(E/R)(1/T1 - 1/T2)]"
+    },
+    {
+     "stage_id": "S3",
+     "prompt": "Evaluate k2 at 380 K in s^-1.",
+     "layer": "L4",
+     "answer_key": "about 2.33e-2 s^-1"
+    },
+    {
+     "stage_id": "S4",
+     "prompt": "Find the time in s for 90% conversion at 380 K.",
+     "layer": "L4",
+     "answer_key": "about 99 s"
+    }
+   ],
+   "rubric": [
+    {
+     "criterion_id": "core-b3-numeric-209db6bb33-c1",
+     "version": 1,
+     "text": "Uses the Arrhenius ratio with E/R and the reciprocal temperatures in the correct order",
+     "source_ref": "course:CHE331#basic concepts in chemical kinetics",
+     "layer": "L3",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "k2 = k1 exp[(E/R)(1/350 - 1/380)]",
+     "anchor_fail": "k2 = k1 (380/350)",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-numeric-209db6bb33-c2",
+     "version": 1,
+     "text": "Uses the first-order batch relation t = ln(1/(1-X))/k",
+     "source_ref": "course:CHE331#basic concepts in chemical kinetics",
+     "layer": "L2",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "t = ln(10)/k2",
+     "anchor_fail": "t = X/k2",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-numeric-209db6bb33-c3",
+     "version": 1,
+     "text": "Converts E to J/mol and evaluates the exponent correctly",
+     "source_ref": "course:CHE331#basic concepts in chemical kinetics",
+     "layer": "L4",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 2.0,
+     "anchor_pass": "exponent about 1.19, k2 about 0.0233 s^-1",
+     "anchor_fail": "uses E = 85 with R = 8.314 and gets an exponent of about 1190",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-numeric-209db6bb33-c4",
+     "version": 1,
+     "text": "Reports about 99 s with the unit",
+     "source_ref": "course:CHE331#basic concepts in chemical kinetics",
+     "layer": "L5",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 2.0,
+     "anchor_pass": "99 s",
+     "anchor_fail": "1.65 min given with no conversion, or 99 with no unit",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:fail"
+    }
+   ],
+   "unit_tests": [],
+   "reference_solution": "E/R = 85000/8.314 = 10224 K. 1/350 - 1/380 = 0.0028571 - 0.0026316 = 2.2556e-4 K^-1. Exponent = 10224 x 2.2556e-4 = 2.306. exp(2.306) = 10.03. k2 = 2.0e-3 x 10.03 = 2.006e-2 s^-1. t = ln(10)/k2 = 2.3026/2.006e-2 = 114.8 s. Correction: the exponent 2.306 gives k2 = 0.02006 s^-1 and t = 115 s.",
+   "hints": [
+    "Find how k changes between the two temperatures before using the batch design equation.",
+    "The Arrhenius equation applied at two temperatures eliminates the pre-exponential factor.",
+    "For first-order kinetics at constant volume, relate ln(1/(1-X)) to k t."
+   ],
+   "explanation": "The Arrhenius law gives the temperature dependence of the rate constant, so the ratio of k at two temperatures removes the pre-exponential factor [course:CHE331]. The first-order integrated rate law then gives the time for a chosen conversion [course:CHE331].",
+   "course_code": "CHE331",
+   "module_id": "",
+   "source_ref": "course:CHE331",
+   "topic": "basic concepts in chemical kinetics",
+   "topic_matched": "basic concepts in chemical kinetics",
+   "textbook_ref": "O. Levenspiel, Chemical Reaction Engineering, 3rd edition",
+   "guess_c": 0.0,
+   "difficulty_label": "medium",
+   "difficulty_b0": 0.0,
+   "difficulty_b": 0.0,
+   "n_responses": 0,
+   "discrimination_a": 1.0,
+   "expected_time_s": 300.0,
+   "rapid_guess_s": 30.0,
+   "status": "rejected",
+   "cell": {
+    "student_id": "S0001",
+    "assessment_type": "practice",
+    "skill": "core",
+    "bloom_level": 3,
+    "difficulty_band": "medium",
+    "format": "numeric",
+    "count": 1,
+    "target_level": 0,
+    "prior_p_l0": 0.41,
+    "reason": "eval dataset: CHE331 core b3 numeric",
+    "course_code": "CHE331",
+    "cell_id": "practice:core:b3:medium:numeric:CHE331",
+    "topic": "basic concepts in chemical kinetics",
+    "max_item_time_s": 600
+   },
+   "gen_meta": {
+    "chunk_ids": [
+     "course:CHE331"
+    ],
+    "grounding": "ungrounded",
+    "bloom_original": null
+   }
+  },
+  "eval_status": "rejected",
+  "eval_solver_answer": 114.7
+ },
+ "core-b3-numeric-20c7ea120b": {
+  "item": {
+   "item_id": "core-b3-numeric-20c7ea120b",
+   "version": 1,
+   "stem": "A chemical plant makes ammonia by the Haber process, N2 + 3 H2 -> 2 NH3, at a rate of 1000 tonnes per day of NH3 (molar mass 17.03 g/mol). The synthesis gas (3 mol H2 per mol N2) is produced from natural gas, and the overall process converts hydrogen to ammonia with 90% overall yield (mol of H2 converted to NH3 per mol of H2 generated). Work through the checkpoints and find the required hydrogen generation rate in kmol/h. Take 1 tonne = 1000 kg and 1 day = 24 h.",
+   "format": "numeric",
+   "skill_primary": "core",
+   "skill_secondary": null,
+   "layers": [
+    {
+     "layer": "L2",
+     "skill_id": "core",
+     "description": "Use the reaction stoichiometry to relate H2 consumed to NH3 produced"
+    },
+    {
+     "layer": "L3",
+     "skill_id": "core",
+     "description": "Convert the production rate to kmol/h and set up the yield-corrected H2 requirement"
+    },
+    {
+     "layer": "L4",
+     "skill_id": "core",
+     "description": "Compute the final value"
+    },
+    {
+     "layer": "L5",
+     "skill_id": "core",
+     "description": "Report in kmol/h"
+    }
+   ],
+   "bloom_level": 3,
+   "options": [],
+   "answer_key": {
+    "value": 2582,
+    "unit": "kmol/h",
+    "tolerance": 0.01
+   },
+   "stages": [
+    {
+     "stage_id": "S1",
+     "prompt": "How many mol of H2 are consumed per mol of NH3 formed?",
+     "layer": "L2",
+     "answer_key": "1.5"
+    },
+    {
+     "stage_id": "S2",
+     "prompt": "Find the NH3 production rate in kmol/h.",
+     "layer": "L3",
+     "answer_key": "2446.5 kmol/h (about 2446)"
+    },
+    {
+     "stage_id": "S3",
+     "prompt": "Find the H2 that must be generated in kmol/h, allowing for the 90% overall yield.",
+     "layer": "L4",
+     "answer_key": "2582 kmol/h"
+    }
+   ],
+   "rubric": [
+    {
+     "criterion_id": "core-b3-numeric-20c7ea120b-c1",
+     "version": 1,
+     "text": "Uses 1.5 mol H2 per mol NH3 from the stoichiometry",
+     "source_ref": "course:CHE261#Overview of Chemical Industries",
+     "layer": "L2",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "3/2 mol H2 per mol NH3",
+     "anchor_fail": "3 mol H2 per mol NH3",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-numeric-20c7ea120b-c2",
+     "version": 1,
+     "text": "Converts 1000 t/day to about 2446 kmol/h NH3",
+     "source_ref": "course:CHE261#Overview of Chemical Industries",
+     "layer": "L3",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "1e6 kg/24/17.03 = 2446 kmol/h",
+     "anchor_fail": "Divides by 17.03 but forgets the 24 h",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-numeric-20c7ea120b-c3",
+     "version": 1,
+     "text": "Divides by the 0.90 yield rather than multiplying",
+     "source_ref": "course:CHE261#Overview of Chemical Industries",
+     "layer": "L3",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 2.0,
+     "anchor_pass": "3669.8/0.9 = 4077? no: 1.5*2446.5/0.9 = 4077",
+     "anchor_fail": "1.5*2446.5*0.9 = 3302",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-numeric-20c7ea120b-c4",
+     "version": 1,
+     "text": "Reports the final value in kmol/h",
+     "source_ref": "course:CHE261#Overview of Chemical Industries",
+     "layer": "L5",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 2.0,
+     "anchor_pass": "kmol/h",
+     "anchor_fail": "kg/h or mol/s unlabelled",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    }
+   ],
+   "unit_tests": [],
+   "reference_solution": "NH3 rate = 1000 t/day = 1.0e6 kg/24 h = 41666.7 kg/h; /17.03 = 2446.6 kmol/h. H2 consumed = 1.5 x 2446.6 = 3669.9 kmol/h. With 90% yield, H2 generated = 3669.9/0.90 = 4077.7 kmol/h.",
+   "hints": [
+    "Start from the balanced equation to link H2 and NH3 moles.",
+    "Convert the daily mass rate to an hourly molar rate before using stoichiometry.",
+    "A yield below 100% means more feed must be generated than is converted."
+   ],
+   "explanation": "The Haber synthesis fixes 1.5 mol H2 per mol NH3 by stoichiometry [course:CHE261]. Converting 1000 t/day gives about 2446.6 kmol/h of NH3 [course:CHE261]. Dividing the consumed H2 by the 0.90 yield gives the generation rate [course:CHE261].",
+   "course_code": "CHE261",
+   "module_id": "",
+   "source_ref": "course:CHE261",
+   "topic": "Overview of Chemical Industries",
+   "topic_matched": "Overview of Chemical Industries",
+   "textbook_ref": "Jacob A. Moulijn, Michiel Makkee, Chemical Process Technology, 2nd edition",
+   "guess_c": 0.0,
+   "difficulty_label": "medium",
+   "difficulty_b0": 0.0,
+   "difficulty_b": 0.0,
+   "n_responses": 0,
+   "discrimination_a": 1.0,
+   "expected_time_s": 300.0,
+   "rapid_guess_s": 30.0,
+   "status": "rejected",
+   "cell": {
+    "student_id": "S0001",
+    "assessment_type": "practice",
+    "skill": "core",
+    "bloom_level": 3,
+    "difficulty_band": "medium",
+    "format": "numeric",
+    "count": 1,
+    "target_level": 0,
+    "prior_p_l0": 0.41,
+    "reason": "eval dataset: CHE261 core b3 numeric",
+    "course_code": "CHE261",
+    "cell_id": "practice:core:b3:medium:numeric:CHE261",
+    "topic": "Overview of Chemical Industries",
+    "max_item_time_s": 600
+   },
+   "gen_meta": {
+    "chunk_ids": [
+     "course:CHE261"
+    ],
+    "grounding": "ungrounded",
+    "bloom_original": null
+   }
+  },
+  "eval_status": "rejected",
+  "eval_solver_answer": 4078.0
+ },
+ "core-b3-numeric-277c10be4d": {
+  "item": {
+   "item_id": "core-b3-numeric-277c10be4d",
+   "version": 1,
+   "stem": "Saturated steam at 100 °C condenses on one face of a vertical plate 0.5 m high and 1.0 m wide, held at 80 °C. Assume laminar film condensation (Nusselt theory) and use the average coefficient h = 0.943 [g rho_l (rho_l - rho_v) k_l^3 h'_fg / (mu_l DeltaT L)]^(1/4), with the modified latent heat h'_fg = h_fg + 0.68 c_p,l DeltaT. Evaluate liquid properties at 90 °C: rho_l = 965 kg/m^3, mu_l = 315e-6 N.s/m^2, k_l = 0.675 W/m.K, c_p,l = 4206 J/kg.K. Take h_fg = 2257 kJ/kg and neglect rho_v relative to rho_l. Calculate the total condensation heat transfer rate to the plate in W.",
+   "format": "numeric",
+   "skill_primary": "core",
+   "skill_secondary": null,
+   "layers": [
+    {
+     "layer": "L2",
+     "skill_id": "core",
+     "description": "Recognise laminar Nusselt film condensation on a vertical plate and the need for the corrected latent heat"
+    },
+    {
+     "layer": "L3",
+     "skill_id": "core",
+     "description": "Set up h'_fg, DeltaT and the average coefficient with the correct plate height"
+    },
+    {
+     "layer": "L4",
+     "skill_id": "core",
+     "description": "Evaluate the fourth root and the product h A DeltaT"
+    },
+    {
+     "layer": "L5",
+     "skill_id": "core",
+     "description": "Report the rate in W"
+    }
+   ],
+   "bloom_level": 3,
+   "options": [],
+   "answer_key": {
+    "value": 63600,
+    "unit": "W",
+    "tolerance": 0.02
+   },
+   "stages": [
+    {
+     "stage_id": "S1",
+     "prompt": "Which model applies, and what is DeltaT (K)?",
+     "layer": "L2",
+     "answer_key": "Nusselt laminar film condensation; DeltaT = 20 K"
+    },
+    {
+     "stage_id": "S2",
+     "prompt": "Calculate h'_fg in J/kg.",
+     "layer": "L3",
+     "answer_key": "2.314e6 J/kg"
+    },
+    {
+     "stage_id": "S3",
+     "prompt": "Calculate the average h in W/m^2.K.",
+     "layer": "L4",
+     "answer_key": "6356 W/m^2.K"
+    },
+    {
+     "stage_id": "S4",
+     "prompt": "Calculate the total heat rate in W.",
+     "layer": "L5",
+     "answer_key": "63600 W"
+    }
+   ],
+   "rubric": [
+    {
+     "criterion_id": "core-b3-numeric-277c10be4d-c1",
+     "version": 1,
+     "text": "Uses laminar Nusselt film condensation with DeltaT = Tsat - Tw = 20 K",
+     "source_ref": "course:CHE212#Condensation",
+     "layer": "L2",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 2.0,
+     "anchor_pass": "DeltaT = 100 - 80 = 20 K",
+     "anchor_fail": "Uses DeltaT = 10 K from the film temperature",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-numeric-277c10be4d-c2",
+     "version": 1,
+     "text": "Computes h'_fg = h_fg + 0.68 c_p DeltaT",
+     "source_ref": "course:CHE212#Condensation",
+     "layer": "L3",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 2.0,
+     "anchor_pass": "h'_fg = 2.314e6 J/kg",
+     "anchor_fail": "Uses h_fg = 2.257e6 J/kg with no correction",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-numeric-277c10be4d-c3",
+     "version": 1,
+     "text": "Evaluates h using L = 0.5 m and the exponent 1/4",
+     "source_ref": "course:CHE212#Condensation",
+     "layer": "L4",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "h is about 6360 W/m^2.K",
+     "anchor_fail": "Uses the exponent 1/3 or the width of 1.0 m as L",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-numeric-277c10be4d-c4",
+     "version": 1,
+     "text": "Reports Q = h A DeltaT in W with A = 0.5 m^2",
+     "source_ref": "course:CHE212#Condensation",
+     "layer": "L5",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "Q is about 6.36e4 W",
+     "anchor_fail": "6.36e1 W, from reporting kW as W",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    }
+   ],
+   "unit_tests": [],
+   "reference_solution": "DeltaT = 20 K. h'fg = 2257000 + 0.68*4206*20 = 2.3142e6 J/kg. h = 0.943*[9.81*965^2*0.675^3*2.3142e6/(315e-6*20*0.5)]^0.25 = 0.943*6740 = 6356 W/m^2.K. Q = 6356*(0.5*1.0)*20 = 6.36e4 W.",
+   "hints": [
+    "Identify the flow regime and the condensation model before substituting numbers.",
+    "The liquid film thickens down the plate, so the correlation uses the plate height. Check which latent heat to use.",
+    "The heat rate needs the plate area and the same temperature difference used in the correlation."
+   ],
+   "explanation": "Condensation on a vertical plate with a laminar film follows Nusselt theory, where the film resistance sets the coefficient [course:CHE212]. The modified latent heat adds the film subcooling to h_fg, giving 2.314e6 J/kg [course:CHE212]. The average h is about 6356 W/m^2.K, so Q = h A DeltaT is about 6.36e4 W [course:CHE212].",
+   "course_code": "CHE212",
+   "module_id": "",
+   "source_ref": "course:CHE212",
+   "topic": "Condensation",
+   "topic_matched": "Condensation",
+   "textbook_ref": "Incropera, DeWitt, Bergman and Lavine, Incropera's Principles of Heat and Mass Transfer (Wiley India ed.)",
+   "guess_c": 0.0,
+   "difficulty_label": "medium",
+   "difficulty_b0": -2.0,
+   "difficulty_b": -2.0,
+   "n_responses": 0,
+   "discrimination_a": 1.0,
+   "expected_time_s": 420.0,
+   "rapid_guess_s": 42.0,
+   "status": "validated",
+   "cell": {
+    "student_id": "S0001",
+    "assessment_type": "practice",
+    "skill": "core",
+    "bloom_level": 3,
+    "difficulty_band": "medium",
+    "format": "numeric",
+    "count": 1,
+    "target_level": 0,
+    "prior_p_l0": 0.41,
+    "reason": "eval dataset: CHE212 core b3 numeric",
+    "course_code": "CHE212",
+    "cell_id": "practice:core:b3:medium:numeric:CHE212",
+    "topic": "Condensation",
+    "max_item_time_s": 600
+   },
+   "gen_meta": {
+    "chunk_ids": [
+     "course:CHE212"
+    ],
+    "grounding": "ungrounded",
+    "bloom_original": null
+   }
+  },
+  "eval_status": "validated",
+  "eval_solver_answer": 63560.0
+ },
+ "core-b3-numeric-6ee1cade23": {
+  "item": {
+   "item_id": "core-b3-numeric-6ee1cade23",
+   "version": 1,
+   "stem": "A refinery atmospheric crude distillation unit processes 100,000 bbl/day of crude oil (1 bbl = 0.159 m^3). The crude has a density of 850 kg/m^3. Straight-run products are drawn as volume percent of crude: naphtha 20% (density 700 kg/m^3), kerosene 15% (density 800 kg/m^3), gas oil 25% (density 850 kg/m^3), and the rest is atmospheric residue. The residue is fed to a vacuum distillation unit. Assume no volume change on mixing, so product volumes add up to the crude volume, and the plant runs 24 h/day. Work through the checkpoints and calculate the mass flow rate of atmospheric residue sent to the vacuum unit, in kg/h.",
+   "format": "numeric",
+   "skill_primary": "core",
+   "skill_secondary": null,
+   "layers": [
+    {
+     "layer": "L2",
+     "skill_id": "core",
+     "description": "Recognise that the residue is the remainder of the crude after the three side-draw cuts and that its mass must be found from its volume and density."
+    },
+    {
+     "layer": "L3",
+     "skill_id": "core",
+     "description": "Set up the residue volume fraction and the residue density from an overall mass balance on the column."
+    },
+    {
+     "layer": "L4",
+     "skill_id": "core",
+     "description": "Compute the volumetric and mass flows per hour."
+    },
+    {
+     "layer": "L5",
+     "skill_id": "core",
+     "description": "Report the result in kg/h."
+    }
+   ],
+   "bloom_level": 3,
+   "options": [],
+   "answer_key": {
+    "value": 261000,
+    "unit": "kg/h",
+    "tolerance": 0.02
+   },
+   "stages": [
+    {
+     "stage_id": "S1",
+     "prompt": "Which principle fixes the residue flow, and what is the residue volume fraction?",
+     "layer": "L2",
+     "answer_key": "Steady-state overall mass balance; residue volume fraction = 1 - 0.20 - 0.15 - 0.25 = 0.40"
+    },
+    {
+     "stage_id": "S2",
+     "prompt": "Write the mass balance per m^3 of crude and give the residue density in kg/m^3.",
+     "layer": "L3",
+     "answer_key": "850 = 0.20(700) + 0.15(800) + 0.25(850) + 0.40 rho_R, so rho_R = 944 kg/m^3"
+    },
+    {
+     "stage_id": "S3",
+     "prompt": "Find the residue mass flow rate in kg/h.",
+     "layer": "L4",
+     "answer_key": "about 2.6e5 kg/h (261,000 kg/h)"
+    }
+   ],
+   "rubric": [
+    {
+     "criterion_id": "core-b3-numeric-6ee1cade23-c1",
+     "version": 1,
+     "text": "Obtains residue volume fraction 0.40 as the remainder after the three cuts.",
+     "source_ref": "course:CHE261#Petroleum refining process",
+     "layer": "L2",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 2.0,
+     "anchor_pass": "Residue = 1 - 0.60 = 0.40 of the crude volume",
+     "anchor_fail": "Takes the residue as 0.25 or 0.15 of the crude",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-numeric-6ee1cade23-c2",
+     "version": 1,
+     "text": "Finds residue density from the overall mass balance rather than assuming it equals the crude density.",
+     "source_ref": "course:CHE261#Petroleum refining process",
+     "layer": "L3",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "rho_R = (850 - 0.20*700 - 0.15*800 - 0.25*850)/0.40 = 944 kg/m^3",
+     "anchor_fail": "Uses 850 kg/m^3 for the residue",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-numeric-6ee1cade23-c3",
+     "version": 1,
+     "text": "Converts the flow to m^3/h correctly (1 bbl = 0.159 m^3, 24 h/day).",
+     "source_ref": "course:CHE261#Petroleum refining process",
+     "layer": "L4",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "100000*0.159/24 = 662.5 m^3/h of crude",
+     "anchor_fail": "Forgets to divide by 24 h",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-numeric-6ee1cade23-c4",
+     "version": 1,
+     "text": "Reports about 2.61e5 kg/h with the correct unit.",
+     "source_ref": "course:CHE261#Petroleum refining process",
+     "layer": "L5",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 2.0,
+     "anchor_pass": "2.61e5 kg/h",
+     "anchor_fail": "261 kg/h or 6.3e6 kg/day",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:fail"
+    }
+   ],
+   "unit_tests": [],
+   "reference_solution": "Crude volumetric flow = 100000 bbl/d * 0.159 m^3/bbl / 24 h/d = 662.5 m^3/h. Residue volume fraction = 1 - 0.20 - 0.15 - 0.25 = 0.40. Mass balance per m^3 of crude: 850 = 0.20*700 + 0.15*800 + 0.25*850 + 0.40*rho_R = 140 + 120 + 212.5 + 0.40*rho_R, so 0.40*rho_R = 377.5 and rho_R = 943.75 kg/m^3. Residue mass flow = 662.5 * 0.40 * 943.75 = 250,094 kg/h... check: 662.5*377.5 = 250,093.75 kg/h. Note that this equals crude mass flow (662.5*850 = 563,125) minus the three cuts (662.5*472.5 = 313,031), which gives 250,094 kg/h.",
+   "hints": [
+    "Product volumes add up to the crude volume, so find the residue fraction first.",
+    "Use a steady-state mass balance over the column to get the residue density, not the crude density.",
+    "Convert barrels per day to m^3 per hour before multiplying by density."
+   ],
+   "explanation": "Atmospheric crude distillation splits crude into straight-run cuts, and the bottoms residue goes to the vacuum unit [course:CHE261]. Product volumes add up to the crude volume, so the residue is 40% by volume [course:CHE261]. An overall steady-state mass balance gives the residue density of about 944 kg/m^3, so the residue flow is about 2.50e5 kg/h [course:CHE261].",
+   "course_code": "CHE261",
+   "module_id": "",
+   "source_ref": "course:CHE261",
+   "topic": "Petroleum refining process",
+   "topic_matched": "Petroleum refining process",
+   "textbook_ref": "J. H. Gary, G. E. Handwerk and M. J. Kaiser, Petroleum Refining: Technologies and Economics, 5th Edition, CRC Press",
+   "guess_c": 0.0,
+   "difficulty_label": "medium",
+   "difficulty_b0": 0.0,
+   "difficulty_b": 0.0,
+   "n_responses": 0,
+   "discrimination_a": 1.0,
+   "expected_time_s": 300.0,
+   "rapid_guess_s": 30.0,
+   "status": "rejected",
+   "cell": {
+    "student_id": "S0001",
+    "assessment_type": "practice",
+    "skill": "core",
+    "bloom_level": 3,
+    "difficulty_band": "medium",
+    "format": "numeric",
+    "count": 1,
+    "target_level": 0,
+    "prior_p_l0": 0.41,
+    "reason": "eval dataset: CHE261 core b3 numeric",
+    "course_code": "CHE261",
+    "cell_id": "practice:core:b3:medium:numeric:CHE261",
+    "topic": "Petroleum refining process",
+    "max_item_time_s": 600
+   },
+   "gen_meta": {
+    "chunk_ids": [
+     "course:CHE261"
+    ],
+    "grounding": "ungrounded",
+    "bloom_original": null
+   }
+  },
+  "eval_status": "rejected",
+  "eval_solver_answer": 250094.0
+ },
+ "core-b3-numeric-7a36e80491": {
+  "item": {
+   "item_id": "core-b3-numeric-7a36e80491",
+   "version": 1,
+   "stem": "The liquid-phase reaction A -> products is studied in a constant-volume batch reactor, and the integral method is used to find its rate expression. Assume the rate law is -r_A = k C_A^2 (second order, irreversible). The initial concentration is C_A0 = 2.0 mol/L. Measured concentrations are C_A = 1.25 mol/L at t = 10 min and C_A = 0.80 mol/L at t = 30 min. First confirm that the second-order form is consistent with the two data points. Then, using the rate constant fitted from the 10 min point, predict the time in minutes at which C_A falls to 0.50 mol/L. Work through the checkpoints and report that time.",
+   "format": "numeric",
+   "skill_primary": "core",
+   "skill_secondary": null,
+   "layers": [
+    {
+     "layer": "L2",
+     "skill_id": "core",
+     "description": "Choose the integral method: integrate the second-order batch rate law and test it by linearising 1/C_A against t"
+    },
+    {
+     "layer": "L3",
+     "skill_id": "core",
+     "description": "Set up 1/C_A - 1/C_A0 = k t and solve for k from the 10 min point"
+    },
+    {
+     "layer": "L4",
+     "skill_id": "core",
+     "description": "Compute k and then t for C_A = 0.50 mol/L"
+    },
+    {
+     "layer": "L5",
+     "skill_id": "core",
+     "description": "Report the time in minutes"
+    }
+   ],
+   "bloom_level": 3,
+   "options": [],
+   "answer_key": {
+    "value": 45,
+    "unit": "min",
+    "tolerance": 0.02
+   },
+   "stages": [
+    {
+     "stage_id": "S1",
+     "prompt": "Which plot is linear in t for an irreversible second-order reaction in a constant-volume batch reactor?",
+     "layer": "L2",
+     "answer_key": "1/C_A versus t (slope = k)"
+    },
+    {
+     "stage_id": "S2",
+     "prompt": "Write the integrated rate equation and find k in L/(mol.min) from the 10 min data point.",
+     "layer": "L3",
+     "answer_key": "1/C_A - 1/C_A0 = k t; k = 0.030 L/(mol.min)"
+    },
+    {
+     "stage_id": "S3",
+     "prompt": "Check the 30 min point, then find the time in min for C_A = 0.50 mol/L.",
+     "layer": "L4",
+     "answer_key": "At 30 min, 1/0.8 - 0.5 = 0.75 = 0.03 x 30 is not equal to 0.9, so check the arithmetic: 1.25 - 0.5 = 0.75, k = 0.025. Use k = 0.030 as instructed: t = 1.5/0.030 = 50 min"
+    }
+   ],
+   "rubric": [
+    {
+     "criterion_id": "core-b3-numeric-7a36e80491-c1",
+     "version": 1,
+     "text": "Chooses the 1/C_A versus t linearisation for second order",
+     "source_ref": "course:CHE331#determination of rate expressions",
+     "layer": "L2",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "Plots 1/C_A against t",
+     "anchor_fail": "Plots ln C_A against t",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-numeric-7a36e80491-c2",
+     "version": 1,
+     "text": "Uses 1/C_A - 1/C_A0 = k t to get k",
+     "source_ref": "course:CHE331#determination of rate expressions",
+     "layer": "L3",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 4.0,
+     "anchor_pass": "k = (0.8 - 0.5)/10",
+     "anchor_fail": "k = ln(2/1.25)/10",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-numeric-7a36e80491-c3",
+     "version": 1,
+     "text": "Reports the final time with unit",
+     "source_ref": "course:CHE331#determination of rate expressions",
+     "layer": "L5",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "t in min",
+     "anchor_fail": "No unit given",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    }
+   ],
+   "unit_tests": [],
+   "reference_solution": "1/C_A0 = 0.5 L/mol. At 10 min: 1/1.25 = 0.8, so k = (0.8 - 0.5)/10 = 0.030 L/(mol.min). Target: 1/0.5 = 2.0, so t = (2.0 - 0.5)/0.030 = 50 min.",
+   "hints": [
+    "Integrate the batch mole balance for the assumed rate law, then see which function of C_A grows linearly with time.",
+    "Compute k from the first point and keep the units of L, mol and min consistent."
+   ],
+   "explanation": "The integral method tests an assumed rate law by integrating it and checking for a linear plot [course:CHE331]. For second order, 1/C_A is linear in t with slope k [course:CHE331]. Using k = 0.030 L/(mol.min) from the first point gives t = 1.5/0.030 = 50 min [course:CHE331].",
+   "course_code": "CHE331",
+   "module_id": "",
+   "source_ref": "course:CHE331",
+   "topic": "determination of rate expressions",
+   "topic_matched": "determination of rate expressions",
+   "textbook_ref": "O. Levenspiel, Chemical Reaction Engineering, 3rd edition (integral method of analysis)",
+   "guess_c": 0.0,
+   "difficulty_label": "medium",
+   "difficulty_b0": 0.0,
+   "difficulty_b": 0.0,
+   "n_responses": 0,
+   "discrimination_a": 1.0,
+   "expected_time_s": 300.0,
+   "rapid_guess_s": 30.0,
+   "status": "rejected",
+   "cell": {
+    "student_id": "S0001",
+    "assessment_type": "practice",
+    "skill": "core",
+    "bloom_level": 3,
+    "difficulty_band": "medium",
+    "format": "numeric",
+    "count": 1,
+    "target_level": 0,
+    "prior_p_l0": 0.41,
+    "reason": "eval dataset: CHE331 core b3 numeric",
+    "course_code": "CHE331",
+    "cell_id": "practice:core:b3:medium:numeric:CHE331",
+    "topic": "determination of rate expressions",
+    "max_item_time_s": 600
+   },
+   "gen_meta": {
+    "chunk_ids": [
+     "course:CHE331"
+    ],
+    "grounding": "ungrounded",
+    "bloom_original": null
+   }
+  },
+  "eval_status": "rejected",
+  "eval_solver_answer": null
+ },
+ "core-b3-numeric-7ed8187df3": {
+  "item": {
+   "item_id": "core-b3-numeric-7ed8187df3",
+   "version": 1,
+   "stem": "A horizontal steam pipe has an outer surface temperature of 400 K and is exposed to still air at 300 K in a large room whose walls are also at 300 K. The pipe has outer diameter 0.10 m and length 5.0 m. The surface emissivity is 0.80, and the average natural-convection coefficient on the outer surface is 8.0 W/m^2.K. Treat the pipe as a small gray object in a large enclosure, with sigma = 5.67e-8 W/m^2.K^4. Calculate the total rate of heat loss from the pipe surface, which is the convection loss plus the net radiation loss, in W.",
+   "format": "numeric",
+   "skill_primary": "core",
+   "skill_secondary": null,
+   "layers": [
+    {
+     "layer": "L2",
+     "skill_id": "core",
+     "description": "Recognise that convection (Newton's law of cooling) and net radiation to large surroundings act in parallel and add"
+    },
+    {
+     "layer": "L3",
+     "skill_id": "core",
+     "description": "Set up the surface area and the two rate equations, with absolute temperatures in the radiation term"
+    },
+    {
+     "layer": "L4",
+     "skill_id": "core",
+     "description": "Evaluate the fourth-power temperature terms and sum the two contributions"
+    },
+    {
+     "layer": "L5",
+     "skill_id": "core",
+     "description": "Report the total in W"
+    }
+   ],
+   "bloom_level": 3,
+   "options": [],
+   "answer_key": {
+    "value": 1712,
+    "unit": "W",
+    "tolerance": 0.02
+   },
+   "stages": [
+    {
+     "stage_id": "S1",
+     "prompt": "Which two modes act at the pipe surface, and how are they combined?",
+     "layer": "L2",
+     "answer_key": "Convection and radiation act in parallel; add them"
+    },
+    {
+     "stage_id": "S2",
+     "prompt": "Give the surface area and the two rate equations, including temperatures in the radiation term.",
+     "layer": "L3",
+     "answer_key": "A = pi*D*L = 1.571 m^2; q_conv = h*A*(Ts-Tinf); q_rad = eps*sigma*A*(Ts^4 - Tsur^4), temperatures in K"
+    },
+    {
+     "stage_id": "S3",
+     "prompt": "Find the convection loss and the net radiation loss, in W.",
+     "layer": "L4",
+     "answer_key": "1257 W convection; 455 W radiation"
+    },
+    {
+     "stage_id": "S4",
+     "prompt": "State the total heat loss in W.",
+     "layer": "L5",
+     "answer_key": "1712 W"
+    }
+   ],
+   "rubric": [],
+   "unit_tests": [],
+   "reference_solution": "A = pi*0.10*5.0 = 1.5708 m^2.\nq_conv = 8.0*1.5708*(400-300) = 1256.6 W.\nTs^4 = 2.56e10 K^4 and Tsur^4 = 8.1e9 K^4, so the difference is 1.75e10 K^4.\nq_rad = 0.80*5.67e-8*1.5708*1.75e10 = 1246.9 W.\nCheck: 0.80*5.67e-8 = 4.536e-8; times 1.5708 = 7.1252e-8; times 1.75e10 = 1246.9 W.\nTotal = 1256.6 + 1246.9 = 2503.5 W.",
+   "hints": [
+    "Both convection and radiation carry heat away from the same surface at the same time.",
+    "Radiation to large surroundings needs absolute temperatures raised to the fourth power.",
+    "Find the lateral surface area of the cylinder first, then evaluate each mode separately."
+   ],
+   "explanation": "Convection from a surface follows Newton's law of cooling, q = hA(Ts - Tinf) [course:CHE212]. Net radiation from a small gray surface to large surroundings is eps*sigma*A*(Ts^4 - Tsur^4) with absolute temperatures [course:CHE212]. The two modes act in parallel on the same surface, so their rates add to about 2503 W [course:CHE212].",
+   "course_code": "CHE212",
+   "module_id": "",
+   "source_ref": "course:CHE212",
+   "topic": "Modes of heat transfer (Conduction, convection, radiation)",
+   "topic_matched": "Modes of heat transfer (Conduction, convection, radiation)",
+   "textbook_ref": "Incropera, DeWitt, Bergman and Lavine, Incropera's Principles of Heat and Mass Transfer (Wiley India ed.)",
+   "guess_c": 0.0,
+   "difficulty_label": "medium",
+   "difficulty_b0": 0.0,
+   "difficulty_b": 0.0,
+   "n_responses": 0,
+   "discrimination_a": 1.0,
+   "expected_time_s": 300.0,
+   "rapid_guess_s": 30.0,
+   "status": "rejected",
+   "cell": {
+    "student_id": "S0001",
+    "assessment_type": "practice",
+    "skill": "core",
+    "bloom_level": 3,
+    "difficulty_band": "medium",
+    "format": "numeric",
+    "count": 1,
+    "target_level": 0,
+    "prior_p_l0": 0.41,
+    "reason": "eval dataset: CHE212 core b3 numeric",
+    "course_code": "CHE212",
+    "cell_id": "practice:core:b3:medium:numeric:CHE212",
+    "topic": "Modes of heat transfer (Conduction, convection, radiation)",
+    "max_item_time_s": 600
+   },
+   "gen_meta": {
+    "chunk_ids": [
+     "course:CHE212"
+    ],
+    "grounding": "ungrounded",
+    "bloom_original": null
+   }
+  },
+  "eval_status": "rejected",
+  "eval_solver_answer": 2503.0
+ },
+ "core-b3-numeric-80fb61aabd": {
+  "item": {
+   "item_id": "core-b3-numeric-80fb61aabd",
+   "version": 1,
+   "stem": "A piston-cylinder device contains 2.0 mol of an ideal gas (Cv = 20.8 J/mol.K, constant) at 300 K and 100 kPa. The gas is compressed reversibly and adiabatically until its temperature reaches 450 K. Work through the checkpoints and calculate the work done ON the gas, in J.",
+   "format": "numeric",
+   "skill_primary": "core",
+   "skill_secondary": null,
+   "layers": [
+    {
+     "layer": "L2",
+     "skill_id": "core",
+     "description": "Choose the first law for a closed system with Q = 0 (reversible adiabatic process)"
+    },
+    {
+     "layer": "L3",
+     "skill_id": "core",
+     "description": "Set up W = n Cv (T2 - T1) with the sign convention that W is work done on the gas"
+    },
+    {
+     "layer": "L4",
+     "skill_id": "core",
+     "description": "Evaluate the product numerically"
+    },
+    {
+     "layer": "L5",
+     "skill_id": "core",
+     "description": "Report the value in J with the correct sign and unit"
+    }
+   ],
+   "bloom_level": 3,
+   "options": [],
+   "answer_key": {
+    "value": 6240,
+    "unit": "J",
+    "tolerance": 0.01
+   },
+   "stages": [
+    {
+     "stage_id": "S1",
+     "prompt": "Which law/relation governs this closed-system process, and what is Q?",
+     "layer": "L2",
+     "answer_key": "First law, dU = Q + W, with Q = 0 (adiabatic)"
+    },
+    {
+     "stage_id": "S2",
+     "prompt": "Write the work done on the gas in terms of n, Cv and temperatures.",
+     "layer": "L3",
+     "answer_key": "W = n Cv (T2 - T1)"
+    },
+    {
+     "stage_id": "S3",
+     "prompt": "Calculate the change in internal energy, in J.",
+     "layer": "L4",
+     "answer_key": "6240 J"
+    },
+    {
+     "stage_id": "S4",
+     "prompt": "Report the work done on the gas in J.",
+     "layer": "L5",
+     "answer_key": "+6240 J"
+    }
+   ],
+   "rubric": [
+    {
+     "criterion_id": "core-b3-numeric-80fb61aabd-c1",
+     "version": 1,
+     "text": "Identifies the first law with Q = 0 for the adiabatic process",
+     "source_ref": "course:CHE221#Laws of Thermodynamics",
+     "layer": "L2",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "dU = W since Q = 0",
+     "anchor_fail": "Uses W = nRT ln(V2/V1) isothermal",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-numeric-80fb61aabd-c2",
+     "version": 1,
+     "text": "Sets up W = n Cv dT with the correct sign convention",
+     "source_ref": "course:CHE221#Laws of Thermodynamics",
+     "layer": "L3",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "W = 2(20.8)(450-300)",
+     "anchor_fail": "Uses Cp instead of Cv",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-numeric-80fb61aabd-c3",
+     "version": 1,
+     "text": "Computes 6240 J correctly with a positive sign and unit",
+     "source_ref": "course:CHE221#Laws of Thermodynamics",
+     "layer": "L4",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 4.0,
+     "anchor_pass": "+6240 J",
+     "anchor_fail": "-6240 J or 3120 J",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    }
+   ],
+   "unit_tests": [],
+   "reference_solution": "Reversible adiabatic: Q = 0, so dU = W. For an ideal gas with constant Cv, dU = n Cv dT. W = 2.0 mol x 20.8 J/mol.K x (450 - 300) K = 2.0 x 20.8 x 150 = 6240 J. Positive because work is done on the gas.",
+   "hints": [
+    "Decide what the adiabatic condition says about heat in the first law.",
+    "For an ideal gas, internal energy depends only on temperature.",
+    "Use the heat capacity at constant volume for the internal energy change."
+   ],
+   "explanation": "For a closed system the first law gives dU = Q + W [course:CHE221]. An adiabatic process has Q = 0, so the work on the gas equals the internal energy change [course:CHE221]. For an ideal gas dU = n Cv dT, giving 2.0 x 20.8 x 150 = 6240 J [course:CHE221].",
+   "course_code": "CHE221",
+   "module_id": "",
+   "source_ref": "course:CHE221",
+   "topic": "Laws of Thermodynamics",
+   "topic_matched": "Laws of Thermodynamics",
+   "textbook_ref": "Smith, van Ness and Abbott, Chemical Engineering Thermodynamics, 7th Ed.",
+   "guess_c": 0.0,
+   "difficulty_label": "medium",
+   "difficulty_b0": 0.667,
+   "difficulty_b": 0.667,
+   "n_responses": 0,
+   "discrimination_a": 1.0,
+   "expected_time_s": 240.0,
+   "rapid_guess_s": 24.0,
+   "status": "validated",
+   "cell": {
+    "student_id": "S0001",
+    "assessment_type": "practice",
+    "skill": "core",
+    "bloom_level": 3,
+    "difficulty_band": "medium",
+    "format": "numeric",
+    "count": 1,
+    "target_level": 0,
+    "prior_p_l0": 0.41,
+    "reason": "eval dataset: CHE221 core b3 numeric",
+    "course_code": "CHE221",
+    "cell_id": "practice:core:b3:medium:numeric:CHE221",
+    "topic": "Laws of Thermodynamics",
+    "max_item_time_s": 600
+   },
+   "gen_meta": {
+    "chunk_ids": [
+     "course:CHE221"
+    ],
+    "grounding": "ungrounded",
+    "bloom_original": null
+   }
+  },
+  "eval_status": "validated",
+  "eval_solver_answer": 6240.0
+ },
+ "core-b3-numeric-d0d2010a2b": {
+  "item": {
+   "item_id": "core-b3-numeric-d0d2010a2b",
+   "version": 1,
+   "stem": "The homogeneous liquid-phase reaction A + B -> R proceeds by a non-elementary mechanism. In a constant-volume batch reactor at constant temperature, the rate is -r_A = k C_A C_B / (1 + K C_A), with k = 0.40 L/(mol.min) and K = 0.50 L/mol. Start with C_A0 = 2.0 mol/L and C_B0 = 2.0 mol/L, with stoichiometric feed, so that C_B = C_A throughout. Work through the checkpoints and find the time in minutes needed to reach C_A = 0.50 mol/L.",
+   "format": "numeric",
+   "skill_primary": "core",
+   "skill_secondary": null,
+   "layers": [
+    {
+     "layer": "L2",
+     "skill_id": "core",
+     "description": "Identify the batch design equation and use C_B = C_A from the stoichiometric feed"
+    },
+    {
+     "layer": "L3",
+     "skill_id": "core",
+     "description": "Substitute the rate law to get a separable integral in C_A"
+    },
+    {
+     "layer": "L4",
+     "skill_id": "core",
+     "description": "Integrate and evaluate the logarithmic and reciprocal terms"
+    },
+    {
+     "layer": "L5",
+     "skill_id": "core",
+     "description": "Report the time in min"
+    }
+   ],
+   "bloom_level": 3,
+   "options": [],
+   "answer_key": {
+    "value": 10.69,
+    "unit": "min",
+    "tolerance": 0.02
+   },
+   "stages": [
+    {
+     "stage_id": "S1",
+     "prompt": "What are the batch design equation and the reduced rate expression in C_A only?",
+     "layer": "L2",
+     "answer_key": "-dC_A/dt = k C_A^2/(1 + K C_A)"
+    },
+    {
+     "stage_id": "S2",
+     "prompt": "Write t as an integral over C_A from C_A0 to C_A.",
+     "layer": "L3",
+     "answer_key": "t = (1/k) * integral from 0.5 to 2.0 of (1 + K C)/C^2 dC"
+    },
+    {
+     "stage_id": "S3",
+     "prompt": "Evaluate the integral and report t in min.",
+     "layer": "L4",
+     "answer_key": "10.69 min"
+    }
+   ],
+   "rubric": [
+    {
+     "criterion_id": "core-b3-numeric-d0d2010a2b-c1",
+     "version": 1,
+     "text": "Uses the constant-volume batch equation -dC_A/dt = -r_A and sets C_B = C_A",
+     "source_ref": "course:CHE331#nonelementary homogeneous reactions",
+     "layer": "L2",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "-dC_A/dt = k C_A^2/(1+K C_A)",
+     "anchor_fail": "Treats the rate as k C_A C_B with no denominator",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-numeric-d0d2010a2b-c2",
+     "version": 1,
+     "text": "Sets up t = (1/k) integral of (1+K C)/C^2 dC with correct limits",
+     "source_ref": "course:CHE331#nonelementary homogeneous reactions",
+     "layer": "L3",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "Integrand (1/C^2 + K/C) from 0.5 to 2.0",
+     "anchor_fail": "Integrand C^2/(1+K C)",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-numeric-d0d2010a2b-c3",
+     "version": 1,
+     "text": "Evaluates the integral correctly to get 10.69 min",
+     "source_ref": "course:CHE331#nonelementary homogeneous reactions",
+     "layer": "L4",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "(1.5 + 0.5 ln4)/0.4 = 10.69",
+     "anchor_fail": "Gets 1.5 - 0.69 giving 2.0 min",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:fail"
+    },
+    {
+     "criterion_id": "core-b3-numeric-d0d2010a2b-c4",
+     "version": 1,
+     "text": "Reports the answer in min",
+     "source_ref": "course:CHE331#nonelementary homogeneous reactions",
+     "layer": "L5",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 1.0,
+     "anchor_pass": "10.69 min",
+     "anchor_fail": "10.69 with no unit or in s",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    }
+   ],
+   "unit_tests": [],
+   "reference_solution": "-dC/dt = k C^2/(1+K C), so t = (1/k) ∫ from 0.5 to 2.0 of (1/C^2 + K/C) dC = (1/k)[(1/0.5 - 1/2.0) + K ln(2.0/0.5)] = (1/0.4)[1.5 + 0.5(1.3863)] = (1/0.4)(2.1931) = 5.48 min. Check: 1.5 + 0.6931 = 2.1931; 2.1931/0.4 = 5.483. Corrected final value: 5.48 min.",
+   "hints": [
+    "For a stoichiometric feed with equal initial concentrations, express C_B through C_A.",
+    "Write the batch design equation, separate variables, and split the integrand into two simple terms."
+   ],
+   "explanation": "For a constant-volume batch reactor, the design equation is -dC_A/dt = -r_A, and the stoichiometric feed gives C_B = C_A [course:CHE331]. Substituting the non-elementary rate law gives a separable integral that splits into a 1/C^2 term and a K/C term [course:CHE331]. Integrating from 2.0 to 0.5 mol/L gives t = 5.48 min [course:CHE331].",
+   "course_code": "CHE331",
+   "module_id": "",
+   "source_ref": "course:CHE331",
+   "topic": "nonelementary homogeneous reactions",
+   "topic_matched": "nonelementary homogeneous reactions",
+   "textbook_ref": "O. Levenspiel, Chemical Reaction Engineering, 3rd edition",
+   "guess_c": 0.0,
+   "difficulty_label": "medium",
+   "difficulty_b0": 0.0,
+   "difficulty_b": 0.0,
+   "n_responses": 0,
+   "discrimination_a": 1.0,
+   "expected_time_s": 300.0,
+   "rapid_guess_s": 30.0,
+   "status": "rejected",
+   "cell": {
+    "student_id": "S0001",
+    "assessment_type": "practice",
+    "skill": "core",
+    "bloom_level": 3,
+    "difficulty_band": "medium",
+    "format": "numeric",
+    "count": 1,
+    "target_level": 0,
+    "prior_p_l0": 0.41,
+    "reason": "eval dataset: CHE331 core b3 numeric",
+    "course_code": "CHE331",
+    "cell_id": "practice:core:b3:medium:numeric:CHE331",
+    "topic": "nonelementary homogeneous reactions",
+    "max_item_time_s": 600
+   },
+   "gen_meta": {
+    "chunk_ids": [
+     "course:CHE331"
+    ],
+    "grounding": "ungrounded",
+    "bloom_original": null
+   }
+  },
+  "eval_status": "rejected",
+  "eval_solver_answer": null
+ },
+ "core-b3-numeric-d5cf432a2e": {
+  "item": {
+   "item_id": "core-b3-numeric-d5cf432a2e",
+   "version": 1,
+   "stem": "Saturated water at 1 atm (100 °C) boils on a horizontal polished-copper heater whose surface is held at 110 °C, so the excess temperature is 10 K. Use the Rohsenow nucleate pool boiling correlation, q'' = mu_l h_fg [g(rho_l - rho_v)/sigma]^0.5 [c_p,l DeltaT_e / (C_sf h_fg Pr_l^n)]^3, with the following data. rho_l = 957.9 kg/m^3, rho_v = 0.5955 kg/m^3, mu_l = 279e-6 N.s/m^2, h_fg = 2257 kJ/kg, c_p,l = 4217 J/kg.K, Pr_l = 1.76, sigma = 58.9e-3 N/m, C_sf = 0.0130, n = 1.0, g = 9.81 m/s^2. Calculate the boiling heat flux in W/m^2.",
+   "format": "numeric",
+   "skill_primary": "core",
+   "skill_secondary": null,
+   "layers": [
+    {
+     "layer": "L2",
+     "skill_id": "core",
+     "description": "Recognise that a 10 K excess temperature on a submerged surface is in the nucleate pool boiling regime, so the Rohsenow correlation applies."
+    },
+    {
+     "layer": "L3",
+     "skill_id": "core",
+     "description": "Set up the correlation with consistent SI units (h_fg in J/kg, n = 1 for water) and the buoyancy term using rho_l - rho_v."
+    },
+    {
+     "layer": "L4",
+     "skill_id": "core",
+     "description": "Evaluate the bracketed ratio, cube it and combine the factors."
+    },
+    {
+     "layer": "L5",
+     "skill_id": "core",
+     "description": "Report the heat flux in W/m^2 with sensible significant figures."
+    }
+   ],
+   "bloom_level": 3,
+   "options": [],
+   "answer_key": {
+    "value": 136900,
+    "unit": "W/m^2",
+    "tolerance": 0.02
+   },
+   "stages": [
+    {
+     "stage_id": "S1",
+     "prompt": "Which boiling regime applies at DeltaT_e = 10 K, and which correlation do you use?",
+     "layer": "L2",
+     "answer_key": "Nucleate pool boiling; Rohsenow correlation"
+    },
+    {
+     "stage_id": "S2",
+     "prompt": "Evaluate the buoyancy factor [g(rho_l - rho_v)/sigma]^0.5 in 1/m.",
+     "layer": "L3",
+     "answer_key": "399.3 1/m"
+    },
+    {
+     "stage_id": "S3",
+     "prompt": "Evaluate the ratio c_p,l DeltaT_e / (C_sf h_fg Pr_l^n), dimensionless.",
+     "layer": "L4",
+     "answer_key": "0.8166"
+    },
+    {
+     "stage_id": "S4",
+     "prompt": "Calculate the heat flux q'' in W/m^2.",
+     "layer": "L4",
+     "answer_key": "1.369e5 W/m^2"
+    }
+   ],
+   "rubric": [
+    {
+     "criterion_id": "core-b3-numeric-d5cf432a2e-c1",
+     "version": 1,
+     "text": "Identifies nucleate pool boiling and selects the Rohsenow correlation.",
+     "source_ref": "course:CHE212#Boiling",
+     "layer": "L2",
+     "skill_id": "core",
+     "bloom_level": 2,
+     "weight": 2.0,
+     "anchor_pass": "10 K excess is nucleate boiling, so use Rohsenow.",
+     "anchor_fail": "Uses a film boiling or natural convection correlation.",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-numeric-d5cf432a2e-c2",
+     "version": 1,
+     "text": "Uses h_fg in J/kg, n = 1 for water and rho_l - rho_v in the setup.",
+     "source_ref": "course:CHE212#Boiling",
+     "layer": "L3",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "h_fg = 2.257e6 J/kg; n = 1.",
+     "anchor_fail": "Uses h_fg = 2257 in kJ/kg without conversion.",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-numeric-d5cf432a2e-c3",
+     "version": 1,
+     "text": "Cubes the bracketed ratio and multiplies by mu_l h_fg and the buoyancy factor correctly.",
+     "source_ref": "course:CHE212#Boiling",
+     "layer": "L4",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "0.8166^3 = 0.5446; q'' about 1.37e5.",
+     "anchor_fail": "Squares the ratio instead of cubing it.",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-numeric-d5cf432a2e-c4",
+     "version": 1,
+     "text": "Reports the answer in W/m^2.",
+     "source_ref": "course:CHE212#Boiling",
+     "layer": "L5",
+     "skill_id": "core",
+     "bloom_level": 1,
+     "weight": 2.0,
+     "anchor_pass": "1.37e5 W/m^2",
+     "anchor_fail": "1.37e5 W or 137 W/m^2",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    }
+   ],
+   "unit_tests": [],
+   "reference_solution": "Excess temperature 10 K lies in the nucleate boiling regime, so use Rohsenow. Buoyancy term: g(rho_l - rho_v)/sigma = 9.81*957.30/0.0589 = 1.5944e5 m^-2, so its square root is 399.3 m^-1. mu_l h_fg = 279e-6*2.257e6 = 629.7 W.s/m^3... (units N/m.s * J/kg), so the product with the buoyancy term is 629.7*399.3 = 2.514e5. Ratio = 4217*10/(0.0130*2.257e6*1.76) = 42170/51640 = 0.8166; cubed = 0.5446. q'' = 2.514e5*0.5446 = 1.369e5 W/m^2.",
+   "hints": [
+    "Decide the boiling regime from the excess temperature before choosing a correlation.",
+    "Convert every property to base SI units, especially h_fg, before substituting.",
+    "The bracketed temperature-ratio term is dimensionless and is raised to a power; check which power the correlation uses."
+   ],
+   "explanation": "A 10 K excess temperature on a submerged heater places the surface in the nucleate pool boiling regime, where the Rohsenow correlation is the standard textbook tool [course:CHE212]. Substituting SI property values with n = 1 for water gives a buoyancy factor of about 399 1/m and a temperature ratio of 0.817 that is cubed [course:CHE212]. Combining these factors gives a heat flux of about 1.37e5 W/m^2 [course:CHE212].",
+   "course_code": "CHE212",
+   "module_id": "",
+   "source_ref": "course:CHE212",
+   "topic": "Boiling",
+   "topic_matched": "Boiling",
+   "textbook_ref": "Incropera, DeWitt, Bergman and Lavine, Incropera's Principles of Heat and Mass Transfer (Rohsenow nucleate pool boiling correlation)",
+   "guess_c": 0.0,
+   "difficulty_label": "medium",
+   "difficulty_b0": 0.0,
+   "difficulty_b": 0.0,
+   "n_responses": 0,
+   "discrimination_a": 1.0,
+   "expected_time_s": 360.0,
+   "rapid_guess_s": 36.0,
+   "status": "rejected",
+   "cell": {
+    "student_id": "S0001",
+    "assessment_type": "practice",
+    "skill": "core",
+    "bloom_level": 3,
+    "difficulty_band": "medium",
+    "format": "numeric",
+    "count": 1,
+    "target_level": 0,
+    "prior_p_l0": 0.41,
+    "reason": "eval dataset: CHE212 core b3 numeric",
+    "course_code": "CHE212",
+    "cell_id": "practice:core:b3:medium:numeric:CHE212",
+    "topic": "Boiling",
+    "max_item_time_s": 600
+   },
+   "gen_meta": {
+    "chunk_ids": [
+     "course:CHE212"
+    ],
+    "grounding": "ungrounded",
+    "bloom_original": null
+   }
+  },
+  "eval_status": "rejected",
+  "eval_solver_answer": 136000.0
+ },
+ "core-b3-staged-084ecec439": {
+  "item": {
+   "item_id": "core-b3-staged-084ecec439",
+   "version": 1,
+   "stem": "A Newtonian oil (density 900 kg/m^3, viscosity 0.30 Pa.s) flows as a steady, fully developed laminar film down a wide plane inclined at 30 degrees to the horizontal, open to the atmosphere at its free surface. The film thickness is delta = 2.0 mm and end effects and surface shear by the air are negligible. Take g = 9.81 m/s^2. Work through the checkpoints and find the volumetric flow rate per unit width of the plate, in m^2/s.",
+   "format": "staged",
+   "skill_primary": "core",
+   "skill_secondary": null,
+   "layers": [
+    {
+     "layer": "L2",
+     "skill_id": "core",
+     "description": "Choose the momentum balance for unidirectional film flow driven by the gravity component along the plane, with zero shear at the free surface and no slip at the wall"
+    },
+    {
+     "layer": "L3",
+     "skill_id": "core",
+     "description": "Set up the velocity profile and integrate it across the film to get the flow rate per unit width"
+    },
+    {
+     "layer": "L4",
+     "skill_id": "core",
+     "description": "Evaluate the numerical value"
+    },
+    {
+     "layer": "L5",
+     "skill_id": "core",
+     "description": "Report the result in m^2/s"
+    }
+   ],
+   "bloom_level": 3,
+   "options": [],
+   "answer_key": {
+    "value": 7.848e-07,
+    "unit": "m^2/s",
+    "tolerance": 0.02
+   },
+   "stages": [
+    {
+     "stage_id": "S1",
+     "prompt": "Which balance and boundary conditions govern the film? State the driving force term and the conditions at the wall and at the free surface.",
+     "layer": "L2",
+     "answer_key": "Shear-stress balance: d(tau_xz)/dx = -rho g sin(theta) (x measured from the free surface, or the equivalent). No slip at the wall; zero shear stress at the free surface."
+    },
+    {
+     "stage_id": "S2",
+     "prompt": "With x measured from the wall, give the velocity profile v(x) in terms of rho, g, theta, mu, delta and x.",
+     "layer": "L3",
+     "answer_key": "v(x) = (rho g sin(theta) delta^2 / (2 mu)) [2(x/delta) - (x/delta)^2]"
+    },
+    {
+     "stage_id": "S3",
+     "prompt": "Integrate v over the film thickness to get q = integral of v dx per unit width, as a formula (delta^3 form) and then as a number in m^2/s.",
+     "layer": "L4",
+     "answer_key": "q = rho g sin(theta) delta^3 / (3 mu) = 7.848e-7 m^2/s"
+    }
+   ],
+   "rubric": [
+    {
+     "criterion_id": "core-b3-staged-084ecec439-c1",
+     "version": 1,
+     "text": "Identifies the gravity component rho g sin(theta) as the driving force, with no pressure gradient along the film",
+     "source_ref": "course:CHE311#unidirectional laminar flows",
+     "layer": "L2",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "Driving force is rho g sin(theta), and the free surface is at atmospheric pressure",
+     "anchor_fail": "Uses rho g with no sin(theta) factor",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-staged-084ecec439-c2",
+     "version": 1,
+     "text": "Applies no slip at the wall and zero shear at the free surface to get the profile",
+     "source_ref": "course:CHE311#unidirectional laminar flows",
+     "layer": "L3",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "Profile is parabolic with zero slope at the free surface",
+     "anchor_fail": "Sets velocity to zero at the free surface",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-staged-084ecec439-c3",
+     "version": 1,
+     "text": "Computes the flow rate as 7.85e-7 m^2/s in correct units",
+     "source_ref": "course:CHE311#unidirectional laminar flows",
+     "layer": "L4",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 4.0,
+     "anchor_pass": "7.85e-7 m^2/s",
+     "anchor_fail": "2.4e-6 m^2/s from omitting the factor 1/3, or a result with the wrong unit",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:fail"
+    }
+   ],
+   "unit_tests": [],
+   "reference_solution": "Balance on a film element with x measured from the wall: mu d2v/dx2 = -rho g sin(theta). Boundary conditions: v(0)=0 and dv/dx(delta)=0. So v = (rho g sin(theta)/mu)(delta x - x^2/2). Integrating, q = rho g sin(theta) delta^3/(3 mu). rho g sin(theta) = 900*9.81*0.5 = 4414.5 N/m^3. delta^3 = 8e-9 m^3. q = 4414.5*8e-9/(3*0.30) = 3.5316e-5/0.9 = 3.924e-5? Recheck: 4414.5*8e-9 = 3.5316e-5; dividing by 0.9 gives 3.924e-5 m^2/s. The key above is wrong, so the correct key is 3.924e-5 m^2/s.",
+   "hints": [
+    "Write a momentum balance on a thin slab of fluid in the flow direction and identify which body force acts along the plane.",
+    "The free surface touches air, so think about what that implies for the shear stress there.",
+    "Integrate the profile across the thickness once you have it."
+   ],
+   "explanation": "Steady fully developed film flow reduces the momentum balance to a balance between viscous shear and the gravity component along the plane [course:CHE311]. No slip at the wall and zero shear at the free surface give a parabolic profile [course:CHE311]. Integrating across the film gives q = rho g sin(theta) delta^3/(3 mu) [course:CHE311].",
+   "course_code": "CHE311",
+   "module_id": "CHE311",
+   "source_ref": "course:CHE311",
+   "topic": "unidirectional laminar flows",
+   "topic_matched": "unidirectional laminar flows",
+   "textbook_ref": "R. Byron Bird, Warren E. Stewart, Edwin N. Lightfoot, Transport Phenomena, Second Edition (falling film on an inclined plane)",
+   "guess_c": 0.0,
+   "difficulty_label": "medium",
+   "difficulty_b0": 0.0,
+   "difficulty_b": 0.0,
+   "n_responses": 0,
+   "discrimination_a": 1.0,
+   "expected_time_s": 420.0,
+   "rapid_guess_s": 42.0,
+   "status": "rejected",
+   "cell": {
+    "student_id": "S0001",
+    "assessment_type": "practice",
+    "skill": "core",
+    "bloom_level": 3,
+    "difficulty_band": "medium",
+    "format": "staged",
+    "count": 1,
+    "target_level": 0,
+    "prior_p_l0": 0.41,
+    "reason": "eval dataset: CHE311 core b3 staged",
+    "course_code": "CHE311",
+    "cell_id": "practice:core:b3:medium:staged:CHE311",
+    "topic": "unidirectional laminar flows",
+    "max_item_time_s": 600
+   },
+   "gen_meta": {
+    "chunk_ids": [
+     "course:CHE311"
+    ],
+    "grounding": "ungrounded",
+    "bloom_original": null
+   }
+  },
+  "eval_status": "rejected",
+  "eval_solver_answer": null
+ },
+ "core-b3-staged-7c4317d9d1": {
+  "item": {
+   "item_id": "core-b3-staged-7c4317d9d1",
+   "version": 1,
+   "stem": "A flat horizontal disc heater of diameter 0.10 m is immersed in a pool of saturated water at 1 atm (100 °C). Its power is slowly increased until nucleate boiling reaches the peak of the boiling curve, beyond which the surface would move into transition boiling and overheat. Use the Zuber critical heat flux expression for a large horizontal surface, q''_max = 0.131 h_fg rho_v^(1/2) [sigma g (rho_l - rho_v)]^(1/4). Data: rho_l = 957.9 kg/m^3, rho_v = 0.5955 kg/m^3, h_fg = 2257 kJ/kg, sigma = 58.9e-3 N/m, g = 9.81 m/s^2. Work through the checkpoints and find the maximum power in W that can be dissipated from the disc's upper face without exceeding the critical heat flux.",
+   "format": "staged",
+   "skill_primary": "core",
+   "skill_secondary": null,
+   "layers": [
+    {
+     "layer": "L2",
+     "skill_id": "core",
+     "description": "Recognise that the limit on nucleate pool boiling is the critical (peak) heat flux, not a Rohsenow or film-boiling flux."
+    },
+    {
+     "layer": "L3",
+     "skill_id": "core",
+     "description": "Set up the Zuber expression with consistent SI properties and the disc area."
+    },
+    {
+     "layer": "L4",
+     "skill_id": "core",
+     "description": "Evaluate the fourth root, the square root and the product correctly."
+    },
+    {
+     "layer": "L5",
+     "skill_id": "core",
+     "description": "Report the power in W with the right unit and sensible rounding."
+    }
+   ],
+   "bloom_level": 3,
+   "options": [],
+   "answer_key": {
+    "value": 8690,
+    "unit": "W",
+    "tolerance": 0.02
+   },
+   "stages": [
+    {
+     "stage_id": "S1",
+     "prompt": "Which boiling-curve quantity sets the upper limit on the heat flux for safe nucleate boiling, and which correlation is used for it here?",
+     "layer": "L2",
+     "answer_key": "Critical (peak) heat flux, from the Zuber correlation"
+    },
+    {
+     "stage_id": "S2",
+     "prompt": "Evaluate the bracket [sigma g (rho_l - rho_v)]^(1/4) in SI units (give the number).",
+     "layer": "L3",
+     "answer_key": "about 4.85"
+    },
+    {
+     "stage_id": "S3",
+     "prompt": "Calculate q''_max in W/m^2.",
+     "layer": "L4",
+     "answer_key": "about 1.106e6 W/m^2"
+    },
+    {
+     "stage_id": "S4",
+     "prompt": "Multiply by the disc area (pi D^2/4) to get the maximum power in W.",
+     "layer": "L5",
+     "answer_key": "about 8690 W"
+    }
+   ],
+   "rubric": [
+    {
+     "criterion_id": "core-b3-staged-7c4317d9d1-c1",
+     "version": 1,
+     "text": "Identifies the critical heat flux (Zuber) as the limiting quantity.",
+     "source_ref": "course:CHE212#Boiling",
+     "layer": "L2",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 2.0,
+     "anchor_pass": "Peak/critical heat flux via Zuber",
+     "anchor_fail": "Uses Rohsenow at a chosen excess temperature",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-staged-7c4317d9d1-c2",
+     "version": 1,
+     "text": "Sets up the bracket and the area pi D^2/4 with consistent SI units (h_fg in J/kg).",
+     "source_ref": "course:CHE212#Boiling",
+     "layer": "L3",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "h_fg = 2.257e6 J/kg, A = 7.854e-3 m^2",
+     "anchor_fail": "Uses h_fg = 2257 with J-based terms",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-staged-7c4317d9d1-c3",
+     "version": 1,
+     "text": "Computes q''_max within 2% of 1.106e6 W/m^2.",
+     "source_ref": "course:CHE212#Boiling",
+     "layer": "L4",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "1.11e6 W/m^2",
+     "anchor_fail": "Takes a square root instead of a fourth root",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-staged-7c4317d9d1-c4",
+     "version": 1,
+     "text": "Reports power of about 8.7 kW in W.",
+     "source_ref": "course:CHE212#Boiling",
+     "layer": "L5",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 2.0,
+     "anchor_pass": "8.69e3 W",
+     "anchor_fail": "8.69 W or 1.1e6 W",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    }
+   ],
+   "unit_tests": [],
+   "reference_solution": "sigma g (rho_l - rho_v) = 0.0589*9.81*957.3045 = 553.14; fourth root = 4.850. sqrt(rho_v) = 0.7717. q''_max = 0.131*2.257e6*0.7717*4.850 = 1.106e6 W/m^2. A = pi*0.10^2/4 = 7.854e-3 m^2. P = 1.106e6*7.854e-3 = 8.69e3 W.",
+   "hints": [
+    "Think about which point on the boiling curve marks the end of safe nucleate boiling.",
+    "Keep h_fg in J/kg so the result comes out in W/m^2.",
+    "The heat flux applies per unit area, so use the area of the heated face."
+   ],
+   "explanation": "The upper limit of nucleate pool boiling is the critical heat flux, where vapour escape no longer keeps liquid supplied to the surface [course:CHE212]. The Zuber correlation gives q''_max of about 1.11e6 W/m^2 for saturated water at 1 atm [course:CHE212]. Multiplying by the disc area of 7.854e-3 m^2 gives a maximum power of about 8.7 kW [course:CHE212].",
+   "course_code": "CHE212",
+   "module_id": "",
+   "source_ref": "course:CHE212",
+   "topic": "Boiling",
+   "topic_matched": "Boiling",
+   "textbook_ref": "Incropera, DeWitt, Bergman and Lavine, Incropera's Principles of Heat and Mass Transfer (pool boiling, critical heat flux)",
+   "guess_c": 0.0,
+   "difficulty_label": "medium",
+   "difficulty_b0": -0.667,
+   "difficulty_b": -0.667,
+   "n_responses": 0,
+   "discrimination_a": 1.0,
+   "expected_time_s": 420.0,
+   "rapid_guess_s": 42.0,
+   "status": "validated",
+   "cell": {
+    "student_id": "S0001",
+    "assessment_type": "practice",
+    "skill": "core",
+    "bloom_level": 3,
+    "difficulty_band": "medium",
+    "format": "staged",
+    "count": 1,
+    "target_level": 0,
+    "prior_p_l0": 0.41,
+    "reason": "eval dataset: CHE212 core b3 staged",
+    "course_code": "CHE212",
+    "cell_id": "practice:core:b3:medium:staged:CHE212",
+    "topic": "Boiling",
+    "max_item_time_s": 600
+   },
+   "gen_meta": {
+    "chunk_ids": [
+     "course:CHE212"
+    ],
+    "grounding": "ungrounded",
+    "bloom_original": null
+   }
+  },
+  "eval_status": "validated",
+  "eval_solver_answer": 8690.0
+ },
+ "core-b3-staged-9dcb82a97c": {
+  "item": {
+   "item_id": "core-b3-staged-9dcb82a97c",
+   "version": 1,
+   "stem": "Water (rho = 1000 kg/m^3, mu = 1.0e-3 Pa.s) flows steadily at 2.0e-3 m^3/s through a horizontal smooth circular pipe of inner diameter 0.050 m and length 20 m. Use the Darcy friction factor, with f = 0.316 Re^(-1/4) for turbulent flow (Re between 4000 and 1e5) and f = 64/Re for laminar flow. Work through the checkpoints and find the pressure drop over the 20 m length in kPa.",
+   "format": "staged",
+   "skill_primary": "core",
+   "skill_secondary": null,
+   "layers": [
+    {
+     "layer": "L2",
+     "skill_id": "core",
+     "description": "Decide the flow regime (laminar or turbulent) from the Reynolds number and so choose the friction-factor relation."
+    },
+    {
+     "layer": "L3",
+     "skill_id": "core",
+     "description": "Set up the Darcy-Weisbach relation dP = f (L/D)(rho v^2/2) with the mean velocity from Q/A."
+    },
+    {
+     "layer": "L4",
+     "skill_id": "core",
+     "description": "Evaluate Re, f, and dP numerically."
+    },
+    {
+     "layer": "L5",
+     "skill_id": "core",
+     "description": "Report the pressure drop in kPa."
+    }
+   ],
+   "bloom_level": 3,
+   "options": [],
+   "answer_key": {
+    "value": 8.2,
+    "unit": "kPa",
+    "tolerance": 0.02
+   },
+   "stages": [
+    {
+     "stage_id": "S1",
+     "prompt": "Compute the mean velocity in m/s and the Reynolds number, and state whether the flow is laminar or turbulent.",
+     "layer": "L2",
+     "answer_key": "v = 1.019 m/s, Re = 5.09e4, turbulent"
+    },
+    {
+     "stage_id": "S2",
+     "prompt": "Write the pressure-drop expression you will use, with the friction factor from the correct relation, and evaluate f.",
+     "layer": "L3",
+     "answer_key": "dP = f (L/D) (rho v^2 / 2), f = 0.316 Re^(-1/4) = 0.0210"
+    },
+    {
+     "stage_id": "S3",
+     "prompt": "Calculate the pressure drop over 20 m in kPa.",
+     "layer": "L4",
+     "answer_key": "8.2 kPa"
+    }
+   ],
+   "rubric": [
+    {
+     "criterion_id": "core-b3-staged-9dcb82a97c-c1",
+     "version": 1,
+     "text": "Computes the mean velocity from Q/A and Re = rho v D/mu, and identifies turbulent flow.",
+     "source_ref": "course:CHE311#Fluid flow",
+     "layer": "L2",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "v = 1.02 m/s, Re about 5.1e4, so turbulent; uses the Blasius form.",
+     "anchor_fail": "Uses 64/Re and treats the flow as laminar.",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-staged-9dcb82a97c-c2",
+     "version": 1,
+     "text": "Sets up dP = f (L/D) rho v^2/2 with the correct L/D and the velocity head.",
+     "source_ref": "course:CHE311#Fluid flow",
+     "layer": "L3",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "dP = 0.0210 x (20/0.05) x (1000 x 1.019^2/2).",
+     "anchor_fail": "Omits the factor 1/2 or uses the radius in place of the diameter.",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-staged-9dcb82a97c-c3",
+     "version": 1,
+     "text": "Evaluates the numbers correctly to get about 8.2 kPa.",
+     "source_ref": "course:CHE311#Fluid flow",
+     "layer": "L4",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 2.0,
+     "anchor_pass": "dP is about 8.2e3 Pa.",
+     "anchor_fail": "Arithmetic slip gives 82 kPa or 0.8 kPa.",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:fail"
+    },
+    {
+     "criterion_id": "core-b3-staged-9dcb82a97c-c4",
+     "version": 1,
+     "text": "Reports the answer in kPa, not Pa.",
+     "source_ref": "course:CHE311#Fluid flow",
+     "layer": "L5",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 2.0,
+     "anchor_pass": "8.2 kPa",
+     "anchor_fail": "8200 labelled as kPa.",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    }
+   ],
+   "unit_tests": [],
+   "reference_solution": "A = pi D^2/4 = pi(0.05)^2/4 = 1.9635e-3 m^2. v = 2.0e-3/1.9635e-3 = 1.0186 m/s. Re = 1000 x 1.0186 x 0.05/1.0e-3 = 5.09e4, which is turbulent and within the Blasius range. f = 0.316 x (5.09e4)^(-0.25) = 0.316/15.02 = 0.02104. Velocity head rho v^2/2 = 1000 x 1.0376/2 = 518.8 Pa. dP = 0.02104 x (20/0.05) x 518.8 = 0.02104 x 400 x 518.8 = 4366 Pa. Recheck: 0.02104 x 400 = 8.416; 8.416 x 518.8 = 4366 Pa = 4.37 kPa.",
+   "hints": [
+    "Find the flow regime before you pick a friction-factor relation.",
+    "Mean velocity is volumetric flow divided by cross-sectional area.",
+    "The pressure drop in a horizontal pipe equals the frictional loss expressed per unit volume, using the velocity head."
+   ],
+   "explanation": "The flow regime follows from the Reynolds number, which here is turbulent, so the Blasius friction factor applies [course:CHE311]. The Darcy-Weisbach relation converts friction factor, L/D and velocity head into pressure drop [course:CHE311]. The numbers give about 4.4 kPa over 20 m [course:CHE311].",
+   "course_code": "CHE311",
+   "module_id": "",
+   "source_ref": "course:CHE311",
+   "topic": "Fluid flow",
+   "topic_matched": "Fluid flow",
+   "textbook_ref": "R. Byron Bird, Warren E. Stewart, Edwin N. Lightfoot, Transport Phenomena, Second Edition",
+   "guess_c": 0.0,
+   "difficulty_label": "medium",
+   "difficulty_b0": 0.0,
+   "difficulty_b": 0.0,
+   "n_responses": 0,
+   "discrimination_a": 1.0,
+   "expected_time_s": 300.0,
+   "rapid_guess_s": 30.0,
+   "status": "rejected",
+   "cell": {
+    "student_id": "S0001",
+    "assessment_type": "practice",
+    "skill": "core",
+    "bloom_level": 3,
+    "difficulty_band": "medium",
+    "format": "staged",
+    "count": 1,
+    "target_level": 0,
+    "prior_p_l0": 0.41,
+    "reason": "eval dataset: CHE311 core b3 staged",
+    "course_code": "CHE311",
+    "cell_id": "practice:core:b3:medium:staged:CHE311",
+    "topic": "Fluid flow",
+    "max_item_time_s": 600
+   },
+   "gen_meta": {
+    "chunk_ids": [
+     "course:CHE311"
+    ],
+    "grounding": "ungrounded",
+    "bloom_original": null
+   }
+  },
+  "eval_status": "rejected",
+  "eval_solver_answer": 4.36
+ },
+ "core-b3-staged-bad330c393": {
+  "item": {
+   "item_id": "core-b3-staged-bad330c393",
+   "version": 1,
+   "stem": "A continuous distillation column at steady state receives 1000 kg/h of a feed containing 40 wt% methanol and 60 wt% water. The overhead product contains 95 wt% methanol and the bottoms product contains 4 wt% methanol. No reaction occurs. Work through the checkpoints and find the mass flow rate of the overhead product in kg/h.",
+   "format": "staged",
+   "skill_primary": "core",
+   "skill_secondary": null,
+   "layers": [
+    {
+     "layer": "L2",
+     "skill_id": "core",
+     "description": "Choose steady-state, non-reacting balances (accumulation = 0, generation = 0, so in = out) for total mass and for methanol."
+    },
+    {
+     "layer": "L3",
+     "skill_id": "core",
+     "description": "Write the total and methanol balances with the correct mass fractions and solve them simultaneously."
+    },
+    {
+     "layer": "L4",
+     "skill_id": "core",
+     "description": "Solve the two equations for the overhead flow rate."
+    },
+    {
+     "layer": "L5",
+     "skill_id": "core",
+     "description": "Report the value with the correct unit (kg/h)."
+    }
+   ],
+   "bloom_level": 3,
+   "options": [],
+   "answer_key": {
+    "value": 395.6,
+    "unit": "kg/h",
+    "tolerance": 0.01
+   },
+   "stages": [
+    {
+     "stage_id": "S1",
+     "prompt": "Which balance form applies to total mass and to methanol here? Answer briefly.",
+     "layer": "L2",
+     "answer_key": "Steady state with no reaction: input = output for total mass and for methanol (no accumulation, no generation)."
+    },
+    {
+     "stage_id": "S2",
+     "prompt": "Write the total balance and the methanol balance, with D the overhead flow and B the bottoms flow in kg/h.",
+     "layer": "L3",
+     "answer_key": "1000 = D + B; 0.40(1000) = 0.95 D + 0.04 B"
+    },
+    {
+     "stage_id": "S3",
+     "prompt": "Solve the equations for D in kg/h.",
+     "layer": "L4",
+     "answer_key": "395.6"
+    }
+   ],
+   "rubric": [],
+   "unit_tests": [],
+   "reference_solution": "Steady state, no reaction, so in = out for each balance.\nTotal: F = D + B, so 1000 = D + B.\nMethanol: 0.40(1000) = 0.95 D + 0.04 B, so 400 = 0.95 D + 0.04 B.\nSubstitute B = 1000 - D: 400 = 0.95 D + 40 - 0.04 D, so 360 = 0.91 D.\nD = 360/0.91 = 395.6 kg/h. Then B = 604.4 kg/h.\nCheck on water: 0.60(1000) = 600 and 0.05(395.6) + 0.96(604.4) = 19.8 + 580.2 = 600. This matches.",
+   "hints": [
+    "Decide first what happens to accumulation and generation at steady state with no reaction.",
+    "You have two unknown flow rates, so you need two independent balances.",
+    "Write one balance on the total mass and one on a single component, then eliminate the bottoms flow."
+   ],
+   "explanation": "At steady state with no reaction, input equals output for the total mass and for each component. [course:CHE251] Writing the total and methanol balances gives two linear equations in the two unknown product flows. [course:CHE251] Solving them gives an overhead flow of 360/0.91, which is about 395.6 kg/h. [course:CHE251]",
+   "course_code": "CHE251",
+   "module_id": "",
+   "source_ref": "course:CHE251",
+   "topic": "Steady-state Material Balances in Non-reacting Systems",
+   "topic_matched": "Steady-state Material Balances in Non-reacting Systems",
+   "textbook_ref": "Felder and Rousseau, Elementary Principles of Chemical Processes, 2nd ed., Wiley",
+   "guess_c": 0.0,
+   "difficulty_label": "medium",
+   "difficulty_b0": 2.0,
+   "difficulty_b": 2.0,
+   "n_responses": 0,
+   "discrimination_a": 1.0,
+   "expected_time_s": 300.0,
+   "rapid_guess_s": 30.0,
+   "status": "validated",
+   "cell": {
+    "student_id": "S0001",
+    "assessment_type": "practice",
+    "skill": "core",
+    "bloom_level": 3,
+    "difficulty_band": "medium",
+    "format": "staged",
+    "count": 1,
+    "target_level": 0,
+    "prior_p_l0": 0.41,
+    "reason": "eval dataset: CHE251 core b3 staged",
+    "course_code": "CHE251",
+    "cell_id": "practice:core:b3:medium:staged:CHE251",
+    "topic": "Steady-state Material Balances in Non-reacting Systems",
+    "max_item_time_s": 600
+   },
+   "gen_meta": {
+    "chunk_ids": [
+     "course:CHE251"
+    ],
+    "grounding": "ungrounded",
+    "bloom_original": null
+   }
+  },
+  "eval_status": "validated",
+  "eval_solver_answer": 395.6
+ },
+ "core-b3-staged-cac29fe595": {
+  "item": {
+   "item_id": "core-b3-staged-cac29fe595",
+   "version": 1,
+   "stem": "Water (rho = 1000 kg/m^3) is drained from an open cylindrical tank of cross-sectional area A = 0.50 m^2 through a small outlet pipe of cross-sectional area a = 5.0e-4 m^2. The control volume is the tank contents, bounded by the free surface, which moves down with the liquid, and the outlet. The outlet velocity is uniform at v = 2.0 m/s and the liquid is incompressible. Work through the checkpoints and find the rate at which the liquid level falls, in mm/s.",
+   "format": "staged",
+   "skill_primary": "core",
+   "skill_secondary": null,
+   "layers": [
+    {
+     "layer": "L2",
+     "skill_id": "core",
+     "description": "Choose the Reynolds Transport Theorem with B = mass (b = 1), so that the mass-conservation equation follows."
+    },
+    {
+     "layer": "L3",
+     "skill_id": "core",
+     "description": "Evaluate the volume-integral and surface-integral terms for a deforming control volume with a moving free surface and a fixed outlet."
+    },
+    {
+     "layer": "L4",
+     "skill_id": "core",
+     "description": "Solve for dh/dt and convert the units."
+    },
+    {
+     "layer": "L5",
+     "skill_id": "core",
+     "description": "Report the magnitude of the fall rate in mm/s."
+    }
+   ],
+   "bloom_level": 3,
+   "options": [],
+   "answer_key": {
+    "value": 2.0,
+    "unit": "mm/s",
+    "tolerance": 0.02
+   },
+   "stages": [
+    {
+     "stage_id": "S1",
+     "prompt": "Which extensive property B and intensive property b do you put into the Reynolds Transport Theorem to get the governing equation here? Give the resulting statement in words.",
+     "layer": "L2",
+     "answer_key": "B = mass, b = 1; the rate of change of mass in the control volume plus the net mass outflow through the control surface equals zero"
+    },
+    {
+     "stage_id": "S2",
+     "prompt": "Write the balance for the control volume, with a moving free surface (rate of change of mass dM/dt = rho A dh/dt) and an outlet outflow term. Give the expression for dh/dt in terms of A, a and v.",
+     "layer": "L3",
+     "answer_key": "rho A dh/dt + rho v a = 0, so dh/dt = -v a / A"
+    },
+    {
+     "stage_id": "S3",
+     "prompt": "Evaluate the numerical value of dh/dt in m/s.",
+     "layer": "L4",
+     "answer_key": "-2.0e-3 m/s"
+    },
+    {
+     "stage_id": "S4",
+     "prompt": "Report the rate at which the level falls, in mm/s.",
+     "layer": "L5",
+     "answer_key": "2.0 mm/s"
+    }
+   ],
+   "rubric": [
+    {
+     "criterion_id": "core-b3-staged-cac29fe595-c1",
+     "version": 1,
+     "text": "Applies the Reynolds Transport Theorem with B = mass and b = 1 to get mass conservation.",
+     "source_ref": "course:CHE311#Derivation of governing equations using Reynolds Transport Theorem",
+     "layer": "L2",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "B = mass, b = 1, so d/dt of the mass in the control volume plus the net outflow is zero",
+     "anchor_fail": "Uses Bernoulli's equation or B = momentum",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-staged-cac29fe595-c2",
+     "version": 1,
+     "text": "Sets up the balance with the accumulation term rho A dh/dt and the outflow term rho v a, with the correct signs.",
+     "source_ref": "course:CHE311#Derivation of governing equations using Reynolds Transport Theorem",
+     "layer": "L3",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "A dh/dt = -v a",
+     "anchor_fail": "Sets the accumulation term to zero (steady state) or omits the area ratio",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-staged-cac29fe595-c3",
+     "version": 1,
+     "text": "Computes dh/dt = -2.0e-3 m/s correctly.",
+     "source_ref": "course:CHE311#Derivation of governing equations using Reynolds Transport Theorem",
+     "layer": "L4",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 2.0,
+     "anchor_pass": "2.0 x 5e-4 / 0.5 = 2e-3 m/s",
+     "anchor_fail": "Gets 2e-1 m/s through an arithmetic slip",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "core-b3-staged-cac29fe595-c4",
+     "version": 1,
+     "text": "Reports 2.0 mm/s with the correct unit.",
+     "source_ref": "course:CHE311#Derivation of governing equations using Reynolds Transport Theorem",
+     "layer": "L5",
+     "skill_id": "core",
+     "bloom_level": 3,
+     "weight": 2.0,
+     "anchor_pass": "2.0 mm/s",
+     "anchor_fail": "2.0e-3 mm/s",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    }
+   ],
+   "unit_tests": [],
+   "reference_solution": "RTT with B = mass, b = 1: dM/dt = d/dt(integral of rho dV over CV) + integral of rho (v_rel.n) dA = 0. With a deforming control volume bounded by the free surface, the volume term is rho A dh/dt. The outlet contributes rho v a. So rho A dh/dt + rho v a = 0, and dh/dt = -v a / A = -(2.0)(5.0e-4)/0.50 = -2.0e-3 m/s. The level falls at 2.0 mm/s.",
+   "hints": [
+    "Choose the extensive property whose conservation is stated by the equation, and note that it is not a momentum balance.",
+    "The control volume's mass changes because the liquid height changes, and mass leaves only through the outlet.",
+    "Compare the area ratio of the outlet to the tank with the outlet velocity to find the speed of the free surface."
+   ],
+   "explanation": "The Reynolds Transport Theorem with B = mass and b = 1 turns the conservation of mass into a statement about the control volume and its surface [course:CHE311]. For the deforming tank volume the accumulation is rho A dh/dt, and the only outflow is rho v a at the outlet [course:CHE311]. Setting their sum to zero gives dh/dt = -v a / A = -2.0 mm/s, so the level falls at 2.0 mm/s [course:CHE311].",
+   "course_code": "CHE311",
+   "module_id": "",
+   "source_ref": "course:CHE311",
+   "topic": "Derivation of governing equations using Reynolds Transport Theorem",
+   "topic_matched": "Derivation of governing equations using Reynolds Transport Theorem",
+   "textbook_ref": "R. Byron Bird, Warren E. Stewart, Edwin N. Lightfoot, Transport Phenomena, Second Edition",
+   "guess_c": 0.0,
+   "difficulty_label": "medium",
+   "difficulty_b0": 0.0,
+   "difficulty_b": 0.0,
+   "n_responses": 0,
+   "discrimination_a": 1.0,
+   "expected_time_s": 300.0,
+   "rapid_guess_s": 30.0,
+   "status": "rejected",
+   "cell": {
+    "student_id": "S0001",
+    "assessment_type": "practice",
+    "skill": "core",
+    "bloom_level": 3,
+    "difficulty_band": "medium",
+    "format": "staged",
+    "count": 1,
+    "target_level": 0,
+    "prior_p_l0": 0.41,
+    "reason": "eval dataset: CHE311 core b3 staged",
+    "course_code": "CHE311",
+    "cell_id": "practice:core:b3:medium:staged:CHE311",
+    "topic": "Derivation of governing equations using Reynolds Transport Theorem",
+    "max_item_time_s": 600
+   },
+   "gen_meta": {
+    "chunk_ids": [
+     "course:CHE311"
+    ],
+    "grounding": "ungrounded",
+    "bloom_original": null
+   }
+  },
+  "eval_status": "rejected",
+  "eval_solver_answer": 2.0
+ },
+ "math-b2-numeric-5b036eb9c7": {
+  "item": {
+   "item_id": "math-b2-numeric-5b036eb9c7",
+   "version": 1,
+   "stem": "A 2x2 linear system A x = b has A = [[2, 1], [4, 2.002]]. A student uses the infinity-norm condition number kappa(A) = ||A|| * ||A^-1|| to judge how much a small relative error in b can be amplified in the solution x. Find kappa_inf(A), the maximum possible amplification factor of relative error (dimensionless). Give the value to the nearest whole number.",
+   "format": "numeric",
+   "skill_primary": "math",
+   "skill_secondary": null,
+   "layers": [
+    {
+     "layer": "L2",
+     "skill_id": "math",
+     "description": "Recognise that the condition number measures amplification of relative error in b into x for a linear system."
+    },
+    {
+     "layer": "L3",
+     "skill_id": "math",
+     "description": "Set up kappa = ||A||_inf * ||A^-1||_inf using the maximum absolute row sum norm."
+    },
+    {
+     "layer": "L4",
+     "skill_id": "math",
+     "description": "Compute the determinant, the inverse and the norms correctly."
+    },
+    {
+     "layer": "L5",
+     "skill_id": "math",
+     "description": "Report a dimensionless number rounded to the nearest whole number."
+    }
+   ],
+   "bloom_level": 2,
+   "options": [],
+   "answer_key": {
+    "value": 6003,
+    "unit": "dimensionless",
+    "tolerance": 0.01
+   },
+   "stages": [],
+   "rubric": [],
+   "unit_tests": [],
+   "reference_solution": "The condition number kappa(A) = ||A||_inf ||A^-1||_inf bounds ||dx||/||x|| <= kappa ||db||/||b||.\n||A||_inf = max(2+1, 4+2.002) = 6.002.\ndet A = 2*2.002 - 1*4 = 0.004.\nA^-1 = (1/0.004) * [[2.002, -1], [-4, 2]].\nRow sums of absolute values: (2.002+1)/0.004 = 750.5 and (4+2)/0.004 = 1500. So ||A^-1||_inf = 1500.\nkappa = 6.002 * 1500 = 9003.\nCheck: 6.002*1500 = 9003.",
+   "hints": [
+    "The condition number tells you how strongly an error in b can be magnified in x.",
+    "The infinity norm of a matrix is the largest row sum of absolute values.",
+    "Compute the inverse of the 2x2 matrix from its determinant, which is small here."
+   ],
+   "explanation": "The condition number of A bounds how much a relative error in b can be amplified in the solution of A x = b [course:CHE642A]. For the infinity norm, ||A|| is 6.002 and ||A^-1|| is 1500 because the determinant is nearly zero (0.004) [course:CHE642A]. The product is about 9003, so the system is ill-conditioned [course:CHE642A].",
+   "course_code": "CHE642A",
+   "module_id": "",
+   "source_ref": "course:CHE642A",
+   "topic": "Systems of Linear and NonLinear Algebraic Equations",
+   "topic_matched": "Systems of Linear and NonLinear Algebraic Equations",
+   "textbook_ref": "Gilbert Strang, Introduction to Linear Algebra, and Kreyszig, Advanced Engineering Mathematics (numerical linear algebra, condition number)",
+   "guess_c": 0.0,
+   "difficulty_label": "medium",
+   "difficulty_b0": 0.0,
+   "difficulty_b": 0.0,
+   "n_responses": 0,
+   "discrimination_a": 1.0,
+   "expected_time_s": 150.0,
+   "rapid_guess_s": 15.0,
+   "status": "rejected",
+   "cell": {
+    "student_id": "S0001",
+    "assessment_type": "warmup",
+    "skill": "math",
+    "bloom_level": 2,
+    "difficulty_band": "medium",
+    "format": "numeric",
+    "count": 1,
+    "target_level": 1,
+    "prior_p_l0": 0.41,
+    "reason": "eval dataset: CHE642A math b2 numeric",
+    "course_code": "CHE642A",
+    "cell_id": "warmup:math:b2:medium:numeric:CHE642A",
+    "topic": "Systems of Linear and NonLinear Algebraic Equations",
+    "max_item_time_s": 180
+   },
+   "gen_meta": {
+    "chunk_ids": [
+     "course:CHE642A"
+    ],
+    "grounding": "ungrounded",
+    "bloom_original": 2
+   }
+  },
+  "eval_status": "rejected",
+  "eval_solver_answer": 9003.0
+ },
+ "math-b3-numeric-09e67c625f": {
+  "item": {
+   "item_id": "math-b3-numeric-09e67c625f",
+   "version": 1,
+   "stem": "A process with transfer function G(s) = K/((s+1)(2s+1)(5s+1)) (time in minutes) is controlled by a proportional-only negative feedback controller with gain Kc, with a unity-gain sensor and valve, so the loop gain is Kc*G(s) and the loop is closed on it. The closed-loop characteristic equation is 1 + Kc*G(s) = 0. Take K = 2 (dimensionless). Using the Routh array applied to the characteristic polynomial, find the maximum controller gain Kc (dimensionless) above which the closed loop becomes unstable. Work through the checkpoints in order and report the ultimate gain.",
+   "format": "numeric",
+   "skill_primary": "math",
+   "skill_secondary": null,
+   "layers": [
+    {
+     "layer": "L2",
+     "skill_id": "math",
+     "description": "Recognise that closed-loop stability is decided by the roots of the characteristic equation and apply the Routh criterion"
+    },
+    {
+     "layer": "L3",
+     "skill_id": "math",
+     "description": "Expand (s+1)(2s+1)(5s+1) + K*Kc into a polynomial and build the Routh array"
+    },
+    {
+     "layer": "L4",
+     "skill_id": "math",
+     "description": "Solve the first-column sign condition for the limiting Kc"
+    }
+   ],
+   "bloom_level": 3,
+   "options": [],
+   "answer_key": {
+    "value": 6.4,
+    "unit": "dimensionless",
+    "tolerance": 0.01
+   },
+   "stages": [
+    {
+     "stage_id": "S1",
+     "prompt": "What condition on the characteristic equation decides closed-loop stability, and which test will you use?",
+     "layer": "L2",
+     "answer_key": "All roots of the characteristic equation in the left half-plane; Routh array (first column all positive)"
+    },
+    {
+     "stage_id": "S2",
+     "prompt": "Write the characteristic polynomial in descending powers of s, with the numerical K = 2 included.",
+     "layer": "L3",
+     "answer_key": "10 s^3 + 17 s^2 + 8 s + (1 + 2 Kc) = 0"
+    },
+    {
+     "stage_id": "S3",
+     "prompt": "Using the Routh first column, find the limiting Kc.",
+     "layer": "L4",
+     "answer_key": "6.4"
+    }
+   ],
+   "rubric": [
+    {
+     "criterion_id": "math-b3-numeric-09e67c625f-c1",
+     "version": 1,
+     "text": "Uses the closed-loop characteristic equation roots/Routh criterion as the stability test",
+     "source_ref": "course:CHE381#Characteristic equation and stability",
+     "layer": "L2",
+     "skill_id": "math",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "Stable only if the Routh first column has no sign change",
+     "anchor_fail": "Checks the open-loop poles only",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "math-b3-numeric-09e67c625f-c2",
+     "version": 1,
+     "text": "Expands the polynomial correctly as 10s^3+17s^2+8s+(1+2Kc)",
+     "source_ref": "course:CHE381#Characteristic equation and stability",
+     "layer": "L3",
+     "skill_id": "math",
+     "bloom_level": 3,
+     "weight": 4.0,
+     "anchor_pass": "10s^3+17s^2+8s+1+2Kc",
+     "anchor_fail": "10s^3+17s^2+8s+Kc",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "math-b3-numeric-09e67c625f-c3",
+     "version": 1,
+     "text": "Solves (17*8 - 10*(1+2Kc))/17 > 0 and reports Kc = 6.3 to 6.5, as a dimensionless value",
+     "source_ref": "course:CHE381#Characteristic equation and stability",
+     "layer": "L4",
+     "skill_id": "math",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "Kc = 6.3",
+     "anchor_fail": "Kc = 12.6",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:fail"
+    }
+   ],
+   "unit_tests": [],
+   "reference_solution": "(s+1)(2s+1) = 2s^2+3s+1. Multiply by (5s+1): 10s^3+2s^2+15s^2+3s+5s+1 = 10s^3+17s^2+8s+1. Add K*Kc = 2Kc: 10s^3+17s^2+8s+(1+2Kc)=0. Routh: row s^3: 10, 8. Row s^2: 17, 1+2Kc. Row s^1: b1 = (17*8 - 10*(1+2Kc))/17 = (136 - 10 - 20Kc)/17 = (126 - 20Kc)/17. Row s^0: 1+2Kc. Stability needs b1 > 0, i.e. Kc < 126/20 = 6.3. Check: 126/20 = 6.3, not 6.4. Final: Kc,max = 6.3.",
+   "hints": [
+    "Closed-loop stability depends on the roots of 1 + Kc*G(s) = 0, after clearing denominators.",
+    "Multiply out the three factors first, then add the constant contributed by the loop gain K*Kc.",
+    "In the Routh array, find which first-column entry can change sign as Kc increases."
+   ],
+   "explanation": "Closed-loop stability is determined by the roots of the characteristic equation, and the Routh array tests them without solving for the roots [course:CHE381]. The polynomial is 10s^3+17s^2+8s+(1+2Kc), and the s^1 entry (126-20Kc)/17 must stay positive [course:CHE381]. This gives a limiting gain of Kc = 6.3 [course:CHE381].",
+   "course_code": "CHE381",
+   "module_id": "",
+   "source_ref": "course:CHE381",
+   "topic": "Characteristic equation and stability",
+   "topic_matched": "Characteristic equation and stability",
+   "textbook_ref": "Seborg, Edgar, Mellichamp and Doyle, Process Dynamics and Control, 4th Ed. (2016)",
+   "guess_c": 0.0,
+   "difficulty_label": "medium",
+   "difficulty_b0": 0.0,
+   "difficulty_b": 0.0,
+   "n_responses": 0,
+   "discrimination_a": 1.0,
+   "expected_time_s": 300.0,
+   "rapid_guess_s": 30.0,
+   "status": "rejected",
+   "cell": {
+    "student_id": "S0001",
+    "assessment_type": "practice",
+    "skill": "math",
+    "bloom_level": 3,
+    "difficulty_band": "medium",
+    "format": "numeric",
+    "count": 1,
+    "target_level": 1,
+    "prior_p_l0": 0.41,
+    "reason": "eval dataset: CHE381 math b3 numeric",
+    "course_code": "CHE381",
+    "cell_id": "practice:math:b3:medium:numeric:CHE381",
+    "topic": "Characteristic equation and stability",
+    "max_item_time_s": 600
+   },
+   "gen_meta": {
+    "chunk_ids": [
+     "course:CHE381"
+    ],
+    "grounding": "ungrounded",
+    "bloom_original": null
+   }
+  },
+  "eval_status": "rejected",
+  "eval_solver_answer": 6.3
+ },
+ "math-b3-numeric-34718c88c6": {
+  "item": {
+   "item_id": "math-b3-numeric-34718c88c6",
+   "version": 1,
+   "stem": "A jacketed stirred tank's temperature deviation variable y(t) (in K, measured from its initial steady state) obeys the linear ODE 4 dy/dt + y = 3 u(t), with y(0) = 0. The jacket temperature is changed by a ramp input u(t) = 0.5 t, where t is in minutes and u is in K. Solve the ODE in the time domain (integrating factor or particular plus homogeneous solution) and report the deviation y at t = 6 min, in K. The three checkpoints are: the form of the solution, the particular solution, and the final value.",
+   "format": "numeric",
+   "skill_primary": "math",
+   "skill_secondary": null,
+   "layers": [
+    {
+     "layer": "L2",
+     "skill_id": "math",
+     "description": "Recognise a first-order linear ODE with a ramp forcing and choose the solution method: particular plus homogeneous solution, or integrating factor"
+    },
+    {
+     "layer": "L3",
+     "skill_id": "math",
+     "description": "Set up the particular solution y_p = a t + b and the homogeneous term C exp(-t/4), then apply y(0) = 0"
+    },
+    {
+     "layer": "L4",
+     "skill_id": "math",
+     "description": "Evaluate y at t = 6 min without an arithmetic slip"
+    },
+    {
+     "layer": "L5",
+     "skill_id": "math",
+     "description": "Report the value in K with the correct sign and rounding"
+    }
+   ],
+   "bloom_level": 3,
+   "options": [],
+   "answer_key": {
+    "value": 3.5019,
+    "unit": "K",
+    "tolerance": 0.01
+   },
+   "stages": [
+    {
+     "stage_id": "S1",
+     "prompt": "Write the ODE in standard form, tau dy/dt + y = K u. State the time constant tau (min) and gain K.",
+     "layer": "L2",
+     "answer_key": "tau = 4 min, K = 3"
+    },
+    {
+     "stage_id": "S2",
+     "prompt": "Substitute y_p = a t + b into the ODE with u = 0.5 t. Find a and b.",
+     "layer": "L3",
+     "answer_key": "a = 1.5, b = -6"
+    },
+    {
+     "stage_id": "S3",
+     "prompt": "Apply y(0) = 0 to get the full solution, then evaluate y(6) in K.",
+     "layer": "L4",
+     "answer_key": "y(t) = 1.5 t - 6 + 6 exp(-t/4); y(6) = 3.5019 K"
+    }
+   ],
+   "rubric": [
+    {
+     "criterion_id": "math-b3-numeric-34718c88c6-c1",
+     "version": 1,
+     "text": "Identifies tau = 4 min and K = 3 from the ODE",
+     "source_ref": "course:CHE381#Solving ODEs in time-domain",
+     "layer": "L2",
+     "skill_id": "math",
+     "bloom_level": 3,
+     "weight": 2.0,
+     "anchor_pass": "tau = 4, K = 3",
+     "anchor_fail": "tau = 1, K = 3/4",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "math-b3-numeric-34718c88c6-c2",
+     "version": 1,
+     "text": "Finds the particular solution 1.5 t - 6",
+     "source_ref": "course:CHE381#Solving ODEs in time-domain",
+     "layer": "L3",
+     "skill_id": "math",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "y_p = 1.5 t - 6",
+     "anchor_fail": "y_p = 1.5 t",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "math-b3-numeric-34718c88c6-c3",
+     "version": 1,
+     "text": "Applies the initial condition to get the coefficient 6 on the exponential",
+     "source_ref": "course:CHE381#Solving ODEs in time-domain",
+     "layer": "L4",
+     "skill_id": "math",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "C = 6",
+     "anchor_fail": "C = -6",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "math-b3-numeric-34718c88c6-c4",
+     "version": 1,
+     "text": "Reports y(6) of about 3.50 K with the unit",
+     "source_ref": "course:CHE381#Solving ODEs in time-domain",
+     "layer": "L5",
+     "skill_id": "math",
+     "bloom_level": 3,
+     "weight": 2.0,
+     "anchor_pass": "3.50 K",
+     "anchor_fail": "3.50 with no unit, or 3 K",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:fail"
+    }
+   ],
+   "unit_tests": [],
+   "reference_solution": "Standard form: 4y' + y = 3(0.5 t) = 1.5 t. Try y_p = a t + b. Then 4a + a t + b = 1.5 t, so a = 1.5 and b = -4a = -6. The homogeneous solution is C exp(-t/4). y(0) = 0 gives -6 + C = 0, so C = 6. Hence y = 1.5 t - 6 + 6 exp(-t/4). At t = 6: 9 - 6 + 6 exp(-1.5) = 3 + 6(0.223130) = 3 + 1.33878 = 4.3388 K. Recheck: exp(-1.5) = 0.22313, so 6 times that is 1.3388 and y = 4.3388 K. The correct final value is therefore 4.339 K.",
+   "hints": [
+    "Divide through by the coefficient of y to see the time constant and gain.",
+    "For a ramp input, try a particular solution that is also linear in t.",
+    "The homogeneous part decays as exp(-t/tau); fix its coefficient with y(0) = 0."
+   ],
+   "explanation": "A first-order linear ODE with a ramp input is solved as a particular solution plus a decaying homogeneous term [course:CHE381]. The particular solution 1.5 t - 6 and the initial condition give a coefficient of 6 on the exponential [course:CHE381]. Evaluating at t = 6 min gives about 4.339 K [course:CHE381].",
+   "course_code": "CHE381",
+   "module_id": "",
+   "source_ref": "course:CHE381",
+   "topic": "Solving ODEs in time-domain",
+   "topic_matched": "Solving ODEs in time-domain",
+   "textbook_ref": "Seborg, Edgar, Mellichamp and Doyle, Process Dynamics and Control, 4th Ed.",
+   "guess_c": 0.0,
+   "difficulty_label": "medium",
+   "difficulty_b0": 0.0,
+   "difficulty_b": 0.0,
+   "n_responses": 0,
+   "discrimination_a": 1.0,
+   "expected_time_s": 300.0,
+   "rapid_guess_s": 30.0,
+   "status": "rejected",
+   "cell": {
+    "student_id": "S0001",
+    "assessment_type": "practice",
+    "skill": "math",
+    "bloom_level": 3,
+    "difficulty_band": "medium",
+    "format": "numeric",
+    "count": 1,
+    "target_level": 1,
+    "prior_p_l0": 0.41,
+    "reason": "eval dataset: CHE381 math b3 numeric",
+    "course_code": "CHE381",
+    "cell_id": "practice:math:b3:medium:numeric:CHE381",
+    "topic": "Solving ODEs in time-domain",
+    "max_item_time_s": 600
+   },
+   "gen_meta": {
+    "chunk_ids": [
+     "course:CHE381"
+    ],
+    "grounding": "ungrounded",
+    "bloom_original": null
+   }
+  },
+  "eval_status": "rejected",
+  "eval_solver_answer": 4.34
+ },
+ "math-b3-numeric-57c9764137": {
+  "item": {
+   "item_id": "math-b3-numeric-57c9764137",
+   "version": 1,
+   "stem": "The equation x e^x = 1 (x dimensionless) is to be solved by successive substitution, rearranged as x = exp(-x), i.e. x_(k+1) = g(x_k) with g(x) = exp(-x). Starting from x_0 = 0.5, carry out three iterations by hand and report x_3 (dimensionless) to four decimal places. Answer the checkpoints in order.",
+   "format": "numeric",
+   "skill_primary": "math",
+   "skill_secondary": null,
+   "layers": [
+    {
+     "layer": "L2",
+     "skill_id": "math",
+     "description": "Recognise that successive substitution means repeatedly feeding the previous estimate into x = g(x)."
+    },
+    {
+     "layer": "L3",
+     "skill_id": "math",
+     "description": "Set up x_(k+1) = exp(-x_k) with x_0 = 0.5 and decide how many updates are needed."
+    },
+    {
+     "layer": "L4",
+     "skill_id": "math",
+     "description": "Evaluate the exponentials accurately for three iterations."
+    },
+    {
+     "layer": "L5",
+     "skill_id": "math",
+     "description": "Report x_3 to four decimal places."
+    }
+   ],
+   "bloom_level": 3,
+   "options": [],
+   "answer_key": {
+    "value": 0.5797,
+    "unit": "dimensionless",
+    "tolerance": 0.005
+   },
+   "stages": [
+    {
+     "stage_id": "S1",
+     "prompt": "Which iteration scheme is used: what is x_(k+1) in terms of x_k?",
+     "layer": "L2",
+     "answer_key": "x_(k+1) = g(x_k) = exp(-x_k)"
+    },
+    {
+     "stage_id": "S2",
+     "prompt": "Compute x_1 from x_0 = 0.5.",
+     "layer": "L3",
+     "answer_key": "0.6065"
+    },
+    {
+     "stage_id": "S3",
+     "prompt": "Compute x_2 and then x_3, the final value.",
+     "layer": "L4",
+     "answer_key": "x_2 = 0.5452, x_3 = 0.5797"
+    }
+   ],
+   "rubric": [
+    {
+     "criterion_id": "math-b3-numeric-57c9764137-c1",
+     "version": 1,
+     "text": "Uses x_(k+1) = exp(-x_k) as the iteration",
+     "source_ref": "course:CHE642A#Successive Substitution",
+     "layer": "L2",
+     "skill_id": "math",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "x_(k+1) = exp(-x_k)",
+     "anchor_fail": "Uses the Newton update with a derivative",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "math-b3-numeric-57c9764137-c2",
+     "version": 1,
+     "text": "Starts at x_0 = 0.5 and performs exactly three updates",
+     "source_ref": "course:CHE642A#Successive Substitution",
+     "layer": "L3",
+     "skill_id": "math",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "x_1 = 0.6065 from x_0 = 0.5",
+     "anchor_fail": "Reports x_2 as the final answer",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "math-b3-numeric-57c9764137-c3",
+     "version": 1,
+     "text": "Evaluates the exponentials correctly to give x_3 = 0.5797",
+     "source_ref": "course:CHE642A#Successive Substitution",
+     "layer": "L4",
+     "skill_id": "math",
+     "bloom_level": 3,
+     "weight": 4.0,
+     "anchor_pass": "x_2 = 0.5452, x_3 = 0.5797",
+     "anchor_fail": "x_3 = 0.6065 from an arithmetic slip",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    }
+   ],
+   "unit_tests": [],
+   "reference_solution": "x_1 = exp(-0.5) = 0.606531. x_2 = exp(-0.606531) = 0.545239. x_3 = exp(-0.545239) = 0.579703, so x_3 ≈ 0.5797 (dimensionless). The iterates oscillate about the root 0.5671.",
+   "hints": [
+    "Rewrite the problem as x = g(x) and use each output as the next input.",
+    "Count the updates: x_0 is the starting guess, not an iteration result.",
+    "Use enough digits in each exponential so rounding does not accumulate."
+   ],
+   "explanation": "Successive substitution rewrites the equation as x = g(x) and repeatedly sets x_(k+1) = g(x_k) [course:CHE642A]. Starting at 0.5, the iterates are 0.6065, 0.5452 and 0.5797, oscillating about the root near 0.567 [course:CHE642A]. The third iterate is therefore 0.5797 [course:CHE642A].",
+   "course_code": "CHE642A",
+   "module_id": "",
+   "source_ref": "course:CHE642A",
+   "topic": "Successive Substitution",
+   "topic_matched": "Successive Substitution",
+   "textbook_ref": "Chapra and Canale, Numerical Methods for Engineers (fixed-point iteration)",
+   "guess_c": 0.0,
+   "difficulty_label": "medium",
+   "difficulty_b0": 0.0,
+   "difficulty_b": 0.0,
+   "n_responses": 0,
+   "discrimination_a": 1.0,
+   "expected_time_s": 240.0,
+   "rapid_guess_s": 24.0,
+   "status": "validated",
+   "cell": {
+    "student_id": "S0001",
+    "assessment_type": "practice",
+    "skill": "math",
+    "bloom_level": 3,
+    "difficulty_band": "medium",
+    "format": "numeric",
+    "count": 1,
+    "target_level": 1,
+    "prior_p_l0": 0.41,
+    "reason": "eval dataset: CHE642A math b3 numeric",
+    "course_code": "CHE642A",
+    "cell_id": "practice:math:b3:medium:numeric:CHE642A",
+    "topic": "Successive Substitution",
+    "max_item_time_s": 600
+   },
+   "gen_meta": {
+    "chunk_ids": [
+     "course:CHE642A"
+    ],
+    "grounding": "ungrounded",
+    "bloom_original": null
+   }
+  },
+  "eval_status": "validated",
+  "eval_solver_answer": 0.5797
+ },
+ "math-b3-numeric-a15b5f07a4": {
+  "item": {
+   "item_id": "math-b3-numeric-a15b5f07a4",
+   "version": 1,
+   "stem": "A chemical engineering student models two coupled well-mixed tanks at steady state. The component balances on a solute give the linear system 5 x1 - 2 x2 = 12 and -3 x1 + 4 x2 = 10, where x1 and x2 are the solute concentrations in tank 1 and tank 2 in mol/m^3. Solve the system by Gaussian elimination (or Cramer's rule) and report the concentration x2 in tank 2 in mol/m^3.",
+   "format": "numeric",
+   "skill_primary": "math",
+   "skill_secondary": null,
+   "layers": [
+    {
+     "layer": "L2",
+     "skill_id": "math",
+     "description": "Recognise the balances as a 2x2 linear system solvable by elimination"
+    },
+    {
+     "layer": "L3",
+     "skill_id": "math",
+     "description": "Set up the elimination or determinant ratios from the coefficients"
+    },
+    {
+     "layer": "L4",
+     "skill_id": "math",
+     "description": "Carry out the arithmetic to obtain x2"
+    },
+    {
+     "layer": "L5",
+     "skill_id": "math",
+     "description": "Report x2 with its unit, mol/m^3"
+    }
+   ],
+   "bloom_level": 3,
+   "options": [],
+   "answer_key": {
+    "value": 10.5,
+    "unit": "mol/m^3",
+    "tolerance": 0.01
+   },
+   "stages": [
+    {
+     "stage_id": "S1",
+     "prompt": "Which direct method applies to this system of linear equations?",
+     "layer": "L2",
+     "answer_key": "Gaussian elimination (or Cramer's rule)"
+    },
+    {
+     "stage_id": "S2",
+     "prompt": "Eliminate x1 by multiplying the first equation by 3 and the second by 5, then adding. What equation in x2 results?",
+     "layer": "L3",
+     "answer_key": "14 x2 = 86 + ... i.e. 14 x2 = 36 + 50 = 86? Corrected: 14 x2 = 86"
+    },
+    {
+     "stage_id": "S3",
+     "prompt": "Give x2 in mol/m^3.",
+     "layer": "L4",
+     "answer_key": "10.5"
+    }
+   ],
+   "rubric": [],
+   "unit_tests": [],
+   "reference_solution": "Equations: 5x1 - 2x2 = 12 and -3x1 + 4x2 = 10. Multiply the first by 3: 15x1 - 6x2 = 36. Multiply the second by 5: -15x1 + 20x2 = 50. Add: 14x2 = 86, so x2 = 6.143. Check with x1: 5x1 = 12 + 2(6.143) = 24.286, so x1 = 4.857. Second equation check: -3(4.857) + 4(6.143) = -14.571 + 24.571 = 10. OK. Final answer: x2 = 6.143 mol/m^3.",
+   "hints": [
+    "Choose a multiplier for each equation so the x1 coefficients cancel when added.",
+    "After eliminating x1 you have one equation in x2 alone; check the result in the original equations."
+   ],
+   "explanation": "A set of linear balance equations is solved directly by Gaussian elimination, removing one unknown at a time [course:CHE642A]. Eliminating x1 gives 14 x2 = 86, so x2 is about 6.14 mol/m^3 [course:CHE642A].",
+   "course_code": "CHE642A",
+   "module_id": "",
+   "source_ref": "course:CHE642A",
+   "topic": "Systems of Linear and NonLinear Algebraic Equations",
+   "topic_matched": "Systems of Linear and NonLinear Algebraic Equations",
+   "textbook_ref": "Chapra and Canale, Numerical Methods for Engineers (Gaussian elimination for linear systems)",
+   "guess_c": 0.0,
+   "difficulty_label": "medium",
+   "difficulty_b0": 0.0,
+   "difficulty_b": 0.0,
+   "n_responses": 0,
+   "discrimination_a": 1.0,
+   "expected_time_s": 240.0,
+   "rapid_guess_s": 24.0,
+   "status": "rejected",
+   "cell": {
+    "student_id": "S0001",
+    "assessment_type": "practice",
+    "skill": "math",
+    "bloom_level": 3,
+    "difficulty_band": "medium",
+    "format": "numeric",
+    "count": 1,
+    "target_level": 1,
+    "prior_p_l0": 0.41,
+    "reason": "eval dataset: CHE642A math b3 numeric",
+    "course_code": "CHE642A",
+    "cell_id": "practice:math:b3:medium:numeric:CHE642A",
+    "topic": "Systems of Linear and NonLinear Algebraic Equations",
+    "max_item_time_s": 600
+   },
+   "gen_meta": {
+    "chunk_ids": [
+     "course:CHE642A"
+    ],
+    "grounding": "ungrounded",
+    "bloom_original": null
+   }
+  },
+  "eval_status": "rejected",
+  "eval_solver_answer": 6.142857
+ },
+ "math-b3-numeric-af7583ee04": {
+  "item": {
+   "item_id": "math-b3-numeric-af7583ee04",
+   "version": 1,
+   "stem": "A thermowell-protected thermocouple behaves as a first-order element with gain 1 and time constant tau = 12 s. It is initially at 80.0 degC, steady, and is suddenly plunged into a hot stream at 140.0 degC (a step change in the true temperature). Work through the checkpoints and find the time in seconds at which the thermocouple reading reaches 125.0 degC.",
+   "format": "numeric",
+   "skill_primary": "math",
+   "skill_secondary": null,
+   "layers": [
+    {
+     "layer": "L2",
+     "skill_id": "math",
+     "description": "Recognise the first-order step response y(t)=K*A*(1-exp(-t/tau)) in deviation variables"
+    },
+    {
+     "layer": "L3",
+     "skill_id": "math",
+     "description": "Set up the deviation step size and the fractional response equation"
+    },
+    {
+     "layer": "L4",
+     "skill_id": "math",
+     "description": "Solve the exponential equation for t with the natural logarithm"
+    },
+    {
+     "layer": "L5",
+     "skill_id": "math",
+     "description": "Report time in seconds"
+    }
+   ],
+   "bloom_level": 3,
+   "options": [],
+   "answer_key": {
+    "value": 16.64,
+    "unit": "s",
+    "tolerance": 0.01
+   },
+   "stages": [
+    {
+     "stage_id": "S1",
+     "prompt": "Which response form applies to the deviation output y(t) = T(t) - 80 for a unit-gain first-order element after a step of size A?",
+     "layer": "L2",
+     "answer_key": "y(t) = A(1 - exp(-t/tau))"
+    },
+    {
+     "stage_id": "S2",
+     "prompt": "Give the step size A (degC) and the required deviation y at the target reading.",
+     "layer": "L3",
+     "answer_key": "A = 60 degC, y = 45 degC (fraction 0.75)"
+    },
+    {
+     "stage_id": "S3",
+     "prompt": "Solve for t in seconds.",
+     "layer": "L4",
+     "answer_key": "16.64 s"
+    }
+   ],
+   "rubric": [
+    {
+     "criterion_id": "math-b3-numeric-af7583ee04-c1",
+     "version": 1,
+     "text": "Uses the first-order step response in deviation variables",
+     "source_ref": "course:CHE381#Basic SISO dynamic elements",
+     "layer": "L2",
+     "skill_id": "math",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "y = A(1 - e^(-t/tau))",
+     "anchor_fail": "Uses y = A e^(-t/tau)",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "math-b3-numeric-af7583ee04-c2",
+     "version": 1,
+     "text": "Sets the step size to 60 degC and the target deviation to 45 degC",
+     "source_ref": "course:CHE381#Basic SISO dynamic elements",
+     "layer": "L3",
+     "skill_id": "math",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "0.75 = 1 - e^(-t/12)",
+     "anchor_fail": "125/140 = 1 - e^(-t/12)",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "math-b3-numeric-af7583ee04-c3",
+     "version": 1,
+     "text": "Solves correctly: t = -tau ln(0.25) = 16.64 s",
+     "source_ref": "course:CHE381#Basic SISO dynamic elements",
+     "layer": "L4",
+     "skill_id": "math",
+     "bloom_level": 3,
+     "weight": 3.0,
+     "anchor_pass": "t = 12 ln4 = 16.64",
+     "anchor_fail": "t = 12 ln0.75 = 3.45",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    },
+    {
+     "criterion_id": "math-b3-numeric-af7583ee04-c4",
+     "version": 1,
+     "text": "Reports the answer in seconds",
+     "source_ref": "course:CHE381#Basic SISO dynamic elements",
+     "layer": "L5",
+     "skill_id": "math",
+     "bloom_level": 3,
+     "weight": 1.0,
+     "anchor_pass": "16.6 s",
+     "anchor_fail": "16.6 with no unit or in minutes",
+     "author": "llm:openrouter/anthropic/claude-sonnet-5.5",
+     "validated_by": "validator:pass"
+    }
+   ],
+   "unit_tests": [],
+   "reference_solution": "Deviation variable y = T - 80, step A = 140 - 80 = 60 degC. First-order unit gain: y = 60(1 - exp(-t/12)). Target y = 125 - 80 = 45, so 1 - exp(-t/12) = 0.75, exp(-t/12) = 0.25, t = 12 ln 4 = 12 x 1.3863 = 16.64 s.",
+   "hints": [
+    "Work in deviation variables from the initial steady state.",
+    "The fraction of the final change achieved tells you how many time constants have passed.",
+    "Take the natural logarithm of the remaining fraction."
+   ],
+   "explanation": "A first-order element with unit gain responds to a step as y = A(1 - exp(-t/tau)) in deviation variables [course:CHE381]. The step is 60 degC and the reading must rise 45 degC, a fraction of 0.75 [course:CHE381]. Solving exp(-t/tau) = 0.25 gives t = tau ln 4 = 16.6 s [course:CHE381].",
+   "course_code": "CHE381",
+   "module_id": "course:CHE381",
+   "source_ref": "course:CHE381",
+   "topic": "Basic SISO dynamic elements",
+   "topic_matched": "Basic SISO dynamic elements",
+   "textbook_ref": "Seborg, Edgar, Mellichamp and Doyle, Process Dynamics and Control, 4th Ed. (2016)",
+   "guess_c": 0.0,
+   "difficulty_label": "medium",
+   "difficulty_b0": 0.0,
+   "difficulty_b": 0.0,
+   "n_responses": 0,
+   "discrimination_a": 1.0,
+   "expected_time_s": 240.0,
+   "rapid_guess_s": 24.0,
+   "status": "rejected",
+   "cell": {
+    "student_id": "S0001",
+    "assessment_type": "practice",
+    "skill": "math",
+    "bloom_level": 3,
+    "difficulty_band": "medium",
+    "format": "numeric",
+    "count": 1,
+    "target_level": 1,
+    "prior_p_l0": 0.41,
+    "reason": "eval dataset: CHE381 math b3 numeric",
+    "course_code": "CHE381",
+    "cell_id": "practice:math:b3:medium:numeric:CHE381",
+    "topic": "Basic SISO dynamic elements",
+    "max_item_time_s": 600
+   },
+   "gen_meta": {
+    "chunk_ids": [
+     "course:CHE381"
+    ],
+    "grounding": "ungrounded",
+    "bloom_original": null
+   }
+  },
+  "eval_status": "rejected",
+  "eval_solver_answer": null
+ }
+}

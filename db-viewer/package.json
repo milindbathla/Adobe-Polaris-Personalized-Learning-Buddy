@@ -1,0 +1,14 @@
+{
+  "name": "db",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test viewer.test.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.23.1",
+    "pg-connection-string": "^2.14.1"
+  }
+}

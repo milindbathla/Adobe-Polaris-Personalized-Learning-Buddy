@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flashcards"
+version = "0.1.0"
+description = "Convert notes (PDF, Word, Slides, Text, Images) into spaced-repetition flashcards powered by LLMs."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "litellm>=1.50",
+    "pymupdf>=1.24",
+    "python-docx>=1.2",
+    "python-pptx>=1.0",
+    "beautifulsoup4>=4.12",
+    "python-dotenv>=1.0",
+    "fastapi>=0.100",
+    "uvicorn>=0.20",
+    "python-multipart>=0.0.9",
+    "httpx>=0.24",
+    "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+local-ocr = ["rapidocr>=3.4", "onnxruntime>=1.18"]
+layout = ["pymupdf4llm>=0.2"]
+streamlit = ["streamlit>=1.30"]
+db = ["psycopg[binary]>=3.2"]
+all = ["psycopg[binary]>=3.2", "streamlit>=1.30", "rapidocr>=3.4", "onnxruntime>=1.18", "pymupdf4llm>=0.2"]
+
+[project.scripts]
+flashcards = "flashcards.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["flashcards*"]
+exclude = ["tests*", ".venv*"]
+
+[tool.setuptools.package-data]
+"flashcards" = ["migrations/*.sql"]
+"flashcards.web" = ["static/*"]

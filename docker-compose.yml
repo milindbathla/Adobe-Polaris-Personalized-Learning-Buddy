@@ -1,0 +1,160 @@
+# The whole project: `docker compose up -d --build`, then http://localhost:3000 (website) and http://localhost:4000
+# (database viewer). Images come from the root Dockerfile, one stage per app. Keys are read from .env at run time.
+# Every published port is bound to 127.0.0.1 (CLAUDE.md 9.6). Stop the hand-started services first: same ports.
+
+x-api: &api
+  build: { context: ., target: api }
+  image: learning-buddy-api:local
+  env_file: .env
+  environment: &api-env
+    # inside compose the database is the `db` service, not the host's published port in .env
+    DATABASE_URL: postgresql://buddy:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/buddy
+    LOCAL_DATABASE_URL: postgresql://buddy:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/buddy
+    TZ: Asia/Kolkata
+  volumes:
+    # the calendar stays JSON (CLAUDE.md section 3): the gateway and the orchestrator share these files with the host
+    - ./data/runtime:/app/data/runtime
+    - ./orchestrator/data:/app/orchestrator/data
+    - ./assessment_agent/data:/app/assessment_agent/data
+  restart: unless-stopped
+
+services:
+  db:
+    # Postgres 16 with pgvector: mem0 keeps the buddy's memory there (D111)
+    image: pgvector/pgvector:0.8.0-pg16
+    # Without this the db stays down after a Docker/host restart while the apps come back and crash-loop.
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: buddy
+      POSTGRES_USER: buddy
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      TZ: Asia/Kolkata
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U buddy -d buddy"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # One-shot: apply pending migrations (additive only, CLAUDE.md 9.1) before the apps start. Already applied = no-op.
+  migrate:
+    <<: *api
+    command: ["python", "-m", "backend.app.db.migrate"]
+    restart: "no"
+    volumes: []
+    depends_on:
+      db:
+        condition: service_healthy
+
+  gateway:
+    <<: *api
+    command: ["python", "-m", "agent_gateway", "--host", "0.0.0.0", "--port", "8100", "--no-reload"]
+    ports:
+      - "127.0.0.1:8100:8100"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8100/docs', timeout=5)"]
+      interval: 10s
+      timeout: 6s
+      retries: 30
+      start_period: 30s
+
+  orchestrator:
+    <<: *api
+    command: ["python", "-m", "orchestrator", "serve", "--host", "0.0.0.0", "--port", "8200", "--no-reload"]
+    ports:
+      - "127.0.0.1:8200:8200"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8200/docs', timeout=5)"]
+      interval: 10s
+      timeout: 6s
+      retries: 30
+      start_period: 30s
+
+  # The website's chat (chat_agent_plan.md, D119): reaches the engines through the gateway, memory through the
+  # orchestrator.
+  chat_agent:
+    <<: *api
+    command: ["python", "-m", "chat_agent", "--host", "0.0.0.0", "--port", "8250"]
+    environment:
+      <<: *api-env
+      CHAT_GATEWAY_URL: http://gateway:8100
+      CHAT_ORCH_URL: http://orchestrator:8200
+    ports:
+      - "127.0.0.1:8250:8250"
+    depends_on:
+      gateway:
+        condition: service_healthy
+      orchestrator:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8250/api/health', timeout=5)"]
+      interval: 10s
+      timeout: 6s
+      retries: 30
+      start_period: 30s
+
+  web:
+    build: { context: ., target: web }
+    image: learning-buddy-web:local
+    env_file: .env
+    environment:
+      BUDDY_GATEWAY_URL: http://gateway:8100
+      BUDDY_ORCH_URL: http://orchestrator:8200
+      BUDDY_AGENT_URL: http://chat_agent:8250
+      # the website reads its own names for the service keys; without them every backend call is refused (401) and
+      # onboarding bounces to log in. Taken from the services' own keys in .env.
+      BUDDY_ORCH_KEY: ${ORCH_API_KEY:-}
+      BUDDY_GATEWAY_KEY: ${AGENT_API_KEY:-}
+      # the voice service is not containerised (Dockerfile header): it runs on the host, voice_service/README.md
+      BUDDY_VOICE_URL: http://host.docker.internal:8300
+      # this local demo runs a production build, where the demo sign-in code is off unless asked for (web/README.md)
+      DEMO_LOGIN: "${DEMO_LOGIN:-1}"
+    extra_hosts:
+      # makes host.docker.internal resolve to this machine (it did not on its own here)
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # demo accounts survive a rebuild (web/src/server/accounts/store.ts)
+      - ./web/.data:/app/web/.data
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      gateway:
+        condition: service_healthy
+      orchestrator:
+        condition: service_healthy
+      chat_agent:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Our own database viewer (replaces Adminer; db-viewer/README.md).
+  db-viewer:
+    build: { context: ., target: db-viewer }
+    image: learning-buddy-db-viewer:local
+    environment:
+      DATABASE_URL: postgresql://buddy:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/buddy
+      GATEWAY_URL: http://gateway:8100
+      # the gateway runs without a key; the viewer only needs a value to send (db-viewer/app.mjs)
+      AGENT_API_KEY: ${AGENT_API_KEY:-local-open-gateway}
+      CALENDAR_STUDENTS_DIR: /calendar/students
+      TZ: Asia/Kolkata
+    volumes:
+      - ./data/runtime/calendar/students:/calendar/students
+    ports:
+      - "127.0.0.1:4000:4000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:

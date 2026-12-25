@@ -1,0 +1,627 @@
+# Embedding-based thresholds below were translated from ollama/nomic-embed-text to openai/text-embedding-3-small
+# (provisional, D61: the nomic value translated to openai/text-embedding-3-small by rank on the same pairs); recalibrate on labelled data when possible.
+# Tunables (CLAUDE.md section 5: thresholds live in config, not inline constants).
+# Retrieval values: "Learning Buddy Retrieval Build Plan.md". They are starting points, to be tuned on the
+# labelled sets in orchestrator/tests/data/ (labelled_mentions, labelled_queries, labelled_interests).
+
+retrieval:
+  fallback:                       # knowledge-search safety nets when stored links are missing (D113)
+    course_text_max: 10           # courses_for_skill: courses whose title or syllabus items name the skill, at most
+    topic_item_max_words: 4       # a syllabus line this short naming the skill counts ("SQL", "Introduction to Python"); longer lines are objectives
+    own_dept_min_weight: 0.2      # courses_for_skill: an own-department course jumps ahead only with a skill link at least this strong; weaker ones rank by weight (D117)
+    alt_type: true                # a subject that resolves to a type with no answer is tried as the plan's next type
+  concept_link:                   # the concept crosswalk kb.concept_link (D92)
+    name_min_chars: 5             # a name shorter than this ("heat") is too vague to link by name
+    name_max_words: 6             # longer names are sentences, not concept names
+    name_cap: 40                  # per entity, the closest (shortest) name matches kept
+    vector_floor: 0.5             # cosine; the calibrated floor of the hybrid search (D84)
+    vector_top: 8                 # per entity and pass
+    read_cap: 20                  # a tool reads at most this many linked refs per type
+  db:
+    statement_timeout_ms: 3000    # per statement, on the read-only kb_reader session; a cold read can pass 500
+    row_cap: 300                  # a tool never reads more rows than this
+  resolve:
+    trigram_min: 0.50             # fuzzy score floor (0.6 x word similarity + 0.4 x label similarity); 0.45 let
+                                  # "design thinking" match "moral thinking"
+    embedding_min_one_word: 0.5   # a one-word mention matched by meaning only (review 3 Q16: 'videos' -> presentation at 0.43)
+    embedding_min: 0.30           # cosine for an embedding candidate (only when vectors exist). Was 0.60 measured with
+                                  # ollama/nomic-embed-text: relevant top hits 0.57-0.71, junk 0.48-0.50
+    margin: 0.10                  # the top candidate must lead the next by this much to be RESOLVED
+    named_goal_min: 0.5           # "how far am I from GATE?": a goal named this clearly (find_goal score) and not
+                                  # active is measured with gap_for_goal instead of the active goal's status (sim 3 Q12)
+    max_candidates: 5
+  hybrid:                         # D84: lexical leg + stored-vector leg, fused by reciprocal rank
+    rrf_k: 60
+    entity_min: 0.50              # cosine floor, courses / topics / goals (text-embedding-3-small: junk 0.12-0.33,
+                                  # related 0.45-0.66, measured 2026-12-02)
+    rule_min: 0.50                # cosine floor for a rule found by meaning alone
+    rule_band: 0.04               # vector-only rules within this of the best are shown together (max 3)
+    memory_min: 0.42              # cosine floor for persona entries, facts and episodes
+    rerank_weight: 0.5            # question-bank exemplars: weight of cosine against normalised word relevance
+    tie_margin: 0.03              # resolve: a fuzzy near-tie is settled when one candidate leads by this cosine
+    query_cache: 4096             # student texts kept embedded in memory
+    cooldown_s: 300               # after an embedding failure, lexical only for this long
+  material:                       # fused lecture-material search (D110, orchestrator/retrieval/fusion.py)
+    rrf_k: 60                     # reciprocal rank fusion constant: score = sum 1 / (k + rank) over the four legs
+    per_leg: 30                   # candidates each leg returns
+    seeds: 7                      # best fused hits the graph leg expands one hop from
+    max_cards: 4                  # lectures shown per question
+    vector_min: 0.45              # cosine floor for a lecture found by meaning (related text starts ~0.45)
+    lexical_min: 0.05             # ts_rank_cd (normalised 0-1) floor for a full-text hit
+    trigram_min: 0.6              # word similarity for the typo rescue (pg_trgm's <% operator floor is 0.6)
+    trigram_when_below: 5         # run the typo rescue only when full-text found fewer lectures than this
+    graph_only_max: 1             # lectures kept with only a graph neighbour as evidence (they fill leftover slots)
+    graph_weight: 0.5             # the graph leg counts half in the fusion: it only follows the other legs' seeds
+    fuzzy_term_min: 0.45          # spelling rescue: a term counts as matched at this strict word similarity (Sterling / Stirling = 0.50)
+    fuzzy_term_len: 5             # ... and only a term this long may match fuzzily ("lu" must match exactly)
+    fuzzy_candidates: 2000        # lectures the spelling rescue scores at most (bounded work)
+    relax_min_terms: 4            # a question of this many terms with no lexical hit retries once needing one term fewer
+    rare_gate_cos: 0.60           # best cosine under this: lectures naming the question's rare word (and covering its terms) go first
+    rare_df_max: 40               # a term in at most this many lectures counts as rare ("stirling"; "approximation" is not)
+    vector_band: 0.08             # semantic floor = min(vector_min, best cosine - band), never below question_min
+    lexical_cover: 0.6            # a full-text hit must match this share of the question's terms (at least 2 of 2+)
+    embed_wait_s: 3.0             # the question's embedding runs beside the SQL legs; wait at most this for it
+    question_min: 0.40            # best cosine over all lectures below this: the material does not cover the question
+                                  #   (measured 2026-12-04: off-topic questions peak 0.22-0.34, real ones 0.57-0.76)
+    near_band: 0.05               # best cosine within this under question_min: a question of near_min_terms+ terms
+    near_min_terms: 3             #   keeps its word matches only (tall buildings / earthquake peaked at 0.394)
+    confirm_min: 0.30             # a lecture found only by words needs at least this cosine ("France" -> "franc")
+    reload_s: 300                 # how often the in-memory lecture vectors check for a re-embed
+    summary_chars: 220            # the gist of a lecture shown on its card
+  graph:                          # relation_path (V2, orchestrator/retrieval/graph.py): bounded relational graph search
+    max_hops: 3                   # edges between the two things asked about, at most
+    max_nodes: 50                 # nodes visited per question, at most (both directions together)
+    fanout: 12                    # neighbours taken per node and edge kind, strongest first
+    max_paths: 2                  # paths shown
+  skill_hours:                    # skill_hours (V2, orchestrator/retrieval/skill_hours.py)
+    min_weight: 0.2               # a lecture-skill mapping below this coverage weight is not counted
+    top_courses: 3                # courses listed as the biggest contributors
+  reasoning:                      # lecture_reasoning (V2): rubric fields added for "why / how / explain" questions only
+    causal_links: 3               # cause -> effect lines per lecture
+    misconceptions: 2
+    definitions: 2
+    lectures: 2                   # lectures whose rubric is read, best first
+    notes_file: data/derived/lecture_causal_notes.jsonl   # generated notes for lectures with no rubric row (D113, no DB writes)
+  cards:
+    max_cards: 12                # cards handed to the composer per turn
+    list_size: 5                  # items shown in a list before "and N more"
+    mastery_bar: 0.6              # p_mastery counted as "at target" when a card summarises a goal gap
+  opportunities:
+    window_days: 30               # "any hackathons?" looks this far ahead
+    # D91: the window comes from the question; the resolved opportunity is always shown whatever its date
+    scope_days: {week: 7, month: 31, sem: 150, semester: 150, term: 150, year: 365}
+    widen_days: 180               # nothing in the window: look this far and say the next one is later
+  # D91 lookup ladder: student words that mean the rulebook's words. Applied to the question before the rule rungs
+  # (curated table, shared words, meaning), so "how many courses can I take" reaches the credit-load rules.
+  rule_synonyms:
+    courses: [credits]
+    course: [credits]
+    subjects: [credits]
+    subject: [credits]
+    load: [credits]
+    fail: [failed, repeat]
+    failing: [failed, repeat]
+    flunk: [failed, repeat]
+    backlog: [failed, repeat]
+    graduate: [graduation]
+    bunk: [attendance, absence]
+    leave: [absence]
+    minimum: [least]
+    min: [least]
+    maximum: [most]
+    max: [most]
+  references:
+    shown_window_turns: 10        # how long an entity shown in a reply can be referred back to
+  cache:
+    ttl_s: 600                    # upper bound; KB or student version changes drop entries earlier (R6)
+
+# Recommender KB sources (D30): the engine KB is the engine's own tables (kb.course, kb.skill, kb.topic, ...) plus
+# records derived at read time from the ingested partitions below. Each source can be switched off here.
+recommender:
+  kb_sources:
+    # a course whose topics are not broken out yet gets one topic for the whole course; its study hours are set at
+    # ingest from the course's credits (hours of self-study per credit over a term) and stored as data (D112)
+    course_topic_study_hours_per_credit: 6.0
+    # prep_hours: what a topic takes to revise or prepare for an exam or a short-term goal, against study_hours to
+    # learn it from scratch. Set at ingest as this share of study_hours and stored as data (D129)
+    topic_prep_share: 0.4
+    workbook_goals:               # 0002: goal workbooks -> goal profiles, non-course skills, topics, resources
+      enabled: true
+      target_level: 2.0           # workbook topics carry no level; the engine's scale is 0-4 (sk_* goals use 2-3)
+      course_link_target_level: 2.0   # the sk_* skills a workbook topic links to become optional requirements
+      hard_edge_strength: 5       # workbook edges at this strength (the hard groups, D18) are topic prerequisites
+      recommended_edge_strength: 4  # and at this one, recommended prerequisites: a share first, not all (D112)
+      resource_minutes:           # workbook resources carry no duration: one study session of this length
+        video: 30
+        article: 20
+        guided_course: 45
+      practice_minutes: 30
+      quality: 0.7
+    placement_tracks:             # 0003: tracks with no engine goal -> goal profiles over the mapped sk_* skills
+      enabled: true
+      core_target_level: 3.0
+      supporting_target_level: 2.0
+      min_core_skills: 1          # a track with fewer mapped core skills is skipped (reported)
+    nptel_lectures:               # 0011 + 0012: lectures linked to topics -> G3 media resources
+      enabled: true
+      min_score: 0.61             # cosine floor; was 0.78 on ollama/nomic-embed-text, measured on the buddy DB: right
+                                  # lectures 0.78-0.84; at 0.76 "Gas Absorption" pulled "Gas Radiation"
+      margin: 0.0                 # optional: a link must be within this of the topic's best lecture (0 = off)
+      per_topic: 4                # lectures kept per topic (best first)
+      depth: 1.0                  # how much of the topic one lecture covers (engine depth, 0-4 scale)
+      quality: 0.75
+      default_minutes: 30         # when the source duration is unreadable
+      build_floor: 0.47           # (was 0.70 on nomic) the linker stores links down to this score, so min_score can be tuned without a
+      build_top: 10               #   rebuild; and at most this many per topic
+    course_skills:                # 0004: the central map's cs_* skills -> engine skills (kind COURSE), so assessment
+      enabled: true               #   evidence on any mapped catalogue course reaches the recommender (D33)
+    minor_courses:                # 0018: a Minor's own courses the engine KB lacks -> engine courses (journey P11)
+      enabled: true
+      slot_type: OE               # outside the student's department a Minor course is taken as an open elective
+      earliest_semester: 5        # the programme's open-elective rule (OE from semester 5), as for KB courses
+      target_level: 3.0           # a full institute course teaches its skills to the engine's upper band (0-4)
+      max_skills: 4               # the strongest mapped sk_* skills per course (weights from kb.course_skill_mapping)
+    nptel_approved_courses:       # 0013: approved MOOC / NPTEL courses -> credit-eligible open courses (G2, OE slot)
+      enabled: true
+      depth: 3.0                  # a 12-week course covers a topic deeply (engine depth, 0-4 scale)
+      quality: 0.85
+      build_lecture_floor: 0.61   # (was 0.78 on nomic) course -> topic, rule 1: lectures of the course scoring at least this ...
+      build_min_lectures: 2       #   ... at least this many of them
+      build_course_floor: 0.50    # (was 0.72 on nomic) rule 2: the course's own vector scores at least this (measured on the buddy DB:
+                                  #   "Transport phenomena" 0.78, "Randomized Algorithms" -> probability 0.74;
+                                  #   below 0.70 matches are unrelated, e.g. organic synthesis -> research synthesis)
+      build_course_top: 5         #   and is among the course's best this-many topics
+  scheduler:                      # recommendation_system/src/weekly_scheduler.py: hours per skill into blocks (D112)
+    block_unit_minutes: 60        # the unit of study: tasks get whole hours a week and blocks are one hour (the
+                                  # student's max_item_minutes lowers it); split only for a task's last minutes or a
+                                  # free gap shorter than an hour
+    shortest_block_minutes: 15    # no block shorter than this: a task given less waits for next week
+    max_blocks_per_task_per_day: 2  # mixing: no day is all one skill
+    learning_rate:                # D134: speed multiplier on topic hours and prep hours, learnt from topics the student finished
+      step_min: 0.15              # the step is 1/(topics counted + 2), never below this: early topics move it most
+      rate_min: 0.5
+      rate_max: 2.0
+      obs_min: 0.25               # one topic's nominal/actual hours is clipped to this range before it counts
+      obs_max: 4.0
+      min_actual_minutes: 15      # less study than this on a completed topic says nothing about speed
+    calendar_weeks: 2             # the near weeks written into the calendar as study blocks
+    horizon_max_weeks: 104        # the schedule runs to the main goal's deadline, at most this many weeks; a goal
+                                  # with no deadline gets only the calendar weeks
+    check_quiz_minutes: 15        # a topic studied out but not yet completed: a short quiz on it, not more study
+    default_topic_study_hours: 1.0  # a topic the KB gives no time (0 / missing; most goal-workbook topics list no
+    default_topic_prep_hours: 0.4   #   resource): studied for this long, not taken as studied out. Same values as the
+                                    #   goal-workbook hours stored in kb.workbook_topic (migration 0041)
+    recommended_prereq_share: 0.0 # of a recommended (strength 4) prerequisite, the share done before the topic: 0,
+                                  # it only orders (the data says "recommended", not how much). A required one
+                                  # (strength 5) is done in full first
+    remediation_due_days: 7       # a topic failed on a test is re-studied within this many days, before its skill
+  hours_options:                  # recommendation_system/src/hours_options.py (D136): larger weekly budgets tried when the plan clashes
+    scale: 1.0                    # budget k = hours + scale x ln(1 + hours) x log2(1 + k): 18 h -> 21, 23, 24; 50 h -> 54, 56, 58; 60 h -> none
+    runs: 3                       # at most this many extra budgets, and never more than CPUs - 1, run side by side
+    max_hours: 60                 # no suggestion above this many hours a week
+  weekly:
+    exam_revision:                # CHE_SDE_Y1 C2: an exam week (and the days before it) revises the registered courses
+      enabled: true
+      share: 0.5                  # of the week's free study minutes (after HARD-event prep), split over the courses
+      lead_days: 7                # revision starts this many days before the exam week
+      min_minutes: 20             # one revision block; fewer courses are revised when the time is short
+    blocks:                       # D79: what a weekly plan is made of (recommendation_system/src/weekly_blocks.py)
+      revision_minutes: 45        # a study block for an ongoing course (registered or backlog); nothing recommended in it
+      revision_per_course: 2      # candidates per course over the 2-week horizon (one per course per week is placed first)
+      practice_set_minutes: 30
+      practice_sets_per_course: 2
+      practice_set_questions: 6   # questions sampled from kb.source_question (by course_ref) when a set is opened
+      min_questions: 5            # a course with fewer questions gets no practice-set block
+      numeric_tolerance: 0.02     # relative tolerance when a numeric practice answer is checked
+      struggle_share: 0.5         # a finished set below this share right marks the course "struggled" (quiz order only)
+      goal_resource_minutes: 45   # a kb.placement_resource block for the goal's track (else the track family's)
+      require_practice_pair: false  # reading + practice on one topic is paired when possible, never required
+      quiz_suggestions_max: 3     # quizzes suggested next to the plan (not weekly blocks)
+      quiz_suggest_within_days: 14
+      capstone_days: 30           # a capstone project runs this long, then moves to completed
+  rulebook:                       # the UG rulebook is read from kb.rule (D35)
+    refresh_s: 5                  # how often a cached rulebook checks kb.rule for an edit or re-ingest
+  semester:
+    goal_early:                   # journey P10: goal-critical electives in the earliest term their own rules allow,
+      enabled: true               #   ahead of the template's slot semesters (semester_solver.SemesterSolver.solve)
+      types: [DE, OE]             # elective slots it applies to (DC stays where the template puts it)
+      min_weight: 0.3             # the course teaches an essential goal skill at least this strongly (topic weight)
+    pool:                         # D48: which courses of an institute-wide engine KB get solver variables
+      own_dept_max_level: 699     # own-department electives up to this course number (7xx / 8xx are PG research)
+      max_planned_level: 699      # nothing above this course number, and no 0-credit course, is planned (goal
+                                  #   candidates included) unless the student took, registered or pinned it
+      include_hss: false          # every HSS course (200+); off: the programme's HSS pool and goal candidates only
+      include_minor_courses: true # a Minor's own courses stay placeable (journey P11)
+  time:                           # study time comes from topic study_hours (src/skill_set.py, D112)
+    retained_fraction: 0.5        # forgetting floor: the part of a level never lost (weekly revision only)
+  first_plan:                     # recommendation_system/src/replan.py: the plan right after onboarding
+    # Onboarding knows the running term and the goals, not a checked degree history, so the first plan covers the
+    # running term and the weekly plan. These whole-degree rules are reported as warnings on it, not blocking;
+    # every later replan that re-solves the semesters tries the full degree and commits it once all rules hold.
+    deferred_rules: ['8.2-CATEGORY-CREDITS', '8.2-TOTAL-CREDITS', '8.2-COMPULSORY', '6.1.5-MIN-LOAD']
+    # whole-degree checks by issue code: a goal's essential skills are taught by courses in later terms, which the
+    # first plan does not hold yet (the weekly plan still works on those skills)
+    deferred_codes: ['GOAL_COVERAGE_ERROR']
+  student_policy:                 # recommendation_system/src/student_policy.py (S1 simulation, D50)
+    far_goal:                     # B15: an exam- or admission-timed goal due more than `years` away (no target date =
+      enabled: true               #   graduation) gets `share` of its weekly goal time; goal_hours override it
+      years: 2
+      share: 0.3
+      tags: [exam, global]        # goal-profile tags whose timing is set by an exam or an admission round
+    exclusions:                   # preferences.excluded_subjects -> what is not recommended; required courses stay
+      course_skill_share: 0.5     # an elective is barred when excluded skills carry at least this share of what it teaches
+      subjects:
+        mathematics:
+          aliases: [maths, math, mathematical, mathematics courses, maths courses]
+          depts: [MTH]
+          skills: [sk_eng_math, sk_linear_algebra, sk_probability, sk_numerical, sk_optimization,
+                   nc_spatial_mathematics, nc_strategy_game_mathematics, cs_strategy_game_mathematics]
+          title_keywords: ['mathemat', 'calculus', 'linear algebra', 'probabilit', 'statistic', 'differential equation',
+                           'numerical method', 'real analysis', 'complex analysis', 'matri(x|ces)', 'game theory',
+                           'derivative', 'integral', 'taylor series', 'limits,', 'linear programming']
+          # programming and algorithms are not mathematics, even from a maths department (MTH409 Computer Programming
+          # and Data Structures): such a title is never barred by department
+          allow_title_keywords: ['programming', 'data structure', 'algorithm', 'software', 'computer']
+        # The rest are offered in onboarding by the student's programme (onboarding/questions.py p_excluded_subjects):
+        # a department's electives, never the courses the programme requires (course_excluded checks compulsory first)
+        programming and computer science:
+          aliases: [programming, coding, computer science, cs]
+          depts: [CS]
+          title_keywords: ['programming', 'software', 'data structure', 'algorithm', 'compiler', 'operating system']
+        electronics and electrical:
+          aliases: [electronics, electrical, circuits]
+          depts: [EE]
+          title_keywords: ['electronic', 'circuit', 'signals? and systems', 'electromagnet', 'power system']
+        mechanics and machines:
+          aliases: [mechanical, mechanics, machines]
+          depts: [ME]
+          title_keywords: ['machine design', 'manufactur', 'kinematics', 'vibration']
+        civil and structures:
+          aliases: [civil, structures, civil engineering]
+          depts: [CE]
+          title_keywords: ['structural', 'concrete', 'surveying', 'geotechni', 'transportation engineering']
+        aerospace:
+          aliases: [aerospace, aeronautics, aircraft]
+          depts: [AE]
+          title_keywords: ['aircraft', 'aerodynamic', 'flight', 'rocket', 'propulsion']
+        chemical engineering:
+          aliases: [chemical engineering, process engineering]
+          depts: [CHE]
+          title_keywords: ['chemical reaction engineering', 'process control', 'unit operation']
+        chemistry:
+          aliases: [chemistry, chemicals]
+          depts: [CHM]
+          title_keywords: ['chemistry', 'spectroscop']
+        physics:
+          aliases: [physics]
+          depts: [PHY]
+          title_keywords: ['physics', 'quantum', 'relativity']
+        materials science:
+          aliases: [materials, metallurgy, material science]
+          depts: [MSE]
+          title_keywords: ['metallurg', 'materials science', 'ceramic', 'polymer']
+        biology and life sciences:
+          aliases: [biology, life sciences, bio, bioengineering]
+          depts: [BSE, LIF]
+          title_keywords: ['biolog', 'genetic', 'biochem', 'molecular', 'cell ']
+        earth sciences:
+          aliases: [earth science, geology, earth sciences]
+          depts: [ES]
+          title_keywords: ['geolog', 'earth science', 'seismo', 'mineral']
+        economics and finance:
+          aliases: [economics, finance, econ]
+          depts: [ECO]
+          title_keywords: ['econom', 'financ', 'monetary']
+        management and business:
+          aliases: [management, business, mba, marketing]
+          depts: [MBA]
+          title_keywords: ['management', 'marketing', 'accounting', 'entrepreneur']
+        literature and languages:
+          aliases: [literature, english, languages]
+          depts: [ENG]
+          title_keywords: ['literature', 'poetry', 'novel', 'fiction', 'linguistic']
+        philosophy, psychology and society:
+          aliases: [philosophy, psychology, sociology, social sciences]
+          depts: [PHI, PSY, SOC]
+          title_keywords: ['philosoph', 'psycholog', 'sociolog', 'ethics']
+        design and art:
+          aliases: [design, art, arts]
+          depts: [DES, ART]
+          title_keywords: ['visual design', 'drawing', 'painting', 'sculpt']
+    material_only_goals:          # goals outside the degree (game design, video editing, ...): weekly material only,
+      tags: [workbook]            #   never courses in the semester plan; the degree plan stays the template's
+      ids: []                     # extra goal ids to treat so
+      academic_ids: []            # workbook goals that may still pull courses (overrides the tag)
+
+# One mastery value (D40): for a skill the assessment engine has tested, its BKT p_mastery is the student's mastery
+# everywhere; the recommender overlays it at plan time and keeps only its own prior estimate stored.
+mastery:
+  tested_min_attempts: 3          # engaged attempts before a skill counts as tested (a single item is not enough)
+  rating_topics_per_skill: 30     # topics asked per skill on the rating screen after a goal is set (the main ones:
+                                  #   heaviest, then most built on); SDE's DSA skill alone has 116
+  evidence_cap:                   # D65 (CHE_SDE_Y1 N8): a p_mastery sent with evidence is capped while little evidence
+    enabled: true                 #   backs it (0.99 was accepted from 16 answered items)
+    min_items: 20                 # answered items on the skill (all its evidence rows) before the cap stops applying
+    cap: 0.8                      # the highest p_mastery below min_items; level_estimate is capped to the same share
+  small_sample:                   # RC5: a tested value backed by few items moves only part of the way from the old
+    enabled: true                 #   estimate: p' = (n p + k prior) / (n + k) (recommendation_system/src/shrinkage.py)
+    pseudo_items: 8               # k; 0 turns it off
+    until_items: 20               # from this many items on the skill the value is taken as sent (= evidence_cap)
+  self_rating:                    # onboarding: a topic rated 0-5 by the student -> starting mastery (below the 0.85 bar)
+    0: 0.0
+    1: 0.2
+    2: 0.3
+    3: 0.4
+    4: 0.5
+    5: 0.6
+  grade_evidence:                 # a graded course sets the starting mastery of the skills it teaches (onboarding)
+    enabled: true
+    items: 10                     # answered-item equivalent of one graded course (counts towards evidence_cap)
+    # Kept under the 0.85 mastery bar: only solved questions can complete a topic.
+    grade_p: {"A*": 0.85, "A": 0.8, "B+": 0.7, "B": 0.65, "C+": 0.6, "C": 0.55, "D+": 0.45, "D": 0.4,
+              "E": 0.3, "F": 0, "S": 0.7}
+    default_grade: "C+"           # a course the student completed (it is on their record) with no grade given
+    # Interim course -> skill links for first-year courses the engine KB does not link yet (ESC111 had none, so an
+    # A left programming at p 0.16). Move these into the KB's course-skill links at the next ingest; KB links win.
+    extra_course_skills: {"ESC111": ["sk_programming"], "ESC112": ["sk_programming"],
+                          "MTH111": ["sk_eng_math"], "MTH112": ["sk_eng_math"], "MTH113": ["sk_eng_math"],
+                          "MTH114": ["sk_eng_math"]}
+
+# Institute-wide events on every student's calendar (D35). The Calendar Object reads kb.academic_event and shows
+# only these kinds; everything else (registration, grades, add/drop, ...) stays for the kernel and chat. Class times
+# are never institute events: the student tells the buddy, and they go into the student's own calendar.
+calendar:
+  institute_events:
+    audiences: [null, Students]   # kb.academic_event.audience values that apply to an undergraduate
+    kinds:
+      # Exam windows halve the week's goal study (load curve, only for exam_mode=focus_courses: D106, D138) but stay schedulable: the papers themselves are the
+      # student's own HARD course events, and the prep for them falls inside the window (D44; D35 had a blackout)
+      MID_SEM_EXAM: {busy: false, lock: HARD, goal_hours_factor: 0.5}
+      END_SEM_EXAM: {busy: false, lock: HARD, goal_hours_factor: 0.5}
+      BREAK: {busy: false}        # shown, but study can still be scheduled (the summer recess is 11 weeks)
+  refresh_s: 30                   # how often the calendar re-reads kb.academic_event
+
+# Assessment item writing (assessment_agent/writer.py). Read once per process by assessment_agent.config.
+assessment:
+  validation:
+    min_items_for_replan: 3       # a finished session with fewer answered items records evidence but does not
+                                  #   replan (one item is too little to move a plan on)
+    bank_exemplars: 3             # bank questions (kb.source_question) each written question is a variant of
+    writer_max_rounds: 6          # a question group is written, checked and the missing ones rewritten up to this many
+                                  #   rounds, so a quiz gets the questions asked for; the cap only stops a topic the bank
+                                  #   cannot support from looping, and the job then says how many it got and why
+    writer_max_tokens: 4096       # the most one question-writing call may produce (a group of questions); the provider
+                                  #   holds credit for this many tokens before it answers, so a lower cap needs less credit
+    checker_max_tokens: 2048      # the same for the blind checker (it only returns an answer per question)
+  catalogue:                      # the skill catalogue (assessment_agent/catalog.py, D33): the recommender's skills
+    target_bands: [1.5, 2.5]      # goal target_level (0-4) -> assessment target 1 / 2 / 3 (Bloom band low / mid /
+                                  #   high): <= 1.5 -> 1, <= 2.5 -> 2, above -> 3
+    families:                     # which item formats suit a skill (blueprint.choose_format) and its BKT slip.
+      code: ['^sk_(programming|dsa|algorithms|web_dev|system_design)$', '(?i)\b(programming|coding|algorithm|software|data structures?|web development)\b']
+      quant: ['(?i)\b(math|mathematics|calculus|algebra|probability|statistics|thermodynamics|transfer|mechanics|kinetics|numerical|optimi[sz]ation|equilibrium|engineering|design|control|physics|chemistry|quantitative)\b']
+                                  # first matching family wins (id or name); otherwise kind decides: HARD and
+                                  #   COURSE skills are quant, NONCOURSE and SOFT skills are verbal
+    generic_skills:               # general programming skills many courses list next to their own subject. A course
+                                  #   quiz (any format, code included) practises the course's subject skill and
+                                  #   credits a generic one only when the course maps to nothing else.
+      - '^(sk|cs|nc)_(programming|algorithms|data_structures(_and_algorithms)?|programming_and_algorithms|programming_fundamentals)$'
+      - '^(python|competitive_programming)$'
+    code_subject: '(?i)(numerical|comput|simulat|scientific|automation|software|data)'   # a coding quiz on a
+                                  #   course picks the first subject skill matching this, else the first subject skill
+  priors:                         # the per-skill prior from the shared student record (profile.py, D33)
+    mastery_weight: 3.0           # virtual answers behind the recommender's p_mastery for the skill ...
+    mastery_weight_tested: 6.0    #   ... when it rests on practice (has_practice), not only theory or a survey
+    mastery_weight_self_report: 1.0   # ... when it is onboarding's self-report prior (basis: self_report, D41)
+    grade_course_share: true      # a course grade counts for each skill the course maps to, split by weight
+
+# Ingestion tunables (backend/app/ingest/*).
+  # When the assessment engine suggests a teach-back (assessment_agent/teachback_rules.py, D55). First matching rule wins
+  # per skill; skills are ranked by rule order, then by how far the skill is below its goal target.
+  teachback_suggest:
+    t1_low_band_mastery: 0.85     # T1 consolidate: low band at or above this, mid band below it
+    t2_misconception_repeats: 2   # T2 concept errors: the same misconception this many times (or more) on the skill
+    t3_window: 6                  # T3 plateau: look at the last N engaged outcomes on the skill ...
+    t3_p_range: [0.4, 0.7]        #   ... P(L) still inside this range ...
+    t3_min_attempts: 6            #   ... after at least this many engaged attempts (or wheel-spin)
+    t4_review_after_half_lives: 2.0   # T4 review: last practice older than this many half-lives
+    t5_goal_band: mid             # T5 goal check: the goal needs this band (Bloom 3-4) and it has no evidence yet
+    max_needs: 5                  # skills returned per call
+    cooldown_days: 14             # a lecture done (or a suggestion declined) this recently is not offered again
+    expected_minutes: 10          # shown on the card
+# A quiz or a booked test on one course topic (agent_gateway/quiz_tools.py, D132): the prerequisite rule is in code.
+topic_quiz:
+  max_items: 5                    # questions in one topic quiz (and written for it when none are ready)
+  related_tries: 6                # topics of the same course tried when the asked topic has no bank questions
+  choose_margin: 0.85             # another match scoring at least this share of the best one: ask the student
+  bloom_level: 2                  # questions written for a topic quiz (apply)
+  format: mcq_4
+  studied_days: 7                 # a repeating quiz picks among topics finished this many days back
+  series_weeks: 16                # a repeating quiz with no end date runs this long
+
+ingest:
+  question_bank:                  # department question sheets -> kb.source_question (source_questions.py, D34)
+    topic_match_min: 0.8          # difflib ratio for a sheet topic to count as a syllabus topic of its course.
+                                  #   Exact and containment matches (shorter side >= topic_contain_min_chars) win
+                                  #   first. Measured: "heat transfer" / "mass transfer" 0.77, "chemical kinetics" /
+                                  #   "chemical thermodynamics" 0.65, so 0.75 would join different topics
+    topic_contain_min_chars: 12
+  new_course:                     # adding one institute course by hand (backend/app/ingest/new_course.py, D98)
+    max_credits: 30               # the form refuses more (real courses reach 14; ENG407's 91 is a parsing error)
+    max_topics: 20
+    target_level: 3.0             # what a course topic teaches its skill to (the course_mappings load uses 3)
+    propose:                      # topics and skills proposed from the syllabus
+      skill_min_cosine: 0.5       # provisional: the hybrid-search floor (D84); below it a topic gets no skill and the
+                                  #   model is asked once
+      candidates_per_topic: 8     # closest course skills per heading offered to the model
+      max_candidates: 60          # at most this many candidate skills in the one model call
+      min_heading_topics: 3       # fewer "Heading:" topics than this: the model splits the syllabus instead
+      max_syllabus_chars: 6000    # syllabus text sent to the model
+
+# Onboarding (onboarding/DESIGN.md, D38). No value here triggers a network call: every similarity is computed in
+# Postgres from vectors stored earlier. Values marked provisional are product defaults, not calibrated standards.
+onboarding:
+  similarity:
+    model: openai/text-embedding-3-small  # the stored vectors the index is built from (other models' rows are ignored; D61)
+    neighbors_per_kind: 12        # kb.concept_neighbor: best this-many neighbours of every concept per target kind
+    sim_lo: 0.30                  # (was 0.60 on nomic) stored neighbour sim = (cosine - sim_lo) / (sim_hi - sim_lo), clipped to [0, 1];
+    sim_hi: 0.76                  #   (was 0.85 on nomic) pairs at or below sim_lo are not stored. Measured on the buddy DB (nomic): the
+                                  #   kept top-12 cosines have p10 0.60, median 0.66, p90 0.76, p99 0.85
+    curated:                      # skill -> goal edge weight for a goal's requirement, divided by sqrt(number of
+      essential: 0.8              #   goals requiring that skill)
+      optional: 0.6
+    anchor_n: 12                  # lexical anchors kept per query
+    query_filler: [i, im, i'm, me, my, want, wants, wanted, like, likes, love, loves, enjoy, enjoys, really, very,
+                   interested, interest, passionate, become, be, would, to, a, an, the, and, or, in, of, some, kind,
+                   thing, things, stuff, doing, do, also, lot, lots, maybe, think, guess, dream, someday]
+    anchor_min: 0.15              # an anchor scoring below this (0-1, absolute) is not expanded
+    trgm_min: 0.6                 # label-in-query trigram word similarity floor (typos: "machin learning")
+    hit_bonus: 0.03               # per extra anchor reaching the same result ...
+    max_bonus_hits: 3             #   ... counted at most this many times
+  resolve:                        # free-text goal -> catalogue goal (skill file section 6)
+    min_score: 0.55               # best candidate score to treat the goal as resolved (then still confirmed)
+    margin: 0.08                  # ... and its lead over the next distinct goal
+    max_candidates: 3             # shown when not resolved
+    clarification_rounds: 2       # then a direct choice, a custom goal or exploration
+    topic_lift: 0.85              # a goal reached through one of its own workbook topics scores topic match x this
+                                  # (used when names/careers are not confident, and for interest-based suggestions)
+  suggestions:
+    professions: 5                # P1..Pn shown on the "I don't know" path
+    professions_skill_weight: 0.7 # kinds of work: share of the ranking from the skills picked (the rest from interests)
+    excluded_subjects: 8          # subject areas offered to exclude, ranked by the student's programme template
+    goals: 10                     # goal suggestions with advantages / disadvantages (the goal map holds 10; goal_secondary lists goals + 3)
+    insight_quotes: 2             # placement insight sentences quoted per track goal
+  requirements:                   # provisional weight set onboarding.provisional.v1 (skill file section 6)
+    weight_set_id: onboarding.provisional
+    weight_set_version: 1
+    essential_weight: 1.0         # raw weight of an essential requirement, times its target level
+    optional_weight: 0.5
+    priority_skill_limit: 8       # skills shown on the gap screen (skill file section 5)
+    weeks_per_term: 14
+  evidence:
+    grade_scale:                  # provisional grade -> 0-100 score map, recorded with its version in each claim
+      version: grades.provisional.1
+      points: {"A*": 100, "A": 90, "B+": 80, "B": 72, "C+": 64, "C": 56, "D+": 48, "D": 40, "E": 30, "F": 0, "S": null, "X": null}
+      fail: ["F"]                 # -> backlog
+      in_progress: ["IP", "I", "R", "REG", "ONGOING"]   # -> current registration
+    course_skill_min_weight: 0.10 # a course backs a skill only when the course -> skill weight is at least this
+    target_scale_max: 4.0         # engine target levels are on 0-4; tau = target_level / max x 100
+    readiness_min_coverage: 0.5   # below this assessed share of goal weight readiness stays "provisional"
+  priors:                         # recommender mastery prior for self-declared skills (never overwrites an entry)
+    default: 0.35                 # cohort default (same as assessment_agent.profile.SUBJECT_DEFAULT)
+    n0: 2.0                       # virtual answers behind the default
+    self_report_weight: 1.0       # virtual answers behind one self-confidence rating (kept low: it is a belief)
+    resume_weight: 0.5            # ... behind a resume mention with no rating
+  diagnostic:
+    skill_limit: 5                # skill file section 5
+    question_limit: 10            # across the whole quiz
+    time_limit_min: 15
+    bank_label: backed            # label of a correct validated-bank answer (verified needs coverage rules)
+  formats:                        # Screen 3 answer -> recommender preferences.format_weights keys
+    floor: 0.2                    # weight of a format the student did not pick
+    rank_step: 0.15               # 1st pick 1.0, 2nd 0.85, ...
+    map:
+      notes: [READING]
+      chapters: [READING]
+      short_videos: [VIDEO]
+      long_videos: [VIDEO]
+      worked_examples: [PROBLEM_SET]
+      hands_on: [CODE]
+      quizzes: [QUIZ, MOCK_TEST]
+    short_video_max_minutes: 20
+  handoff:                        # the assess.v1 report -> the orchestrator's Personalize step (D39)
+    build_plan: true              # build the first semester + weekly plan at handoff, ready at first login
+    diagnostic_ask_when: [unavailable, deferred, not_started]   # a "short check?" card; "skipped" means the student
+                                  #   said no at onboarding, so they are not asked again straight away
+    diagnostic_days_ahead: 2      # the day the card's "Yes" books the check on
+    diagnostic_max_topics: 3      # topics in that check (one per selected skill, intro topics first)
+    sweep_limit: 20               # pending reports retried per scheduler tick
+  events:                         # onboarding.event -> the orchestrator's bus (D40)
+    batch: 50                     # rows delivered per call (after a commit, and per scheduler tick)
+    max_attempts: 5               # a row failing this often stays undelivered (with last_error), for a human
+  documents:
+    max_bytes: 5000000
+    gradesheet_ext: [pdf, txt, csv, md]
+    resume_ext: [pdf, docx, txt, md]
+
+# Chat actions (orchestrator kernel)
+orchestrator:
+  prep_series:                    # PLAN.prep_series (journey P5): weeks of prep sessions on the calendar, by card
+    default_weeks: 4              # "plan interview prep" with no length
+    break_weeks: 8                # "this summer", "over the break"
+    max_weeks: 12
+    sessions_per_week: 3          # spread over the week (no two on the same day)
+    minutes: 60                   # one session
+    max_sessions: 30              # one card never adds more events than this
+  add_event:                      # CAL.add_event: what "Saturday morning" or "2 hours" means when no clock time is said
+    parts_of_day:                 # the window a part of the day names; a study session starts inside the student's
+      morning: "09:00-12:00"      # own study window for that part of the day when they have one
+      afternoon: "13:00-17:00"
+      evening: "17:00-21:00"
+      night: "20:00-23:30"
+    default_minutes: 120          # an event with a start but no end or length (the old fixed 2 hours)
+    study_minutes: 90             # a study session with no length
+  kb_refresh_s: 5                 # how often the chat checks the engine KB's fingerprint and reloads it when an admin
+                                  #   edit (a new course, D98) changed it; was: loaded once at start
+  thin_data_min_items: 3         # a list answer with fewer stored items says "that's all I have" and asks what next
+  content_gap_log_max: 200        # requests with no or thin stored data kept per student (state content_gaps)
+  stress_hold_days: 7             # a radical goal switch within this many days of a wellbeing message is held (B4)
+  goal_family_words:              # words that pick one of two near-identical goals; key = a word only that goal's name has
+    indian: [india, iim, iims]
+    global: [abroad, foreign, international, overseas, usa, us, uk, europe]
+  backup_goal_share: 0.2           # "keep X as a backup": the share of weekly hours the backup view suggests (B10)
+  card_min_hours_delta: 0.5       # a goal card names a weekly-hours change only from this size (F-61)
+  stress_hours_floor: 0.5         # an hours cut below this share of the current hours, said under stress, is a card (E1)
+  provisional_idle_days: 14       # provisional memory of an onboarding left idle this long is retired (O1)
+  memory_slice: 6                 # persona entries shown to the classifier and the reply writer (D96)
+  what_if_frame_minutes: 30        # a what-if's command and slots carry over to follow-ups in the same session (RC1.3)
+  right_now_days: 14              # "right now", "for now": the extractor's FOR_NOW expiry (D96)
+  turn_replay_keep: 20            # D110: replies kept per student so a retried request (same turn_id) gets the same reply
+  prefetch_question_vector: true  # D110: embed the student's message beside the parse call, so material search
+                                  #   finds it cached (one embedding per turn, ~$0.000002; only with retrieval on)
+  graduation_checks:               # "how many credits do I still need": checks of the course record (sim 3 Q13)
+    terms_in_programme: 8         # an average semester = programme total / this
+    min_share_per_past_term: 0.5  # fewer credits than this share per past semester: "your record may be missing courses"
+    slot_mismatch_share: 0.15     # open slot credits and (total - earned) differing by more than this share: say so
+
+# Teach-back: which engine skills an NPTEL lecture teaches (kb.nptel_lecture_skill, D51,
+# voice_learn/teachback/skills.py). Every candidate, whatever step found it, must be close to the lecture itself:
+# its cosine with the lecture's stored vector (kb.nptel_embedding) within max_gap of the best skill's cosine.
+# Calibrated on 300 topic-linked lectures (2026-11-29): links >= 0.80 put the skill in the lecture's top 3, links
+# near 0.70 were often wrong, and some workbook entries are not skills at all.
+teachback:
+  skill_map:
+    embedding_model: openai/text-embedding-3-small   # lecture and skill vectors must come from the same model (D61)
+    skill_lists: [engine, course, noncourse]   # sk_* / cs_* / nc_*: what the assessment engine tests (D33)
+    max_skills: 3                 # per lecture; weights are the evidence scores, normalised to sum 1
+    max_gap: 0.17                 # (was 0.10 on nomic) a candidate's cosine may trail the lecture's best skill cosine by at most this
+    topic_link:
+      min_link: 0.55              # (was 0.75 on nomic) kb.nptel_topic_link.score below this is not used
+      min_link_unchecked: 0.64    # (was 0.80 on nomic) a skill with no stored vector cannot be cross-checked: only strong links
+    skill_group:
+      min_link: 0.64              # (was 0.80 on nomic) only strong links are inherited by the rest of a skills_acquired group
+    embedding:                    # used only when the two steps above give nothing
+      min_cosine: 0.50            # (was 0.72 on nomic) 40-lecture check: ~80% of matches at >= 0.72 were right, most below 0.70 wrong
+      max_skills: 2
+      second_within: 0.03         # (was 0.02 on nomic) a second skill only when it ties the first (the right one is often second)
+    deny_skills:                  # workbook meta-entries that are not skills
+      - nc_conditional_branch_subjects
+      - nc_conditional_entry_modules
+  mastery_push:                   # D52: finished sessions -> the assessment engine's BKT, then a replan
+    auto_push: true               # send right after a session finishes; `python -m teachback.push` catches up
+    replan: true                  # the recommender replans with evidence.recorded after each push
+    solo_bloom:                   # the Bloom level a session's SOLO level counts at (band: 1-2 low, 3-4 mid, 5-6 high)
+      prestructural: 1
+      unistructural: 2
+      multistructural: 3
+      relational: 4
+      extended_abstract: 5
+
+web:                              # the web app's server adapter (web/src/server/backend/settings.ts)
+  cache:
+    ttl_ms: 30000                 # how long a per-student read (plan, gaps, calendar, record) is reused; writes made
+                                  #   through the adapter clear it at once, chat turns too, so this only bounds edits
+                                  #   made elsewhere (another tab, Adminer)
+  topics_mastered:                # dashboard "Topics mastered": a syllabus topic counts once it has ...
+    min_answers: 2                #   ... at least this many graded quiz answers ...
+    min_share: 0.7                #   ... with at least this share right
+    item_cap: 150                 # answered items looked up per page load (one gateway call each)

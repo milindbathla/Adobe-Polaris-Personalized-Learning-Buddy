@@ -1,0 +1,88 @@
+# Retrieval plan table (build plan R2 4.2): ask_type -> which entity types to resolve (in priority order) and
+# which tools to run for each. "none" lists tools that need no entity. A pair with no row is OUT_OF_SCOPE.
+# Adding a question type is one entry here plus, if needed, one tool in orchestrator/retrieval/tools.py.
+# material_search (D110) searches the lecture material; under "none" it answers a WHERE_TAUGHT / RESOURCES question
+# whose subject matched no KB entity ("which lecture covers vorticity?") instead of "I couldn't find that".
+
+DESCRIBE:
+  types: [course, career, role_track, goal, skill, topic]
+  tools: {course: [course_card], career: [career_card], role_track: [role_track_card], goal: [goal_requirements],
+          skill: [courses_for_skill], topic: [where_taught, material_search]}
+WHEN:
+  types: [course]
+  tools: {course: [offerings]}
+ELIGIBILITY:
+  types: [course]
+  tools: {course: [prereq_check]}
+TEACHES:
+  types: [course]
+  tools: {course: [course_topics, skills_taught]}
+WHO_TEACHES:
+  types: [skill, topic]
+  tools: {skill: [courses_for_skill], topic: [topic_courses, where_taught]}
+WHERE_TAUGHT:
+  types: [topic, skill, course]
+  tools: {topic: [where_taught, material_search, practice_for], skill: [where_taught, material_search],
+          course: [course_card, material_search], none: [material_search]}
+REQUIRES:
+  types: [goal, role_track, career]
+  tools: {goal: [goal_requirements], role_track: [role_track_card, courses_for_track],
+          career: [career_card, courses_for_career]}
+GAP:
+  types: [goal, career, role_track, skill]
+  tools: {goal: [gap_for_goal], career: [career_gap], role_track: [role_track_card], skill: [mastery_for_skill]}
+PATH:
+  types: [goal, career, skill]
+  tools: {goal: [goal_path], career: [career_gap], skill: [courses_for_skill]}
+REMAINING:
+  types: []
+  tools: {none: [template_status]}
+RULE:
+  types: []
+  tools: {none: [rule_lookup, programme_total]}
+ROLE_INFO:
+  types: [role_track]
+  tools: {role_track: [role_track_card]}
+CAREER_INFO:
+  types: [career]
+  tools: {career: [career_card]}
+EXPLORE:
+  types: []
+  tools: {none: [career_suggest]}
+DEADLINE:
+  types: [goal, opportunity]
+  tools: {goal: [deadlines], opportunity: [opportunities], none: [deadlines]}
+RESOURCES:
+  types: [skill, topic, role_track]
+  tools: {skill: [resources_for, material_search], topic: [resources_for, material_search, practice_for],
+          role_track: [role_track_card], none: [material_search]}
+COMPARE:
+  types: [course, career, role_track]
+  tools: {course: [course_card, skills_taught, goal_fit], career: [career_card],
+          role_track: [role_track_card, courses_for_track]}
+  max_entities: 2
+
+# --- V2 agent plans (docs/ARCHITECTURE_V2.md). Reached through the V2 agent's tool calls (ORCH_AGENT_V2=1); the
+# legacy slot filler may also pick them, they are ordinary plan rows.
+# MATERIAL: search_material. The lecture material itself, fused search; for why / how / explain questions the
+# lectures' teaching notes are added (lecture_reasoning reads the cards material_search returned this turn).
+MATERIAL:
+  types: [topic, skill, course]
+  ambiguous_ok: true    # an ambiguous subject searches by the question's words instead of asking which one
+  tools: {topic: [material_search, lecture_reasoning], skill: [material_search, lecture_reasoning],
+          course: [material_search, lecture_reasoning], none: [material_search, lecture_reasoning]}
+# SKILL_HOURS: hours of lecture video that build a skill (or a topic's / goal's skills).
+SKILL_HOURS:
+  types: [skill, topic, goal]
+  tools: {skill: [skill_hours], topic: [skill_hours], goal: [skill_hours]}
+# RELATION_PATH: how two entities connect. pairwise: the tool runs once, for the first entity, with the second as
+# args["target"].
+RELATION_PATH:
+  types: [course, skill, goal, topic]
+  max_entities: 2
+  pairwise: true
+  tools: {course: [relation_path], skill: [relation_path], topic: [relation_path], goal: [relation_path]}
+# FACULTY: anonymized faculty profiles and research areas from kb.v_faculty / kb.faculty_interest.
+FACULTY:
+  types: []
+  tools: {none: [faculty_search]}

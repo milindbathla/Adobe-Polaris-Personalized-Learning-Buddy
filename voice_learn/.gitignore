@@ -1,0 +1,21 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# large / generated
+models/
+data/runtime/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# source catalogues (94 MB and 24 MB: too large for git; keep them outside the repo or use Git LFS)
+NPTEL Final 2200 Courses.json
+SWAYAM_Course_Catalogue.json
+
+# local SQLite databases and their WAL files
+*.db
+*.db-shm
+*.db-wal

@@ -1,0 +1,530 @@
+{
+  "generated_at": "2026-11-27T21:44:45+00:00",
+  "model": "gemini/gemma-4-26b-a4b-it",
+  "sources": [
+    {
+      "file": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "cards": 37
+    }
+  ],
+  "total_cards": 37,
+  "warnings": [],
+  "flashcards": [
+    {
+      "id": "a45c164716fc",
+      "question": "In the goods market, what is the causal relationship between changes in demand, production, and income?",
+      "answer": "Changes in demand lead to changes in production, which lead to changes in income, which in turn lead to changes in demand.",
+      "type": "basic",
+      "topic": "The Goods Market",
+      "difficulty": "medium",
+      "tags": [
+        "macroeconomics",
+        "causality"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 2"
+    },
+    {
+      "id": "af9bd0c9bd67",
+      "question": "What is the definition of Consumption ($C$) in the context of GDP composition?",
+      "answer": "Goods and services purchased by consumers.",
+      "type": "definition",
+      "topic": "Composition of GDP",
+      "difficulty": "easy",
+      "tags": [
+        "consumption",
+        "gdp"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 3"
+    },
+    {
+      "id": "c849968864b2",
+      "question": "Which component of GDP is generally the largest?",
+      "answer": "Consumption ($C$)",
+      "type": "basic",
+      "topic": "Composition of GDP",
+      "difficulty": "easy",
+      "tags": [
+        "gdp",
+        "consumption"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 3"
+    },
+    {
+      "id": "755673089284",
+      "question": "In GDP accounting, what is Investment ($I$)?",
+      "answer": "Also called fixed investment, it is the sum of non-residential investment (purchase of new plants or machines by firms) and residential investment (purchase of new houses or apartments by people).",
+      "type": "definition",
+      "topic": "Composition of GDP",
+      "difficulty": "medium",
+      "tags": [
+        "investment",
+        "gdp"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 3"
+    },
+    {
+      "id": "0f725cb109b3",
+      "question": "What are the two sub-components of Investment ($I$)?",
+      "answer": "1. Non-residential investment\n2. Residential investment",
+      "type": "list",
+      "topic": "Composition of GDP",
+      "difficulty": "medium",
+      "tags": [
+        "investment",
+        "gdp"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 3"
+    },
+    {
+      "id": "83612fac115c",
+      "question": "What is Government spending ($G$) in the context of GDP?",
+      "answer": "The purchase of goods and services by the government.",
+      "type": "definition",
+      "topic": "Composition of GDP",
+      "difficulty": "easy",
+      "tags": [
+        "government",
+        "gdp"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 3"
+    },
+    {
+      "id": "ff391bc2a135",
+      "question": "Does Government spending ($G$) include government transfers (e.g., cash transfers to the poor)?",
+      "answer": "No.",
+      "type": "basic",
+      "topic": "Composition of GDP",
+      "difficulty": "medium",
+      "tags": [
+        "government",
+        "gdp"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 3"
+    },
+    {
+      "id": "a5d270fe921f",
+      "question": "Does Government spending ($G$) include interest payments on government debts?",
+      "answer": "No, because they are not a purchase of goods and services.",
+      "type": "basic",
+      "topic": "Composition of GDP",
+      "difficulty": "medium",
+      "tags": [
+        "government",
+        "gdp"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 3"
+    },
+    {
+      "id": "6332e676071b",
+      "question": "How is GDP (aggregate output) calculated using $C, I, G, X$, and $IM$?",
+      "answer": "$GDP = C + I + G + X - IM$",
+      "type": "basic",
+      "topic": "Composition of GDP",
+      "difficulty": "hard",
+      "tags": [
+        "gdp",
+        "formula"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 4"
+    },
+    {
+      "id": "543a0e0ff747",
+      "question": "What is the definition of Imports ($IM$)?",
+      "answer": "The purchase of goods and services by consumers, firms, and the government from abroad.",
+      "type": "definition",
+      "topic": "Composition of GDP",
+      "difficulty": "medium",
+      "tags": [
+        "imports",
+        "trade"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 4"
+    },
+    {
+      "id": "b05aaf813b84",
+      "question": "What is the definition of Exports ($X$)?",
+      "answer": "The purchase of national goods and services by foreigners.",
+      "type": "definition",
+      "topic": "Composition of GDP",
+      "difficulty": "medium",
+      "tags": [
+        "exports",
+        "trade"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 4"
+    },
+    {
+      "id": "a5b38335547b",
+      "question": "What is the definition of Net Exports or the Trade Balance?",
+      "answer": "The difference between exports ($X$) and imports ($IM$).",
+      "type": "definition",
+      "topic": "Composition of GDP",
+      "difficulty": "easy",
+      "tags": [
+        "trade",
+        "net exports"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 4"
+    },
+    {
+      "id": "2a967b1c83ab",
+      "question": "What condition defines a trade surplus?",
+      "answer": "$X > IM$",
+      "type": "basic",
+      "topic": "Composition of GDP",
+      "difficulty": "easy",
+      "tags": [
+        "trade",
+        "surplus"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 4"
+    },
+    {
+      "id": "36480982a575",
+      "question": "What condition defines a trade deficit?",
+      "answer": "$X < IM$",
+      "type": "basic",
+      "topic": "Composition of GDP",
+      "difficulty": "easy",
+      "tags": [
+        "trade",
+        "deficit"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 4"
+    },
+    {
+      "id": "00d8f1f3b806",
+      "question": "What is inventory investment?",
+      "answer": "The difference between production and sales in a given year.",
+      "type": "definition",
+      "topic": "Composition of GDP",
+      "difficulty": "medium",
+      "tags": [
+        "inventory",
+        "production"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 4"
+    },
+    {
+      "id": "1629e64e479f",
+      "question": "If production exceeds sales in a given year, what happens to inventory investment?",
+      "answer": "There is positive inventory investment.",
+      "type": "basic",
+      "topic": "Composition of GDP",
+      "difficulty": "medium",
+      "tags": [
+        "inventory",
+        "production"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 4"
+    },
+    {
+      "id": "b4b5cd3134da",
+      "question": "In the context of the composition of GDP, what does the variable $Z$ represent?",
+      "answer": "Total demand for goods",
+      "type": "definition",
+      "topic": "The Demand for Goods",
+      "difficulty": "easy",
+      "tags": [
+        "gdp",
+        "demand"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 5"
+    },
+    {
+      "id": "97820fa0ca9b",
+      "question": "What is the formula for total demand for goods $Z$ in an open economy?",
+      "answer": "$Z \\equiv C + I + G + (X - IM)$",
+      "type": "basic",
+      "topic": "The Demand for Goods",
+      "difficulty": "medium",
+      "tags": [
+        "formula",
+        "gdp"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 5"
+    },
+    {
+      "id": "c7218802ea58",
+      "question": "In the formula $Z \\equiv C + I + G + (X - IM)$, what does each symbol represent?",
+      "answer": "$C$: consumption\\n$I$: investment\\n$G$: government spending\\n$X$: exports\\n$IM$: imports",
+      "type": "list",
+      "topic": "The Demand for Goods",
+      "difficulty": "medium",
+      "tags": [
+        "notation"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 5"
+    },
+    {
+      "id": "3f9a302d3f20",
+      "question": "What is the assumption regarding firm supply in the short run for this model?",
+      "answer": "Firms are willing to supply any amount of the good at a given price $P$.",
+      "type": "basic",
+      "topic": "The Demand for Goods",
+      "difficulty": "medium",
+      "tags": [
+        "assumptions"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 5"
+    },
+    {
+      "id": "c6b5aad8b238",
+      "question": "What does it mean for an economy to be 'closed' in the context of the demand for goods formula?",
+      "answer": "The economy does not trade with the rest of the world, meaning both exports ($X$) and imports ($IM$) are zero.",
+      "type": "basic",
+      "topic": "The Demand for Goods",
+      "difficulty": "medium",
+      "tags": [
+        "assumptions",
+        "closed economy"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 5"
+    },
+    {
+      "id": "a343f496eb21",
+      "question": "In a closed economy, what is the simplified formula for the demand for goods $Z$?",
+      "answer": "$Z \\equiv C + I + G$",
+      "type": "basic",
+      "topic": "The Demand for Goods",
+      "difficulty": "medium",
+      "tags": [
+        "closed economy",
+        "formula"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 5"
+    },
+    {
+      "id": "7e9cb7d136ae",
+      "question": "What determines consumption decisions in this model?",
+      "answer": "Disposable income",
+      "type": "basic",
+      "topic": "Consumption",
+      "difficulty": "easy",
+      "tags": [
+        "consumption",
+        "income"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 6"
+    },
+    {
+      "id": "fe3125da2028",
+      "question": "Define disposable income ($YD$).",
+      "answer": "The income consumers have received after transfers from the government have been added and taxes have been paid.",
+      "type": "definition",
+      "topic": "Consumption",
+      "difficulty": "medium",
+      "tags": [
+        "income",
+        "disposable income"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 6"
+    },
+    {
+      "id": "1326cd8cfbcd",
+      "question": "What is the relationship between disposable income and consumption?",
+      "answer": "When disposable income increases, consumers buy more goods; when disposable income decreases, people buy fewer goods.",
+      "type": "basic",
+      "topic": "Consumption",
+      "difficulty": "easy",
+      "tags": [
+        "consumption",
+        "disposable income"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 6"
+    },
+    {
+      "id": "7018d5332955",
+      "question": "What is the standard linear functional form of the consumption function?",
+      "answer": "$C = c_0 + c_1 YD$",
+      "type": "basic",
+      "topic": "Consumption",
+      "difficulty": "medium",
+      "tags": [
+        "formula",
+        "consumption function"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 6"
+    },
+    {
+      "id": "00e36e0a0772",
+      "question": "In the consumption function $C = c_0 + c_1 YD$, what does the term $c_1$ represent?",
+      "answer": "The propensity to consume (or marginal propensity to consume)",
+      "type": "definition",
+      "topic": "Consumption",
+      "difficulty": "medium",
+      "tags": [
+        "consumption",
+        "mpc"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 6"
+    },
+    {
+      "id": "288eb8137eed",
+      "question": "What is the economic interpretation of $c_1$ in the linear consumption function $C = c_0 + c_1 YD$?",
+      "answer": "It represents the effect of an additional unit of disposable income on consumption.",
+      "type": "basic",
+      "topic": "Consumption",
+      "difficulty": "hard",
+      "tags": [
+        "mpc",
+        "interpretation"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 6"
+    },
+    {
+      "id": "3cbb0cf1512b",
+      "question": "In the consumption function $C = c_0 + c_1 Y_D$, what does $c_0$ represent?",
+      "answer": "The level of consumption when disposable income ($Y_D$) is equal to zero.",
+      "type": "basic",
+      "topic": "Consumption",
+      "difficulty": "easy",
+      "tags": [
+        "consumption",
+        "parameters"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 7"
+    },
+    {
+      "id": "0eab8a89a117",
+      "question": "In the consumption function $C = c_0 + c_1 Y_D$, what does $c_1$ represent?",
+      "answer": "The slope of the consumption function.",
+      "type": "basic",
+      "topic": "Consumption",
+      "difficulty": "easy",
+      "tags": [
+        "consumption",
+        "slope"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 7"
+    },
+    {
+      "id": "d9e887bbfc5f",
+      "question": "What are the typical bounds for the parameter $c_1$ in the consumption function?",
+      "answer": "It is generally greater than zero and less than 1 ($0 < c_1 < 1$).",
+      "type": "basic",
+      "topic": "Consumption",
+      "difficulty": "medium",
+      "tags": [
+        "consumption",
+        "parameters"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 7"
+    },
+    {
+      "id": "feef114fbc90",
+      "question": "How do people consume when their disposable income is zero?",
+      "answer": "They consume by dis-saving, either by selling assets or by borrowing.",
+      "type": "basic",
+      "topic": "Consumption",
+      "difficulty": "medium",
+      "tags": [
+        "consumption",
+        "dis-saving"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 7"
+    },
+    {
+      "id": "bc58f1937b7b",
+      "question": "Define disposable income $Y_D$ in terms of income $Y$ and taxes $T$.",
+      "answer": "$Y_D \\equiv Y - T$",
+      "type": "definition",
+      "topic": "Consumption",
+      "difficulty": "easy",
+      "tags": [
+        "disposable income",
+        "formula"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 8"
+    },
+    {
+      "id": "6c81c6ab937c",
+      "question": "In the context of disposable income, what does $T$ represent?",
+      "answer": "Taxes paid minus government transfers received by consumers.",
+      "type": "basic",
+      "topic": "Consumption",
+      "difficulty": "medium",
+      "tags": [
+        "taxes",
+        "disposable income"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 8"
+    },
+    {
+      "id": "c8605b36911a",
+      "question": "Express the consumption function $C$ in terms of income $Y$, taxes $T$, and the parameters $c_0$ and $c_1$.",
+      "answer": "$C = c_0 + c_1(Y - T)$",
+      "type": "basic",
+      "topic": "Consumption",
+      "difficulty": "medium",
+      "tags": [
+        "consumption",
+        "formula"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 8"
+    },
+    {
+      "id": "89ef7f5d26f7",
+      "question": "How does an increase in income affect consumption, and by what proportion?",
+      "answer": "Higher income increases consumption, but by less than one for one.",
+      "type": "basic",
+      "topic": "Consumption",
+      "difficulty": "medium",
+      "tags": [
+        "consumption",
+        "income"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 8"
+    },
+    {
+      "id": "13f7fe12e8ce",
+      "question": "How does an increase in taxes affect consumption, and by what proportion?",
+      "answer": "Higher taxes decrease consumption, by less than one for one.",
+      "type": "basic",
+      "topic": "Consumption",
+      "difficulty": "medium",
+      "tags": [
+        "consumption",
+        "taxes"
+      ],
+      "source": "ECO111_Lecture_4_fa3bc5c4-fda3-48b6-a63b-100876737299.pdf",
+      "location": "page 8"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "rulebook": {
+    "enabled": true,
+    "credit_unit_factor": 2.7,
+    "capabilities": [],
+    "max_repair_iterations": 3,
+    "_note": "Placeholder KB courses count ~4 credits where the UG manual counts 9-12; 2.7 maps this KB's 24-credit term cap onto the manual's 65-credit maximum. The KB lists only department courses (no institute core) and no compulsory flags or template semesters, so it declares no capabilities and the load-total, graduation-total and template rules report NOT_EVALUATED."
+  },
+  "max_credits_per_term": 24,
+  "min_credits_per_term": 13,
+  "max_new_enrollments_per_term_per_stream": 1,
+  "mastery_threshold": 0.85,
+  "skip_ahead_threshold": 0.7,
+  "weak_prereq_threshold": 0.6,
+  "max_item_minutes": 60,
+  "buffer_fraction": 0.0625,
+  "backlog_gap_bonus": 2.0,
+  "optional_skill_factor": 0.5,
+  "urgency_lead_days": 14,
+  "open_course_default_credits": 3,
+  "late_goal_value_factor": 0.3,
+  "solver_time_limit_s": 10.0
+}

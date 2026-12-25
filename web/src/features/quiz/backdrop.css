@@ -1,0 +1,35 @@
+/* Soft colour mist on white behind the quiz box: it drifts slowly, and the tints cross and mix. Only transform moves;
+   all text sits on solid surfaces above. */
+.quiz-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--color-surface);
+}
+
+.quiz-backdrop > span {
+  position: absolute;
+  width: 80vmax;
+  height: 80vmax;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--field), color-mix(in oklab, var(--field) 45%, transparent) 55%, transparent);
+}
+
+/* Each side holds a cool and a warm tint that overlap, and they only drift up and down past each other, so neither side
+   ever turns into one colour. */
+.quiz-backdrop > span:nth-child(1) { --field: color-mix(in oklab, var(--color-accent) 20%, transparent); top: -30vmax; left: -40vmax; }
+.quiz-backdrop > span:nth-child(2) { --field: color-mix(in oklab, #ec6aa8 17%, transparent); bottom: -30vmax; left: -40vmax; }
+.quiz-backdrop > span:nth-child(3) { --field: color-mix(in oklab, var(--color-orange) 22%, transparent); top: -30vmax; right: -40vmax; }
+.quiz-backdrop > span:nth-child(4) { --field: color-mix(in oklab, var(--color-violet) 19%, transparent); bottom: -30vmax; right: -40vmax; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .quiz-backdrop > span:nth-child(1) { animation: quiz-drift-down 22s ease-in-out infinite alternate; }
+  .quiz-backdrop > span:nth-child(2) { animation: quiz-drift-up 27s ease-in-out infinite alternate; }
+  .quiz-backdrop > span:nth-child(3) { animation: quiz-drift-down 29s ease-in-out infinite alternate; }
+  .quiz-backdrop > span:nth-child(4) { animation: quiz-drift-up 24s ease-in-out infinite alternate; }
+}
+
+@keyframes quiz-drift-down { to { transform: translate3d(3vw, 28vh, 0) scale(1.1); } }
+@keyframes quiz-drift-up { to { transform: translate3d(-3vw, -28vh, 0) scale(1.1); } }

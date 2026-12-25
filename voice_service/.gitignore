@@ -1,0 +1,3 @@
+# model files, never in git (a symlink works too)
+models
+__pycache__/

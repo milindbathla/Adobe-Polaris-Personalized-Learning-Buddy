@@ -1,0 +1,61 @@
+{
+  "resources": [
+    {"id": "res_nptel_dsa", "title": "NPTEL Programming, Data Structures and Algorithms", "provider": "NPTEL", "format": "COURSE", "duration_min": 2400, "difficulty": 3, "credit_eligible": true, "credits": 3, "quality": 0.85,
+     "covers": [{"topic_id": "t_arrays", "depth": 2}, {"topic_id": "t_binary_trees", "depth": 3}, {"topic_id": "t_graph_algos", "depth": 3}, {"topic_id": "t_dp", "depth": 2}]},
+    {"id": "res_nptel_separation", "title": "NPTEL Mass Transfer & Separation Operations", "provider": "NPTEL", "format": "COURSE", "duration_min": 1800, "difficulty": 3, "credit_eligible": true, "credits": 3, "quality": 0.85,
+     "covers": [{"topic_id": "t_vle", "depth": 3}, {"topic_id": "t_mccabe_thiele", "depth": 3}, {"topic_id": "t_absorption", "depth": 2}]},
+    {"id": "res_ocw_fluids", "title": "OCW Advanced Fluid Mechanics", "provider": "OCW", "format": "COURSE", "duration_min": 2000, "difficulty": 3, "credit_eligible": false, "quality": 0.8,
+     "covers": [{"topic_id": "t_bernoulli", "depth": 3}, {"topic_id": "t_pipe_flow", "depth": 3}]},
+    {"id": "res_webdev_bootcamp", "title": "Open Web Development Bootcamp", "provider": "OER", "format": "COURSE", "duration_min": 1500, "difficulty": 2, "credit_eligible": false, "quality": 0.7,
+     "covers": [{"topic_id": "t_html_js", "depth": 2}]},
+    {"id": "vid_arrays_intro", "title": "Arrays and Big-O in 25 Minutes", "provider": "YOUTUBE_OER", "format": "VIDEO", "duration_min": 25, "difficulty": 1, "intro": true, "quality": 0.7, "covers": [{"topic_id": "t_arrays", "depth": 1}]},
+    {"id": "vid_binary_trees", "title": "Binary Trees: Traversals Visualised", "provider": "YOUTUBE_OER", "format": "VIDEO", "duration_min": 30, "difficulty": 2, "quality": 0.8, "covers": [{"topic_id": "t_binary_trees", "depth": 2}]},
+    {"id": "vid_graph_bfs_dfs", "title": "BFS, DFS and Shortest Paths", "provider": "YOUTUBE_OER", "format": "VIDEO", "duration_min": 40, "difficulty": 3, "quality": 0.8, "covers": [{"topic_id": "t_graph_algos", "depth": 3}]},
+    {"id": "vid_dp_intro", "title": "Dynamic Programming Patterns", "provider": "YOUTUBE_OER", "format": "VIDEO", "duration_min": 35, "difficulty": 3, "quality": 0.75, "covers": [{"topic_id": "t_dp", "depth": 2}]},
+    {"id": "vid_thermo_laws", "title": "First and Second Law Refresher", "provider": "NPTEL", "format": "VIDEO", "duration_min": 30, "difficulty": 2, "quality": 0.8, "covers": [{"topic_id": "t_thermo_laws", "depth": 2}]},
+    {"id": "vid_vle_raoult", "title": "Raoult's Law and Txy Diagrams", "provider": "NPTEL", "format": "VIDEO", "duration_min": 25, "difficulty": 2, "quality": 0.8, "covers": [{"topic_id": "t_vle", "depth": 2}]},
+    {"id": "reading_vle_chapter", "title": "VLE Chapter Notes", "provider": "OER", "format": "READING", "duration_min": 30, "difficulty": 2, "quality": 0.7, "covers": [{"topic_id": "t_vle", "depth": 2}]},
+    {"id": "vid_mccabe_thiele_intro", "title": "McCabe-Thiele Method Explained", "provider": "YOUTUBE_OER", "format": "VIDEO", "duration_min": 25, "difficulty": 2, "quality": 0.8, "covers": [{"topic_id": "t_mccabe_thiele", "depth": 2}]},
+    {"id": "vid_bernoulli", "title": "Bernoulli Equation Worked Examples", "provider": "YOUTUBE_OER", "format": "VIDEO", "duration_min": 20, "difficulty": 2, "quality": 0.75, "covers": [{"topic_id": "t_bernoulli", "depth": 2}]},
+    {"id": "vid_pipe_flow", "title": "Friction Factor and Moody Chart", "provider": "YOUTUBE_OER", "format": "VIDEO", "duration_min": 30, "difficulty": 3, "quality": 0.75, "covers": [{"topic_id": "t_pipe_flow", "depth": 2}]},
+    {"id": "vid_kinetics", "title": "Rate Laws and CSTR/PFR Design", "provider": "NPTEL", "format": "VIDEO", "duration_min": 30, "difficulty": 3, "quality": 0.8, "covers": [{"topic_id": "t_kinetics", "depth": 2}]},
+    {"id": "vid_conduction", "title": "Fourier's Law in Practice", "provider": "NPTEL", "format": "VIDEO", "duration_min": 25, "difficulty": 2, "quality": 0.75, "covers": [{"topic_id": "t_conduction", "depth": 2}]},
+    {"id": "vid_html_js", "title": "Build a Web Page from Scratch", "provider": "YOUTUBE_OER", "format": "VIDEO", "duration_min": 40, "difficulty": 2, "quality": 0.7, "covers": [{"topic_id": "t_html_js", "depth": 2}]},
+    {"id": "vid_system_design", "title": "System Design Basics", "provider": "YOUTUBE_OER", "format": "VIDEO", "duration_min": 45, "difficulty": 3, "quality": 0.7, "covers": [{"topic_id": "t_system_design_basics", "depth": 2}]},
+    {"id": "reading_diffusion", "title": "Fick's Law Notes", "provider": "OER", "format": "READING", "duration_min": 30, "difficulty": 2, "quality": 0.7, "covers": [{"topic_id": "t_diffusion", "depth": 2}]},
+    {"id": "vid_cfd_long", "title": "Full CFD Lecture (2 hours)", "provider": "YOUTUBE_OER", "format": "VIDEO", "duration_min": 120, "difficulty": 4, "quality": 0.7, "covers": [{"topic_id": "t_cfd", "depth": 3}]},
+    {"id": "vid_calculus_limits", "title": "Limits, Derivatives and Integrals Refresher", "provider": "NPTEL", "format": "VIDEO", "duration_min": 20, "difficulty": 1, "quality": 0.75, "intro": true, "covers": [{"topic_id": "t_calculus", "depth": 1}]},
+    {"id": "reading_calculus_series", "title": "Taylor Series and Approximations", "provider": "OCW", "format": "READING", "duration_min": 20, "difficulty": 2, "quality": 0.7, "covers": [{"topic_id": "t_calculus", "depth": 1}]},
+    {"id": "vid_probability_basics", "title": "Probability Basics: Random Variables and Distributions", "provider": "NPTEL", "format": "VIDEO", "duration_min": 20, "difficulty": 1, "quality": 0.75, "intro": true, "covers": [{"topic_id": "t_probability", "depth": 1}]},
+    {"id": "vid_matrices_intro", "title": "Matrices and Linear Systems", "provider": "OCW", "format": "VIDEO", "duration_min": 20, "difficulty": 1, "quality": 0.7, "intro": true, "covers": [{"topic_id": "t_matrices", "depth": 1}]},
+    {"id": "vid_ml_for_che", "title": "What Machine Learning Does for Chemical Engineers", "provider": "NPTEL", "format": "VIDEO", "duration_min": 20, "difficulty": 1, "quality": 0.75, "intro": true, "covers": [{"topic_id": "t_ml_che", "depth": 1}]}
+  ],
+  "practice_items": [
+    {"id": "itm_array_drills", "title": "Array Manipulation Drills", "type": "CODE", "difficulty": 1, "time_limit_s": 1200, "topic_ids": ["t_arrays"], "skills_evaluated": ["sk_dsa"]},
+    {"id": "itm_binary_tree_bfs", "title": "Level Order Traversal Problem Set", "type": "CODE", "difficulty": 3, "time_limit_s": 1800, "topic_ids": ["t_binary_trees"], "skills_evaluated": ["sk_dsa"]},
+    {"id": "itm_tree_recursion", "title": "Recursive Tree Problems", "type": "CODE", "difficulty": 3, "time_limit_s": 2400, "topic_ids": ["t_binary_trees"], "skills_evaluated": ["sk_dsa"]},
+    {"id": "itm_graph_problems", "title": "Graph Traversal Challenges", "type": "CODE", "difficulty": 3, "time_limit_s": 2700, "topic_ids": ["t_graph_algos"], "skills_evaluated": ["sk_algorithms", "sk_dsa"]},
+    {"id": "itm_dp_problems", "title": "Classic DP Problem Set", "type": "CODE", "difficulty": 3, "time_limit_s": 2700, "topic_ids": ["t_dp"], "skills_evaluated": ["sk_algorithms"]},
+    {"id": "itm_thermo_problems", "title": "Thermodynamics Cycle Problems", "type": "PROBLEM_SET", "difficulty": 2, "time_limit_s": 1800, "topic_ids": ["t_thermo_laws"], "skills_evaluated": ["sk_thermo"]},
+    {"id": "itm_vle_problems", "title": "Bubble and Dew Point Calculations", "type": "PROBLEM_SET", "difficulty": 2, "time_limit_s": 1800, "topic_ids": ["t_vle"], "skills_evaluated": ["sk_vle"]},
+    {"id": "itm_mccabe_stage_calc", "title": "Distillation Stage Calculation Practice", "type": "PROBLEM_SET", "difficulty": 3, "time_limit_s": 2400, "topic_ids": ["t_mccabe_thiele"], "skills_evaluated": ["sk_distillation"]},
+    {"id": "itm_bernoulli_problems", "title": "Bernoulli Problem Set", "type": "PROBLEM_SET", "difficulty": 2, "time_limit_s": 1800, "topic_ids": ["t_bernoulli"], "skills_evaluated": ["sk_fluid_mech"]},
+    {"id": "itm_pipe_flow_problems", "title": "Pipe Network Problems", "type": "PROBLEM_SET", "difficulty": 3, "time_limit_s": 1800, "topic_ids": ["t_pipe_flow"], "skills_evaluated": ["sk_fluid_mech"]},
+    {"id": "itm_kinetics_problems", "title": "Reactor Sizing Problems", "type": "PROBLEM_SET", "difficulty": 3, "time_limit_s": 1800, "topic_ids": ["t_kinetics"], "skills_evaluated": ["sk_reaction_eng"]},
+    {"id": "itm_conduction_problems", "title": "Composite Wall Conduction", "type": "PROBLEM_SET", "difficulty": 2, "time_limit_s": 1800, "topic_ids": ["t_conduction"], "skills_evaluated": ["sk_heat_transfer"]},
+    {"id": "itm_webpage_project", "title": "Mini-Project: Personal Portfolio Site", "type": "CODE", "difficulty": 2, "time_limit_s": 3600, "topic_ids": ["t_html_js"], "skills_evaluated": ["sk_web_dev"]},
+    {"id": "itm_calculus_problems", "title": "Calculus Drill: 10 Short Problems", "type": "PROBLEM_SET", "difficulty": 1, "time_limit_s": 1200, "topic_ids": ["t_calculus"], "skills_evaluated": ["sk_eng_math"]},
+    {"id": "itm_probability_problems", "title": "Probability Problem Set", "type": "PROBLEM_SET", "difficulty": 2, "time_limit_s": 1200, "topic_ids": ["t_probability"], "skills_evaluated": ["sk_probability", "sk_eng_math"]},
+    {"id": "itm_ml_notebook", "title": "First ML Notebook: Regression on Process Data", "type": "CODE", "difficulty": 2, "time_limit_s": 1800, "topic_ids": ["t_ml_che"], "skills_evaluated": ["sk_data_science", "sk_programming"]}
+  ],
+  "assessments": [
+    {"id": "asmt_dsa_quiz", "title": "DSA Checkpoint Quiz", "type": "QUIZ", "duration_min": 30, "difficulty": 2, "topic_ids": ["t_arrays", "t_binary_trees"], "skills_evaluated": ["sk_dsa"]},
+    {"id": "asmt_fluids_quiz", "title": "Fluid Mechanics Diagnostic", "type": "QUIZ", "duration_min": 30, "difficulty": 2, "topic_ids": ["t_bernoulli"], "skills_evaluated": ["sk_fluid_mech"]},
+    {"id": "asmt_gate_mock_1", "title": "GATE ChE Mock Test 1", "type": "MOCK_TEST", "duration_min": 120, "difficulty": 3, "topic_ids": ["t_bernoulli", "t_thermo_laws", "t_mccabe_thiele", "t_kinetics"], "skills_evaluated": ["sk_fluid_mech", "sk_thermo", "sk_distillation", "sk_reaction_eng"]}
+  ],
+  "opportunities": [
+    {"id": "opp_hackathon_feb", "title": "Campus Coding Hackathon", "kind": "HACKATHON", "date": "2027-02-27", "tags": ["software", "coding"], "duration_min": 45, "skills": ["sk_dsa"]},
+    {"id": "opp_placement_drive", "title": "Summer Placement Drive", "kind": "PLACEMENT", "date": "2027-07-15", "tags": ["placement"], "duration_min": 30, "skills": ["sk_dsa", "sk_algorithms"]},
+    {"id": "opp_gate_2028", "title": "GATE 2028 Registration", "kind": "EXAM", "date": "2027-09-30", "tags": ["gate"], "duration_min": 30, "skills": ["sk_distillation"]}
+  ]
+}

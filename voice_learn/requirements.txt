@@ -1,0 +1,5 @@
+# Speech to text (app/asr.py, used by voice_service) and the lecture-to-skill mapping (teachback/skills.py).
+litellm==1.111.0
+numpy==2.5.5
+psycopg[binary]>=3.2
+PyYAML>=6.0

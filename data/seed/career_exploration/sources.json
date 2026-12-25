@@ -1,0 +1,48 @@
+{
+  "_note": "Career exploration map for onboarding (backend/app/ingest/careers.py, migration 0006, DECISIONS D24). file: the source workbook (its file name is left as received; nothing we create carries it). sheets: sheet name -> its three column headers and the stored source label. matches: the checked output of the career-match build step (title -> career). embedding.default_model is used only while EMBEDDING_MODEL is unset; set EMBEDDING_MODEL in .env to switch, and the next embed pass re-embeds everything under the new model. search: onboarding similarity tunables (move to config/thresholds.yaml when that file lands).",
+  "file": "xls/intrest-ambition mapping/IITK_Career_Exploration_Knowledge_Base.xlsm",
+  "source_key": "career_exploration",
+  "sheets": {
+    "Career lookup": {
+      "cue": "Interest or ambition",
+      "career": "Career to explore",
+      "description": "Sample day in the role",
+      "label": "career_lookup"
+    },
+    "Campus PORs": {
+      "cue": "Campus role or activity",
+      "career": "Career to explore",
+      "description": "Typical work in the role",
+      "label": "campus_pors"
+    }
+  },
+  "matches": "data/seed/career_exploration/career_matches.json",
+  "embedding": {
+    "default_model": "openai/text-embedding-3-small",
+    "batch": 50,
+    "ollama_api_base": "http://localhost:11434",
+    "prefixes": {
+      "ollama/nomic-embed-text": {
+        "document": "search_document: ",
+        "query": "search_query: "
+      }
+    },
+    "_note_d61": "D61: the stored vectors are openai/text-embedding-3-small at 768 dimensions (copied from Supabase), queried through OpenRouter (EMBEDDING_API_BASE, default below; key EMBEDDING_API_KEY in .env). ollama/nomic-embed-text stays usable by setting EMBEDDING_MODEL.",
+    "dimensions": {
+      "openai/text-embedding-3-small": 768
+    },
+    "api_bases": {
+      "openai/text-embedding-3-small": "https://openrouter.ai/api/v1"
+    },
+    "litellm_models": {
+      "openai/text-embedding-3-small": "openai/openai/text-embedding-3-small"
+    }
+  },
+  "search": {
+    "top_signals": 30,
+    "top_careers": 5,
+    "extra_hit_bonus": 0.03,
+    "max_bonus_hits": 3,
+    "min_score": 0.0
+  }
+}

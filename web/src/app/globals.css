@@ -1,0 +1,432 @@
+@import "tailwindcss";
+@import "./dark.css";
+
+/* Source Sans 3 (variable, SIL Open Font License), served from public/fonts so no remote fetch is needed. */
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("/fonts/SourceSans3VF.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Content shown only when the main sidebar is wide (chosen open, or no choice on a wide screen). */
+@custom-variant wide {
+  nav[data-sidebar="open"] & { @slot; }
+  @media (min-width: 1180px) { html:not([data-text-size="small"], [data-text-size="large"]) nav[data-sidebar="auto"] & { @slot; } }
+  @media (min-width: 1062px) { html[data-text-size="small"] nav[data-sidebar="auto"] & { @slot; } }
+  @media (min-width: 1298px) { html[data-text-size="large"] nav[data-sidebar="auto"] & { @slot; } }
+}
+
+/* The same widths, for the sidebar element itself. */
+@custom-variant wide-self {
+  &[data-sidebar="open"] { @slot; }
+  @media (min-width: 1180px) { html:not([data-text-size="small"], [data-text-size="large"]) &[data-sidebar="auto"] { @slot; } }
+  @media (min-width: 1062px) { html[data-text-size="small"] &[data-sidebar="auto"] { @slot; } }
+  @media (min-width: 1298px) { html[data-text-size="large"] &[data-sidebar="auto"] { @slot; } }
+}
+
+/* Text size zooms the page (below), but media queries still measure the real window. These replace Tailwind's
+ * breakpoints so each one moves by the same factor (0.9 small, 1.1 large) and the layout changes where the
+ * zoomed content actually needs it. Without this, Large on a 1440px screen laid out like a 1440px page at 1309px. */
+@custom-variant sm {
+  @media (width >= 640px) { html:not([data-text-size="small"], [data-text-size="large"]) & { @slot; } }
+  @media (width >= 576px) { html[data-text-size="small"] & { @slot; } }
+  @media (width >= 704px) { html[data-text-size="large"] & { @slot; } }
+}
+@custom-variant md {
+  @media (width >= 768px) { html:not([data-text-size="small"], [data-text-size="large"]) & { @slot; } }
+  @media (width >= 691px) { html[data-text-size="small"] & { @slot; } }
+  @media (width >= 845px) { html[data-text-size="large"] & { @slot; } }
+}
+@custom-variant lg {
+  @media (width >= 1024px) { html:not([data-text-size="small"], [data-text-size="large"]) & { @slot; } }
+  @media (width >= 922px) { html[data-text-size="small"] & { @slot; } }
+  @media (width >= 1126px) { html[data-text-size="large"] & { @slot; } }
+}
+@custom-variant xl {
+  @media (width >= 1280px) { html:not([data-text-size="small"], [data-text-size="large"]) & { @slot; } }
+  @media (width >= 1152px) { html[data-text-size="small"] & { @slot; } }
+  @media (width >= 1408px) { html[data-text-size="large"] & { @slot; } }
+}
+
+/* Tokens taken from docs/design/01-04 (Spectrum 2 greys as used on the screens). */
+@theme {
+  --color-ink: #131313;
+  --color-text: #292929;
+  --color-sub: #505050;
+  --color-muted: #6b6b6b;
+  --color-faint: #8f8f8f;
+  --color-dots: #bdbdbd;
+  --color-disabled: #c6c6c6;
+  --color-line-strong: #dadada;
+  --color-line: #e1e1e1;
+  --color-hover: #e9e9e9;
+  --color-fill: #f3f3f3;
+  --color-page: #f8f8f8;
+  --color-surface: #ffffff;
+  --color-accent: #3b63fb;
+  /* Data colours from the colour design. -ink is for text and icons, -soft for fills behind them. */
+  --color-brand: #eb1000;
+  --color-teal: #3fa89b;
+  --color-teal-ink: #1f6b61;
+  --color-teal-soft: #e3f3f0;
+  --color-violet: #7479dd;
+  --color-violet-ink: #4e53be;
+  --color-violet-soft: #ecedfb;
+  --color-cyan: #5cc8c2;
+  --color-cyan-ink: #1f8e88;
+  --color-cyan-soft: #e2f5f4;
+  --color-orange: #f2a35c;
+  --color-orange-ink: #c06f22;
+  --color-orange-soft: #fef0dc;
+  --color-pink: #e487ae;
+  --color-pink-ink: #b84a7a;
+  --color-pink-soft: #fbeaf1;
+  --color-purple: #ae84e6;
+  --color-purple-ink: #8452c7;
+  --color-purple-soft: #f2eafc;
+  --color-red: #d31510;
+  --color-red-soft: #fdecec;
+  --color-blue-ink: #2b6cb8;
+  --color-blue-soft: #e8f2fe;
+  /* Local fonts only (no remote font fetch at build or run time, CLAUDE.md section 2). */
+  --font-sans: "Source Sans 3", "Source Sans Pro", adobe-clean, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Settings > Experience > Theme. Dark swaps the colour tokens above; the choice is set on <html> before first paint
+ * (components/appearance.tsx). Colours written straight into components get their dark versions in dark.css. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ink: #f4f4f4;
+  --color-text: #e6e6e6;
+  --color-sub: #b8b8b8;
+  --color-muted: #9c9c9c;
+  --color-faint: #808080;
+  --color-dots: #4d4d4d;
+  --color-disabled: #4f4f4f;
+  --color-line-strong: #454545;
+  --color-line: #383838;
+  --color-hover: #333333;
+  --color-fill: #2a2a2a;
+  --color-page: #141414;
+  --color-surface: #1c1c1c;
+  --color-accent: #7c9bff;
+  --color-brand: #ff4b3e;
+  --color-teal: #4fbfb1;
+  --color-teal-ink: #86dacd;
+  --color-teal-soft: #1f3a36;
+  --color-violet: #8d91ee;
+  --color-violet-ink: #a9acf7;
+  --color-violet-soft: #2a2b4b;
+  --color-cyan: #5cc8c2;
+  --color-cyan-ink: #7ddad4;
+  --color-cyan-soft: #1d3b3a;
+  --color-orange: #f2a35c;
+  --color-orange-ink: #f6bb7e;
+  --color-orange-soft: #46341c;
+  --color-pink: #e487ae;
+  --color-pink-ink: #f2a6c6;
+  --color-pink-soft: #482437;
+  --color-purple: #ae84e6;
+  --color-purple-ink: #cca9f6;
+  --color-purple-soft: #35284d;
+  --color-red: #ff6a5f;
+  --color-red-soft: #4a2220;
+  --color-blue-ink: #93c0f4;
+  --color-blue-soft: #1f3550;
+}
+
+/* "ink" and "text" turn light in dark mode, so the black buttons (bg-ink text-white) become light buttons with dark
+ * text. White itself stays white: it is also the text colour on the blue, red and green buttons. */
+html[data-theme="dark"] :is(.bg-ink, .bg-text, .hover\:bg-ink:hover, .hover\:bg-text:hover) { color: var(--color-page); }
+html[data-theme="dark"] :is(.bg-ink, .bg-text) .text-white { color: inherit; }
+/* White panels (solid, or see-through over the gradient banners) become the dark surface. */
+html[data-theme="dark"] .bg-white, html[data-theme="dark"] .hover\:bg-white:hover { background-color: var(--color-surface); }
+html[data-theme="dark"] :is(.border-white\/90, .border-white\/10) { border-color: var(--color-line); }
+html[data-theme="dark"] .bg-white\/15 { background-color: color-mix(in oklab, var(--color-surface) 15%, transparent); }
+html[data-theme="dark"] .bg-white\/25 { background-color: color-mix(in oklab, var(--color-surface) 25%, transparent); }
+html[data-theme="dark"] .bg-white\/60 { background-color: color-mix(in oklab, var(--color-surface) 60%, transparent); }
+html[data-theme="dark"] .bg-white\/75 { background-color: color-mix(in oklab, var(--color-surface) 75%, transparent); }
+html[data-theme="dark"] .bg-white\/80 { background-color: color-mix(in oklab, var(--color-surface) 80%, transparent); }
+html[data-theme="dark"] .bg-white\/85 { background-color: color-mix(in oklab, var(--color-surface) 85%, transparent); }
+html[data-theme="dark"] .bg-white\/90 { background-color: color-mix(in oklab, var(--color-surface) 90%, transparent); }
+html[data-theme="dark"] .bg-white\/95 { background-color: color-mix(in oklab, var(--color-surface) 95%, transparent); }
+
+/* Settings > Experience > Text size. Zoom scales px and rem sizes together; the page height is divided back so the
+ * app still fills exactly one screen. */
+:root { --screen-h: 100dvh; }
+html[data-text-size="small"] { zoom: 0.9; --screen-h: calc(100dvh / 0.9); }
+html[data-text-size="large"] { zoom: 1.1; --screen-h: calc(100dvh / 1.1); }
+html[data-text-size] .min-h-dvh { min-height: var(--screen-h); }
+
+body {
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+button:not(:disabled), [role="button"] { cursor: pointer; }
+
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+/* Text fields sit inside their own pill or box: no ring is drawn around the bare field (the caret shows focus).
+   Buttons, links, chips and other controls keep the ring above for keyboard users. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):focus-visible,
+textarea:focus-visible, select:focus-visible { outline: none; }
+
+/* Every slider: a thick rounded bar with a tall rectangular handle. Colour it with a text class; sliderFill()
+ * (components/ui/slider-fill.ts) sets --fill, the share of the bar left of the handle. */
+.slider { appearance: none; background: transparent; cursor: pointer; }
+.slider:disabled { cursor: default; opacity: 0.5; }
+.slider::-webkit-slider-runnable-track { height: 12px; border-radius: 6px; background: linear-gradient(90deg, currentColor var(--fill), var(--color-fill) var(--fill)); box-shadow: inset 0 0 0 1px var(--color-line-strong); }
+.slider::-webkit-slider-thumb { appearance: none; width: 14px; height: 28px; margin-top: -8px; border: 3px solid currentColor; border-radius: 5px; background: var(--color-surface); box-shadow: 0 2px 6px rgb(0 0 0 / 0.25); }
+.slider::-moz-range-track { height: 12px; border-radius: 6px; background: var(--color-fill); box-shadow: inset 0 0 0 1px var(--color-line-strong); }
+.slider::-moz-range-progress { height: 12px; border-radius: 6px; background: currentColor; }
+.slider::-moz-range-thumb { box-sizing: border-box; width: 14px; height: 28px; border: 3px solid currentColor; border-radius: 5px; background: var(--color-surface); box-shadow: 0 2px 6px rgb(0 0 0 / 0.25); }
+
+/* Bar patterns shared by the dashboard and timeline Gantt charts. */
+@utility bar-stripes {
+  background-image: repeating-linear-gradient(90deg, #e1e1e1 0 3px, #ffffff 3px 6px);
+}
+@utility bar-dots {
+  background-image: radial-gradient(#bdbdbd 1.2px, transparent 1.3px);
+  background-size: 5px 5px;
+}
+
+/*
+ * Hover and press feedback for the whole app, kept in one place.
+ * Unlayered on purpose so it wins over transition utilities. Opt out with data-no-motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  :is(a, button, [role="button"], [data-app] section) {
+    transition-property: color, background-color, border-color, box-shadow, transform, scale, filter, opacity;
+    transition-duration: 0.16s;
+    transition-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  @media (hover: hover) {
+    /* Clickable cards lift off the page. */
+    :is(a, button, [role="button"]):is([class*="rounded-xl"], [class*="rounded-2xl"], [class*="rounded-[14px]"]):not(:disabled, [data-no-motion]):hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgb(0 0 0 / 0.11);
+    }
+    /* Pill buttons lift a little. */
+    :is(a, button)[class*="rounded-full"]:not(:disabled, [role="tab"], [data-no-motion]):hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgb(0 0 0 / 0.13);
+    }
+    /* Folder-shaped tiles are drawn with SVG, so they need a shape-following shadow. */
+    [data-lift="folder"]:hover {
+      transform: translateY(-4px);
+      filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.14));
+    }
+    /* Panels show their edge when the pointer is over them. */
+    [data-app] section[class*="rounded-2xl"]:hover {
+      border-color: var(--color-disabled);
+      box-shadow: 0 6px 24px rgb(0 0 0 / 0.07);
+    }
+    [data-app] tbody tr:hover { background-color: var(--color-page); }
+    nav a:hover [data-nav-icon] { transform: scale(1.18); }
+  }
+
+  [data-nav-icon] { transition: transform 0.16s ease; }
+  :is(button, [role="button"], a[class*="rounded"]):not(:disabled, [data-no-motion]):active { scale: 0.97; }
+
+  @keyframes slide-in { from { transform: translateX(40px); opacity: 0; } }
+  @keyframes rise { from { transform: translateY(10px); opacity: 0; } }
+  aside[role="dialog"] { animation: slide-in 0.22s cubic-bezier(0.2, 0.7, 0.3, 1); }
+  [data-toast] { animation: rise 0.18s ease-out; }
+}
+
+/*
+ * Motion kit (docs/ui-motion-ideas.html). One curve, 150 to 400 ms, transform and opacity only.
+ * Keyframes name only the start, so the end state is the real content and reduce-motion (below) loses nothing.
+ * Classes: .rise (children rise in order), .fade-in, .grow-x (bars), .sweep (skeleton shine), .now-marker,
+ * .pop, .shake, .tick-draw, .dots (typing), .link-draw, .flip-*.
+ */
+:root { --ease: cubic-bezier(0.2, 0.7, 0.3, 1); }
+/* The page colour as an RGB triple, for the gradient banners that fade into the page (hero, page headers). */
+:root { --fade-rgb: 248 248 248; }
+html[data-theme="dark"] { --fade-rgb: 20 20 20; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise-in { from { transform: translateY(12px); opacity: 0; } }
+  @keyframes fade-in { from { opacity: 0; } }
+  @keyframes grow-x { from { transform: scaleX(0); } }
+  @keyframes pop { 0% { transform: scale(0.4); opacity: 0; } 60% { transform: scale(1.2); opacity: 1; } 100% { transform: scale(1); } }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+  @keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+  @keyframes now-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgb(19 19 19 / 0.28); } 60% { box-shadow: 0 0 0 7px rgb(19 19 19 / 0); } }
+  @keyframes glide-in { from { transform: translateX(-24px); opacity: 0; } }
+  @keyframes dot-bounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.45; } 40% { transform: translateY(-4px); opacity: 1; } }
+  @keyframes ring-pulse { from { box-shadow: 0 0 0 0 rgb(63 168 155 / 0.45); } to { box-shadow: 0 0 0 10px rgb(63 168 155 / 0); } }
+  @keyframes bump { 40% { transform: scale(1.18); } }
+  @keyframes drain { to { transform: scaleX(0); } }
+  @keyframes draw { from { stroke-dashoffset: 24; } }
+  @keyframes ring-arc { from { stroke-dashoffset: var(--c); } }
+  .ring-arc { animation: ring-arc 0.9s var(--ease) backwards; }
+
+  /* 1. A page opens in order: header first, then the blocks about a tenth of a second apart. */
+  .rise > * { animation: rise-in 0.45s var(--ease) backwards; }
+  .rise > :nth-child(2) { animation-delay: 70ms; }
+  .rise > :nth-child(3) { animation-delay: 140ms; }
+  .rise > :nth-child(4) { animation-delay: 210ms; }
+  .rise > :nth-child(5) { animation-delay: 280ms; }
+  .rise > :nth-child(6) { animation-delay: 350ms; }
+  .rise > :nth-child(7) { animation-delay: 420ms; }
+  .rise > :nth-child(8) { animation-delay: 490ms; }
+  .rise > :nth-child(9) { animation-delay: 560ms; }
+  .rise > :nth-child(10) { animation-delay: 630ms; }
+  .rise > :nth-child(11) { animation-delay: 700ms; }
+  html[data-seen] .rise > * { animation: none; }
+
+  /* 2. Loaded content fades in; loading blocks get a soft light sweep. */
+  .fade-in { animation: fade-in 0.4s var(--ease) backwards; }
+  .sweep { position: relative; overflow: hidden; }
+  .sweep::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.65), transparent); animation: shimmer 1.4s ease-in-out infinite; }
+
+  /* 4, 5. Bars and gantt bars grow out from the left; set --d on the element for the stagger. */
+  .grow-x { transform-origin: left center; animation: grow-x 0.7s var(--ease) backwards; animation-delay: var(--d, 0ms); }
+  .now-marker { animation: glide-in 0.6s var(--ease) backwards 0.5s; }
+  .now-marker-pulse { animation: now-pulse 2.4s ease-out infinite 1.2s; }
+
+  /* 8. "Open" gets a line that draws under it when the card is hovered. */
+  .link-draw { background: linear-gradient(currentColor, currentColor) left bottom / 0% 1.5px no-repeat; transition: background-size 0.25s var(--ease); }
+  :is(a, button, [role="button"], .group):hover .link-draw, .link-draw:hover { background-size: 100% 1.5px; }
+  .nudge-x { transition: transform 0.2s var(--ease); }
+  :is(a, button, [role="button"], .group):hover .nudge-x { transform: translateX(3px); }
+
+  /* 9, 10, 12. Feedback. */
+  .dots > span { animation: dot-bounce 1s ease-in-out infinite; }
+  .dots > span:nth-child(2) { animation-delay: 0.15s; }
+  .dots > span:nth-child(3) { animation-delay: 0.3s; }
+  .pop { animation: pop 0.4s var(--ease); }
+  .shake { animation: shake 0.4s ease-in-out; }
+  .ring-pulse { animation: ring-pulse 0.6s ease-out; }
+  .bump { animation: bump 0.3s var(--ease); }
+  .tick-draw path { stroke-dasharray: 24; animation: draw 0.35s var(--ease) backwards 0.05s; }
+  .drain { transform-origin: left center; animation: drain var(--life, 5000ms) linear forwards; }
+
+  /* Buddy at work. Words rise in, the light sweeps across the status, the orb ring turns, new words sharpen from a blur. */
+  @keyframes word-in { from { transform: translateY(6px); opacity: 0; } }
+  @keyframes sheen { to { background-position: 0 0; } }
+  @keyframes soft-in { from { opacity: 0; filter: blur(5px); transform: translateY(3px); } }
+  @keyframes spin-ring { to { transform: rotate(360deg); } }
+  @keyframes amber { 50% { opacity: 0.35; } }
+  @keyframes eq-bar { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+  @keyframes mic-live { from { box-shadow: 0 0 0 0 rgb(19 19 19 / 0.35); } to { box-shadow: 0 0 0 10px rgb(19 19 19 / 0); } }
+  .word-in { animation: word-in 0.35s var(--ease) backwards; }
+  .shimmer-text { color: transparent; background: linear-gradient(90deg, #767676 0 35%, var(--color-ink) 50%, #767676 65% 100%) 100% 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; animation: sheen 2s linear infinite; }
+  .shimmer-text.is-slow { background-image: linear-gradient(90deg, #a8651b 0 35%, #5e3606 50%, #a8651b 65% 100%); }
+  .shimmer-text.word-in { animation: word-in 0.35s var(--ease) backwards, sheen 2s linear infinite; }
+  .soft-word { animation: soft-in 0.5s var(--ease) backwards; }
+  .spark-ring { animation: spin-ring 1s linear infinite; }
+  .buddy-orb-ring { animation: spin-ring 5s linear infinite; }
+  [data-orb="thinking"] .buddy-orb-ring { animation-duration: 0.9s; }
+  [data-orb="waiting"] .buddy-orb-ring { animation-duration: 12s; }
+  .amber-pulse { animation: amber 1.6s ease-in-out infinite; }
+  .eq-bars[data-on="true"] > i { animation: eq-bar 0.9s ease-in-out infinite; }
+  .eq-bars[data-on="true"] > i:nth-child(2n) { animation-duration: 0.7s; animation-delay: -0.2s; }
+  .eq-bars[data-on="true"] > i:nth-child(3n) { animation-duration: 1.1s; animation-delay: -0.5s; }
+  .mic-live { animation: mic-live 1.4s ease-out infinite; }
+  .send-gen::after { animation: spin-ring 0.9s linear infinite; }
+}
+
+/* 11. A flashcard turns over. Layout only, so it holds with reduce-motion too (the turn just jumps). */
+.flip-scene { perspective: 900px; }
+.flip-card { position: relative; transform-style: preserve-3d; transition: transform 0.55s var(--ease), box-shadow 0.55s var(--ease); }
+.flip-card[data-flipped="true"] { transform: rotateY(180deg); }
+.flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); }
+
+/* Buddy at work (docs/ui-motion-ideas.html, ideas 18 to 26). The looks are static, so reduce-motion keeps the meaning;
+ * the moving parts are in the motion block above. */
+.shimmer-text { color: var(--color-sub); }
+.shimmer-text.is-slow { color: var(--color-orange-ink); }
+.spark-ring { width: 16px; height: 16px; border-radius: 50%; background: conic-gradient(#4a43e0, #7c4dff, #d9509c, #ff8a4c, #4a43e0); -webkit-mask: radial-gradient(farthest-side, transparent 55%, #000 58%); mask: radial-gradient(farthest-side, transparent 55%, #000 58%); }
+.buddy-orb-ring { border-radius: 50%; background: conic-gradient(#4a43e0, #7c4dff, #d9509c, #ff8a4c, #4a43e0); -webkit-mask: radial-gradient(farthest-side, transparent 70%, #000 73%); mask: radial-gradient(farthest-side, transparent 70%, #000 73%); }
+.buddy-orb-core { border-radius: 50%; background: radial-gradient(circle at 32% 26%, #fff 0, rgb(255 255 255 / 0) 32%), radial-gradient(circle at 72% 78%, #ff8a4c 0, rgb(255 138 76 / 0) 60%), linear-gradient(145deg, #4a43e0, #7c4dff 60%, #d9509c); }
+.eq-bars > i { display: block; width: 3px; height: 100%; border-radius: 2px; background: var(--color-accent); transform: scaleY(0.4); }
+.send-gen { position: relative; }
+.send-gen::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid transparent; border-top-color: var(--color-accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* 14. Flowing banner: blurred glows that only move (transform), so the gradient itself is never repainted. */
+.flow-blob { position: absolute; border-radius: 9999px; filter: blur(34px); will-change: transform; }
+.flow-b1 { left: -70px; top: -80px; width: 270px; height: 250px; background: #ae84e6; opacity: 0.5; }
+.flow-b2 { right: -60px; top: -60px; width: 250px; height: 230px; background: #ee9c4e; opacity: 0.45; }
+.flow-b3 { left: 36%; bottom: -100px; width: 230px; height: 190px; background: #ee7f9e; opacity: 0.4; }
+@media (prefers-reduced-motion: no-preference) {
+  .flow-b1 { animation: flow-1 8s ease-in-out infinite alternate; }
+  .flow-b2 { animation: flow-2 10s ease-in-out infinite alternate; }
+  .flow-b3 { animation: flow-3 7s ease-in-out infinite alternate; }
+  @keyframes flow-1 { to { transform: translate(240px, 70px) scale(1.18); } }
+  @keyframes flow-2 { to { transform: translate(-260px, 60px) scale(1.12); } }
+  @keyframes flow-3 { to { transform: translate(-170px, -60px) scale(1.25); } }
+}
+
+/* 15. Buddy comes alive: the big orb on the voice screen. */
+.live-orb > span { position: absolute; border-radius: 9999px; }
+.live-glow { inset: -22px; background: radial-gradient(circle, rgb(124 77 255 / 0.35), transparent 65%); }
+.live-ring {
+  inset: -6px; opacity: 0.9;
+  background: conic-gradient(from 0deg, #4a43e0, #7c4dff, #d9509c, #ff8a4c, #4a43e0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px));
+}
+.live-core {
+  inset: 6px;
+  background: radial-gradient(circle at 32% 26%, rgb(255 255 255 / 0.95) 0, rgb(255 255 255 / 0) 30%), radial-gradient(circle at 72% 78%, #ff8a4c 0, rgb(255 138 76 / 0) 55%), radial-gradient(circle at 28% 72%, #d9509c 0, rgb(217 80 156 / 0) 55%), linear-gradient(145deg, #4a43e0, #7c4dff);
+}
+.live-wave { inset: 6px; box-shadow: 0 0 0 1.5px rgb(74 67 224 / 0.4); opacity: 0; }
+.live-eyes {
+  left: 50%; top: 48%; display: flex; gap: 17px; border-radius: 0 !important;
+  transform: translate(-50%, -50%) translate(var(--ex, 0px), var(--ey, 0px));
+  transition: transform 0.25s var(--ease, ease);
+}
+.live-eyes i { display: block; width: 11px; height: 16px; border-radius: 7px; background: #fff; }
+.live-orb[data-s="thinking"] { --ey: -6px; }
+@media (prefers-reduced-motion: no-preference) {
+  .live-glow { animation: live-glow 4s ease-in-out infinite; }
+  .live-ring { animation: spin-ring 16s linear infinite; }
+  .live-core { animation: live-breathe 4s ease-in-out infinite; }
+  .live-eyes i { animation: live-blink 5.5s infinite; }
+  .live-orb[data-s="listening"] .live-wave { animation: live-wave 2s cubic-bezier(0.15, 0.6, 0.3, 1) infinite; }
+  .live-orb[data-s="thinking"] .live-ring, .live-orb[data-s="thinking"] .live-core { animation-duration: 1.4s; }
+  @keyframes live-glow { 50% { opacity: 0.55; transform: scale(1.08); } }
+  @keyframes live-breathe { 50% { transform: scale(1.045); } }
+  @keyframes live-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.08); } }
+  @keyframes live-wave { 0% { opacity: 0.8; transform: scale(1); } 100% { opacity: 0; transform: scale(2.2); } }
+}
+
+/* The top-bar Ask Buddy pill arrives on every new page: it rises in, a soft ring pings once, the sparkle spins into place. */
+@media (prefers-reduced-motion: no-preference) {
+  .ask-pill-in { animation: ask-pill-in 0.5s var(--ease, ease) backwards, ask-pill-ping 1.1s ease-out 0.35s 1 backwards; }
+  .ask-pill-spark { animation: ask-spark 0.7s var(--ease, ease) 0.15s backwards; }
+  @keyframes ask-pill-in { from { opacity: 0; transform: translateY(-10px) scale(0.92); filter: blur(4px); } }
+  @keyframes ask-pill-ping { 0% { box-shadow: 0 0 0 0 rgb(124 77 255 / 0.35); } 100% { box-shadow: 0 0 0 14px rgb(124 77 255 / 0); } }
+  @keyframes ask-spark { from { opacity: 0; transform: rotate(-120deg) scale(0.3); } 60% { transform: rotate(15deg) scale(1.25); } }
+}
+
+/* Main goal gauge: after the bars fill, a soft light keeps travelling along the lit ones. */
+@media (prefers-reduced-motion: no-preference) {
+  .gauge-live { animation: gauge-wave 2.8s ease-in-out infinite; animation-delay: calc(var(--i) * 110ms); }
+  @keyframes gauge-wave { 0%, 40%, 100% { filter: none; } 20% { filter: brightness(1.45); } }
+}
+
+/* A pulsing halo on the "Add class schedule" button, until every course has a class time. */
+.class-glow { box-shadow: 0 0 0 3px rgb(59 99 251 / 0.22), 0 0 14px rgb(59 99 251 / 0.45); }
+@media (prefers-reduced-motion: no-preference) {
+  .class-glow { animation: class-glow 1.8s ease-in-out infinite; }
+  @keyframes class-glow { 50% { box-shadow: 0 0 0 7px rgb(59 99 251 / 0.08), 0 0 24px rgb(59 99 251 / 0.7); } }
+}
+
+/* The wait line's emphasis rises and falls (0.4 to full and back) while Buddy works, so a long wait still reads as
+   moving. On the line's container, so each new line's word-in still plays; reduce-motion keeps it steady. */
+@media (prefers-reduced-motion: no-preference) {
+  .thinking-pulse { animation: thinking-pulse 2.4s ease-in-out infinite alternate; }
+  @keyframes thinking-pulse { from { opacity: 0.4; } to { opacity: 1; } }
+}

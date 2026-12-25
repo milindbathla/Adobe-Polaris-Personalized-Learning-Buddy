@@ -1,0 +1,109 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+out/
+.venv/
+# assessment service JSON store: real student records and generated items (keep out of git)
+assessment_agent/data/
+*.tmp
+# orchestrator runtime data: persona / semantic / episodic memory, chat turns, audit (real student data)
+orchestrator/data/
+unit_tests/
+engine_gaps.md
+qna.md
+xls/
+files (2).zip
+db_access/
+# simulation run logs (python -m simulation.run); only a chosen run's reports/ are committed, with git add -f
+simulation_runs/
+# app runtime files (calendars of students created at runtime; reset from the persona samples, D60)
+data/runtime/
+
+# single-turn tool-routing eval harness and its outputs (local testing only)
+tool_eval/
+
+# Personal to-do board (localhost:4300): the app, its notes and screenshots stay local
+docs/todo/
+
+# local database backups (pg_dump zips)
+/backups/
+
+# per-turn debug log (orchestrator/kernel/turn_log.py, ORCH_TURN_LOG)
+logs/
+# per-student write locks of the JSON calendar
+**/students/*/.lock
+.idea/
+
+# Local JSON reports written by the three test suites
+/calander object/test_results/*.json
+/orchestrator/test_results/*.json
+/recommendation_system/test_results/*.json
+
+# Local packaging, reports and scratch files
+/build/
+/dist/
+node_modules/
+.next/
+*.tsbuildinfo
+*.log
+*.bak
+*.swp
+*~
+/junit.xml
+/coverage.xml
+
+# Private transfers and database backups
+/data/incoming/
+/data/export/
+*.dump
+*.sql.gz
+*.pgdump
+
+# Machine credentials, private datasets and local runtime files
+*.pem
+*.key
+*.p12
+*.pfx
+*.sec
+.pgpass
+pgpass.conf
+.npmrc
+credentials.json
+secrets.json
+secrets/
+*.env
+*.env.local
+*.sqlite*
+*.db
+*.backup
+*.dmp
+*.sql.bak
+*.sql.zip
+/dumps/
+/pgdata/
+/data/student_state/
+/data/students/
+/student_data/
+**/data/students/
+**/data/runtime/
+.cache/
+.tmp/
+tmp/
+*.temp
+*.out
+*.err
+*.pid
+api_keys.json
+api-keys.json
+*.sql
+!**/migrations/*.sql

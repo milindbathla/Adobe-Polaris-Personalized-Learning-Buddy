@@ -1,0 +1,204 @@
+/* Dark-mode versions of the colours written straight into components (bg-[#e9eeff], text-[#222], ...). Light mode
+ * is untouched: every rule needs html[data-theme="dark"]. Light pastel backgrounds become the matching dark tinted
+ * surface, dark text the matching light text colour, light borders the dark lines. Mid-tone colours (the blue, red and
+ * green buttons with white text) read the same in both themes and are not listed. Generated from the class names in
+ * src by a one-off script; add a line here when a new hard-coded light colour shows up in dark mode. */
+html[data-theme="dark"] .border-\[\#e6e6e6\] { border-color: var(--color-line); }
+html[data-theme="dark"] .text-\[\#2c4bd9\] { color: var(--color-blue-ink); }
+html[data-theme="dark"] .bg-\[\#e9eeff\] { background-color: var(--color-blue-soft); }
+html[data-theme="dark"] .border-\[\#ededed\] { border-color: var(--color-line); }
+html[data-theme="dark"] .bg-\[\#ebebeb\] { background-color: var(--color-hover); }
+html[data-theme="dark"] .border-\[\#EDEDED\] { border-color: var(--color-line); }
+html[data-theme="dark"] .text-\[\#b42318\] { color: var(--color-red); }
+html[data-theme="dark"] .text-\[\#222\] { color: var(--color-ink); }
+html[data-theme="dark"] .bg-\[\#e3f1ef\] { background-color: var(--color-teal-soft); }
+html[data-theme="dark"] .hover\:bg-\[\#ebebeb\]:hover { background-color: var(--color-hover); }
+html[data-theme="dark"] .text-\[\#0b5e4c\] { color: var(--color-teal-ink); }
+html[data-theme="dark"] .bg-\[\#fbedec\] { background-color: var(--color-red-soft); }
+html[data-theme="dark"] .bg-\[\#fff5f3\] { background-color: var(--color-red-soft); }
+html[data-theme="dark"] .text-\[\#d73220\] { color: var(--color-red); }
+html[data-theme="dark"] .text-\[\#8a4a0f\] { color: var(--color-orange-ink); }
+html[data-theme="dark"] .border-\[\#e9e9e9\] { border-color: var(--color-line); }
+html[data-theme="dark"] .border-\[\#ddeeeb\] { border-color: color-mix(in oklab, var(--color-teal) 40%, transparent); }
+html[data-theme="dark"] .bg-\[\#f0f8f7\] { background-color: var(--color-teal-soft); }
+html[data-theme="dark"] .border-\[\#F0F0F0\] { border-color: var(--color-line); }
+html[data-theme="dark"] .bg-\[\#eef2ff\] { background-color: var(--color-blue-soft); }
+html[data-theme="dark"] .border-\[\#fecaca\] { border-color: color-mix(in oklab, var(--color-red) 40%, transparent); }
+html[data-theme="dark"] .border-\[\#c9d6ff\] { border-color: color-mix(in oklab, var(--color-accent) 40%, transparent); }
+html[data-theme="dark"] .focus-within\:border-\[\#c9d6ff\]:focus-within { border-color: color-mix(in oklab, var(--color-accent) 40%, transparent); }
+html[data-theme="dark"] .text-\[\#6f34ad\] { color: var(--color-purple-ink); }
+html[data-theme="dark"] .border-\[\#dadada\] { border-color: var(--color-line-strong); }
+html[data-theme="dark"] .bg-\[\#e3f6f1\] { background-color: var(--color-teal-soft); }
+html[data-theme="dark"] .bg-\[\#f5f7ff\] { background-color: var(--color-blue-soft); }
+html[data-theme="dark"] .bg-\[\#9a9bab\] { background-color: #5c5d70; }
+html[data-theme="dark"] .bg-\[\#4a4b5c\] { background-color: #8c8da0; }
+html[data-theme="dark"] .border-\[\#e9eeff\] { border-color: color-mix(in oklab, var(--color-accent) 40%, transparent); }
+html[data-theme="dark"] .hover\:bg-\[\#dce4ff\]:hover { background-color: var(--color-blue-soft); }
+html[data-theme="dark"] .group:hover .group-hover\:bg-\[\#e9eeff\] { background-color: var(--color-blue-soft); }
+html[data-theme="dark"] .border-\[\#bfe3de\] { border-color: color-mix(in oklab, var(--color-teal) 40%, transparent); }
+html[data-theme="dark"] .text-\[\#2c7f75\] { color: var(--color-teal-ink); }
+html[data-theme="dark"] .bg-\[\#dcefec\] { background-color: var(--color-teal-soft); }
+html[data-theme="dark"] .border-\[\#CFCFCF\] { border-color: var(--color-line-strong); }
+html[data-theme="dark"] .border-\[\#f0dcd6\] { border-color: color-mix(in oklab, var(--color-red) 40%, transparent); }
+html[data-theme="dark"] .hover\:bg-\[\#fbedec\]:hover { background-color: var(--color-red-soft); }
+html[data-theme="dark"] .text-\[\#912018\] { color: var(--color-red); }
+html[data-theme="dark"] .text-\[\#245c9e\] { color: var(--color-blue-ink); }
+html[data-theme="dark"] .bg-\[\#fff7ed\] { background-color: var(--color-orange-soft); }
+html[data-theme="dark"] .text-\[\#9a3412\] { color: var(--color-orange-ink); }
+html[data-theme="dark"] .text-\[\#6e6e6e\] { color: var(--color-text); }
+html[data-theme="dark"] .hover\:bg-\[\#e4e4e4\]:hover { background-color: var(--color-hover); }
+html[data-theme="dark"] .text-\[\#c9252d\] { color: var(--color-red); }
+html[data-theme="dark"] .border-\[\#efefef\] { border-color: var(--color-line); }
+html[data-theme="dark"] .hover\:bg-\[\#e6e6e6\]:hover { background-color: var(--color-hover); }
+html[data-theme="dark"] .bg-\[\#f3eafc\] { background-color: var(--color-purple-soft); }
+html[data-theme="dark"] .hover\:bg-\[\#dedede\]:hover { background-color: var(--color-hover); }
+html[data-theme="dark"] .bg-\[\#c2c3c7\] { background-color: var(--color-page); }
+html[data-theme="dark"] .from-\[\#fce3cb\] { --tw-gradient-from: var(--color-orange-soft); }
+html[data-theme="dark"] .via-\[\#fef1e3\] { --tw-gradient-via: var(--color-orange-soft); }
+html[data-theme="dark"] .to-\[\#fbe4ea\] { --tw-gradient-to: var(--color-pink-soft); }
+html[data-theme="dark"] .bg-\[\#fef1e3\] { background-color: var(--color-orange-soft); }
+html[data-theme="dark"] .from-\[\#d9f1ea\] { --tw-gradient-from: var(--color-teal-soft); }
+html[data-theme="dark"] .via-\[\#eef7ee\] { --tw-gradient-via: var(--color-teal-soft); }
+html[data-theme="dark"] .to-\[\#fef1e3\] { --tw-gradient-to: var(--color-orange-soft); }
+html[data-theme="dark"] .from-\[\#dce4ff\] { --tw-gradient-from: var(--color-blue-soft); }
+html[data-theme="dark"] .via-\[\#eef2ff\] { --tw-gradient-via: var(--color-blue-soft); }
+html[data-theme="dark"] .to-\[\#f3eafc\] { --tw-gradient-to: var(--color-purple-soft); }
+html[data-theme="dark"] .bg-\[\#ededed\] { background-color: var(--color-hover); }
+html[data-theme="dark"] .border-\[\#f5ddc0\] { border-color: color-mix(in oklab, var(--color-orange) 40%, transparent); }
+html[data-theme="dark"] .bg-\[\#fef6ec\] { background-color: var(--color-orange-soft); }
+html[data-theme="dark"] .from-\[\#cdefe8\] { --tw-gradient-from: var(--color-teal-soft); }
+html[data-theme="dark"] .via-\[\#e3f6f1\] { --tw-gradient-via: var(--color-teal-soft); }
+html[data-theme="dark"] .to-\[\#fff1dc\] { --tw-gradient-to: var(--color-orange-soft); }
+html[data-theme="dark"] .text-\[\#0f7a63\] { color: var(--color-teal-ink); }
+html[data-theme="dark"] .border-\[\#eaeaea\] { border-color: var(--color-line); }
+html[data-theme="dark"] .from-\[\#e9defb\] { --tw-gradient-from: var(--color-purple-soft); }
+html[data-theme="dark"] .via-\[\#f3eafc\] { --tw-gradient-via: var(--color-purple-soft); }
+html[data-theme="dark"] .to-\[\#eef2ff\] { --tw-gradient-to: var(--color-blue-soft); }
+html[data-theme="dark"] .border-\[\#d5ebe7\] { border-color: color-mix(in oklab, var(--color-teal) 40%, transparent); }
+html[data-theme="dark"] .bg-\[\#f2f9f8\] { background-color: var(--color-teal-soft); }
+html[data-theme="dark"] .divide-\[\#ededed\] > :not(:last-child) { border-color: var(--color-line); }
+html[data-theme="dark"] .hover\:bg-\[\#fafafa\]:hover { background-color: var(--color-surface); }
+html[data-theme="dark"] .border-\[\#ebebeb\] { border-color: var(--color-line); }
+html[data-theme="dark"] .text-\[\#2c7f76\] { color: var(--color-teal-ink); }
+html[data-theme="dark"] .border-\[\#ececec\] { border-color: var(--color-line); }
+html[data-theme="dark"] .border-\[\#e3f1ef\] { border-color: color-mix(in oklab, var(--color-teal) 40%, transparent); }
+html[data-theme="dark"] .bg-\[\#fdf1f0\] { background-color: var(--color-red-soft); }
+html[data-theme="dark"] .text-\[\#a3271f\] { color: var(--color-red); }
+html[data-theme="dark"] .border-\[\#c7d2fe\] { border-color: color-mix(in oklab, var(--color-accent) 40%, transparent); }
+html[data-theme="dark"] .text-\[\#1e3a8a\] { color: var(--color-blue-ink); }
+html[data-theme="dark"] .border-\[\#bbf7d0\] { border-color: color-mix(in oklab, var(--color-teal) 40%, transparent); }
+html[data-theme="dark"] .bg-\[\#f0fdf4\] { background-color: var(--color-teal-soft); }
+html[data-theme="dark"] .text-\[\#14532d\] { color: var(--color-teal-ink); }
+html[data-theme="dark"] .bg-\[\#fffbeb\] { background-color: var(--color-orange-soft); }
+html[data-theme="dark"] .text-\[\#78350f\] { color: var(--color-orange-ink); }
+html[data-theme="dark"] .bg-\[\#fef2f2\] { background-color: var(--color-red-soft); }
+html[data-theme="dark"] .text-\[\#7f1d1d\] { color: var(--color-red); }
+html[data-theme="dark"] .hover\:bg-\[\#3b3b3b\]:hover { background-color: #d6d6d6; }
+html[data-theme="dark"] .text-\[\#6b38c4\] { color: var(--color-accent); }
+
+/* Course colours from tintOf() (features/workbook/shared/ui.tsx): dark tinted panels and light text of the same hue. */
+html[data-theme="dark"] {
+  --color-track: var(--color-line);
+  --tint-7479dd-soft: color-mix(in oklab, #7479dd 18%, #1c1c1c);
+  --tint-7479dd-fill: color-mix(in oklab, #7479dd 26%, #1c1c1c);
+  --tint-7479dd-mid: color-mix(in oklab, #7479dd 38%, #1c1c1c);
+  --tint-7479dd-ink: color-mix(in oklab, #7479dd 65%, #ffffff);
+  --tint-5cc8c2-soft: color-mix(in oklab, #5cc8c2 18%, #1c1c1c);
+  --tint-5cc8c2-fill: color-mix(in oklab, #5cc8c2 26%, #1c1c1c);
+  --tint-5cc8c2-mid: color-mix(in oklab, #5cc8c2 38%, #1c1c1c);
+  --tint-5cc8c2-ink: color-mix(in oklab, #5cc8c2 65%, #ffffff);
+  --tint-f2a35c-soft: color-mix(in oklab, #f2a35c 18%, #1c1c1c);
+  --tint-f2a35c-fill: color-mix(in oklab, #f2a35c 26%, #1c1c1c);
+  --tint-f2a35c-mid: color-mix(in oklab, #f2a35c 38%, #1c1c1c);
+  --tint-f2a35c-ink: color-mix(in oklab, #f2a35c 65%, #ffffff);
+  --tint-e487ae-soft: color-mix(in oklab, #e487ae 18%, #1c1c1c);
+  --tint-e487ae-fill: color-mix(in oklab, #e487ae 26%, #1c1c1c);
+  --tint-e487ae-mid: color-mix(in oklab, #e487ae 38%, #1c1c1c);
+  --tint-e487ae-ink: color-mix(in oklab, #e487ae 65%, #ffffff);
+  --tint-ae84e6-soft: color-mix(in oklab, #ae84e6 18%, #1c1c1c);
+  --tint-ae84e6-fill: color-mix(in oklab, #ae84e6 26%, #1c1c1c);
+  --tint-ae84e6-mid: color-mix(in oklab, #ae84e6 38%, #1c1c1c);
+  --tint-ae84e6-ink: color-mix(in oklab, #ae84e6 65%, #ffffff);
+  --tint-3fa89b-soft: color-mix(in oklab, #3fa89b 18%, #1c1c1c);
+  --tint-3fa89b-fill: color-mix(in oklab, #3fa89b 26%, #1c1c1c);
+  --tint-3fa89b-mid: color-mix(in oklab, #3fa89b 38%, #1c1c1c);
+  --tint-3fa89b-ink: color-mix(in oklab, #3fa89b 65%, #ffffff);
+  --tint-2f6bdc-soft: color-mix(in oklab, #2f6bdc 18%, #1c1c1c);
+  --tint-2f6bdc-fill: color-mix(in oklab, #2f6bdc 26%, #1c1c1c);
+  --tint-2f6bdc-mid: color-mix(in oklab, #2f6bdc 38%, #1c1c1c);
+  --tint-2f6bdc-ink: color-mix(in oklab, #2f6bdc 65%, #ffffff);
+  --tint-e8961c-soft: color-mix(in oklab, #e8961c 18%, #1c1c1c);
+  --tint-e8961c-fill: color-mix(in oklab, #e8961c 26%, #1c1c1c);
+  --tint-e8961c-mid: color-mix(in oklab, #e8961c 38%, #1c1c1c);
+  --tint-e8961c-ink: color-mix(in oklab, #e8961c 65%, #ffffff);
+  --tint-c2307a-soft: color-mix(in oklab, #c2307a 18%, #1c1c1c);
+  --tint-c2307a-fill: color-mix(in oklab, #c2307a 26%, #1c1c1c);
+  --tint-c2307a-mid: color-mix(in oklab, #c2307a 38%, #1c1c1c);
+  --tint-c2307a-ink: color-mix(in oklab, #c2307a 65%, #ffffff);
+  --tint-4c8c2b-soft: color-mix(in oklab, #4c8c2b 18%, #1c1c1c);
+  --tint-4c8c2b-fill: color-mix(in oklab, #4c8c2b 26%, #1c1c1c);
+  --tint-4c8c2b-mid: color-mix(in oklab, #4c8c2b 38%, #1c1c1c);
+  --tint-4c8c2b-ink: color-mix(in oklab, #4c8c2b 65%, #ffffff);
+  --tint-7a4a21-soft: color-mix(in oklab, #7a4a21 18%, #1c1c1c);
+  --tint-7a4a21-fill: color-mix(in oklab, #7a4a21 26%, #1c1c1c);
+  --tint-7a4a21-mid: color-mix(in oklab, #7a4a21 38%, #1c1c1c);
+  --tint-7a4a21-ink: color-mix(in oklab, #7a4a21 65%, #ffffff);
+  --tint-4fb6e8-soft: color-mix(in oklab, #4fb6e8 18%, #1c1c1c);
+  --tint-4fb6e8-fill: color-mix(in oklab, #4fb6e8 26%, #1c1c1c);
+  --tint-4fb6e8-mid: color-mix(in oklab, #4fb6e8 38%, #1c1c1c);
+  --tint-4fb6e8-ink: color-mix(in oklab, #4fb6e8 65%, #ffffff);
+  --tint-5b2d9e-soft: color-mix(in oklab, #5b2d9e 18%, #1c1c1c);
+  --tint-5b2d9e-fill: color-mix(in oklab, #5b2d9e 26%, #1c1c1c);
+  --tint-5b2d9e-mid: color-mix(in oklab, #5b2d9e 38%, #1c1c1c);
+  --tint-5b2d9e-ink: color-mix(in oklab, #5b2d9e 65%, #ffffff);
+  --tint-6b7a90-soft: color-mix(in oklab, #6b7a90 18%, #1c1c1c);
+  --tint-6b7a90-fill: color-mix(in oklab, #6b7a90 26%, #1c1c1c);
+  --tint-6b7a90-mid: color-mix(in oklab, #6b7a90 38%, #1c1c1c);
+  --tint-6b7a90-ink: color-mix(in oklab, #6b7a90 65%, #ffffff);
+}
+
+/* The blue buttons keep the light theme's strong blue so their white text stays readable; the lighter dark-mode accent
+ * is for blue text and lines on dark surfaces. */
+html[data-theme="dark"] :is(.bg-accent, .hover\:bg-accent:hover) { background-color: #3b63fb; }
+
+/* The pink-to-orange banners (dashboard, profile, progress, settings, Ask Buddy, Plan) are bright enough that the light
+ * dark-mode text on them loses contrast: their colour layers are faded over the dark page, and the Plan header, which
+ * paints the gradient behind its own text, gets a dark wash under that text. */
+html[data-theme="dark"] [data-banner-glow] { opacity: 0.5; }
+html[data-theme="dark"] [data-banner] { box-shadow: inset 0 0 0 100vmax rgb(20 20 20 / 0.5); }
+
+/* Timeline course colours (COURSE_PALETTE in lib/palette.ts). */
+html[data-theme="dark"] .bg-\[\#e4ecfa\] { background-color: var(--tint-2f6bdc-soft, color-mix(in oklab, #2f6bdc 18%, #1c1c1c)); }
+html[data-theme="dark"] .text-\[\#2b62ca\] { color: color-mix(in oklab, #2f6bdc 65%, #ffffff); }
+html[data-theme="dark"] .bg-\[\#fcf1e1\] { background-color: var(--tint-e8961c-soft, color-mix(in oklab, #e8961c 18%, #1c1c1c)); }
+html[data-theme="dark"] .text-\[\#946012\] { color: color-mix(in oklab, #e8961c 65%, #ffffff); }
+html[data-theme="dark"] .bg-\[\#f7e4ee\] { background-color: var(--tint-c2307a-soft, color-mix(in oklab, #c2307a 18%, #1c1c1c)); }
+html[data-theme="dark"] .text-\[\#ba2e75\] { color: color-mix(in oklab, #c2307a 65%, #ffffff); }
+html[data-theme="dark"] .bg-\[\#e8f0e3\] { background-color: var(--tint-4c8c2b-soft, color-mix(in oklab, #4c8c2b 18%, #1c1c1c)); }
+html[data-theme="dark"] .text-\[\#407624\] { color: color-mix(in oklab, #4c8c2b 65%, #ffffff); }
+html[data-theme="dark"] .bg-\[\#eee7e2\] { background-color: var(--tint-7a4a21-soft, color-mix(in oklab, #7a4a21 18%, #1c1c1c)); }
+html[data-theme="dark"] .text-\[\#7a4a21\] { color: color-mix(in oklab, #7a4a21 65%, #ffffff); }
+html[data-theme="dark"] .bg-\[\#e8f6fc\] { background-color: var(--tint-4fb6e8-soft, color-mix(in oklab, #4fb6e8 18%, #1c1c1c)); }
+html[data-theme="dark"] .text-\[\#337494\] { color: color-mix(in oklab, #4fb6e8 65%, #ffffff); }
+html[data-theme="dark"] .bg-\[\#eae4f2\] { background-color: var(--tint-5b2d9e-soft, color-mix(in oklab, #5b2d9e 18%, #1c1c1c)); }
+html[data-theme="dark"] .text-\[\#5b2d9e\] { color: color-mix(in oklab, #5b2d9e 65%, #ffffff); }
+html[data-theme="dark"] .bg-\[\#eceef1\] { background-color: var(--tint-6b7a90-soft, color-mix(in oklab, #6b7a90 18%, #1c1c1c)); }
+html[data-theme="dark"] .text-\[\#5e6b7f\] { color: color-mix(in oklab, #6b7a90 65%, #ffffff); }
+
+/* "Not done" bar patterns: faint, so a part-filled bar does not read as full. */
+html[data-theme="dark"] .bar-stripes { background-image: repeating-linear-gradient(90deg, #454545 0 3px, #242424 3px 6px); }
+html[data-theme="dark"] .bar-dots { background-image: radial-gradient(#5a5a5a 1.2px, transparent 1.3px); }
+html[data-theme="dark"] .bg-\[repeating-linear-gradient\(90deg\,\#dcefec_0_2px\,\#fff_2px_5px\)\] { background-image: repeating-linear-gradient(90deg, #2c4744 0 2px, #242424 2px 5px); }
+
+html[data-theme="dark"] { --gauge-rest: #333333; }
+/* Plan screen: dark buttons, the "Suggested" badge and the save status. */
+html[data-theme="dark"] :is(.bg-\[\#292929\], .bg-\[\#131313\]) { background-color: var(--color-ink); color: var(--color-surface); }
+html[data-theme="dark"] .bg-\[\#f4ecfd\] { background-color: #2c2338; }
+html[data-theme="dark"] .border-\[\#e2d2f7\] { border-color: #4a3a66; }
+html[data-theme="dark"] .text-\[\#8452c7\] { color: #c3a3f0; }
+html[data-theme="dark"] .bg-\[\#eaf6ee\] { background-color: #17301f; }
+html[data-theme="dark"] .border-\[\#a8d8b6\] { border-color: #2e5a3c; }
+html[data-theme="dark"] .text-\[\#11663a\] { color: #8fd6a8; }
+html[data-theme="dark"] .bg-\[\#fdeded\] { background-color: #3a1d1c; }
+html[data-theme="dark"] .border-\[\#f1afaf\] { border-color: #6b3330; }
+html[data-theme="dark"] .text-\[\#a8231b\] { color: #f3a9a4; }

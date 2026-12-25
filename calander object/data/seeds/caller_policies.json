@@ -1,0 +1,78 @@
+{
+  "default_policy": {
+    "role_pattern": "*",
+    "description": "Default policy for any dynamically introduced component or agent role.",
+    "allowed_intents": ["*"],
+    "can_read": true,
+    "can_write_flexible": true,
+    "can_write_soft_without_confirm": false,
+    "can_write_hard_without_confirm": false,
+    "default_event_lock": "FLEXIBLE"
+  },
+  "policies": {
+    "STUDENT": {
+      "role_pattern": "STUDENT",
+      "description": "Direct student/user actions (UI or self-service). Full control over student-owned events and study blocks.",
+      "allowed_intents": ["*"],
+      "can_read": true,
+      "can_write_flexible": true,
+      "can_write_soft_without_confirm": true,
+      "can_write_hard_without_confirm": true,
+      "default_event_lock": "HARD"
+    },
+    "PLANNER": {
+      "role_pattern": "PLANNER",
+      "description": "Recommendation System / Weekly Scheduler. Reads full planning context and syncs FLEXIBLE study blocks.",
+      "allowed_intents": [
+        "GET_PLANNING_CONTEXT",
+        "SYNC_STUDY_PLAN",
+        "QUERY_EVENTS",
+        "FREE_SLOTS",
+        "LOAD_CURVE",
+        "DEADLINE_HORIZON",
+        "CHECK_CONFLICTS",
+        "PROPOSE_CHANGES",
+        "CREATE_EVENT",
+        "UPDATE_EVENT",
+        "CANCEL_EVENT"
+      ],
+      "can_read": true,
+      "can_write_flexible": true,
+      "can_write_soft_without_confirm": false,
+      "can_write_hard_without_confirm": false,
+      "default_event_lock": "FLEXIBLE"
+    },
+    "CONVERSATION_AGENT": {
+      "role_pattern": "CONVERSATION_AGENT",
+      "description": "Student-facing chat agent. Queries schedule, simulates dry-run changes, and applies student-confirmed edits.",
+      "allowed_intents": ["*"],
+      "can_read": true,
+      "can_write_flexible": true,
+      "can_write_soft_without_confirm": false,
+      "can_write_hard_without_confirm": false,
+      "default_event_lock": "SOFT"
+    },
+    "ASSESSMENT_ENGINE": {
+      "role_pattern": "ASSESSMENT_ENGINE",
+      "description": "Quiz & Mastery engine. Audits missed blocks and schedules assessment checkpoints.",
+      "allowed_intents": [
+        "GET_PLANNING_CONTEXT",
+        "QUERY_EVENTS",
+        "FREE_SLOTS",
+        "DEADLINE_HORIZON",
+        "LOAD_CURVE",
+        "CHECK_CONFLICTS",
+        "AUDIT_MISSED",
+        "CREATE_EVENT",
+        "UPDATE_EVENT",
+        "PROPOSE_CHANGES",
+        "ASK_NL"
+      ],
+      "can_read": true,
+      "can_write_flexible": true,
+      "can_write_soft_without_confirm": false,
+      "can_write_hard_without_confirm": false,
+      "default_event_lock": "FLEXIBLE"
+    }
+  }
+}
