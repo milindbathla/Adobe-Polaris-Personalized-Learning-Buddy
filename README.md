@@ -4,9 +4,10 @@ Polaris helps university students choose goals, build a study plan and practise 
 
 ## Project Demonstration
 
-[![Polaris — Project Demo](https://img.youtube.com/vi/3sCGvDhBUtc/maxresdefault.jpg)](https://youtu.be/3sCGvDhBUtc)
 
-*Click the thumbnail to watch the complete project demonstration.*
+https://github.com/user-attachments/assets/701ab30c-3da5-4bdf-930b-9b9559dfd424
+
+[Watch in high quality (4K) on YouTube](https://youtu.be/3sCGvDhBUtc)
 
 ## Run on Windows
 
