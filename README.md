@@ -2,6 +2,12 @@
 
 Polaris helps university students choose goals, build a study plan and practise with quizzes and learning materials. The Inter IIT Adobe submission is on `main`.
 
+## Project Demonstration
+
+[![Polaris — Project Demo](https://img.youtube.com/vi/3sCGvDhBUtc/maxresdefault.jpg)](https://youtu.be/3sCGvDhBUtc)
+
+*Click the thumbnail to watch the complete project demonstration.*
+
 ## Run on Windows
 
 Use Python 3.12 and Node.js 24. From the project root in PowerShell, install once on a new checkout. Reuse a working virtual environment and skip installation when dependencies are already present.
